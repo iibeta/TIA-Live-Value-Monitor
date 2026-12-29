@@ -1,0 +1,20 @@
+﻿TYPE TiaStMonitor.V20.CommentHover base=System.Object
+  NESTED TiaStMonitor.V20.CommentHover+HoverBox enum=False
+  NESTED TiaStMonitor.V20.CommentHover+RefComparer enum=False
+  NESTED TiaStMonitor.V20.CommentHover+PopupTipForm enum=False
+  FIELD System.Object Gate
+  FIELD System.Collections.Generic.Dictionary`2[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] BoxesByView
+  FIELD System.Windows.Forms.Form TipForm
+  FIELD System.Windows.Forms.Label TipLabel
+  FIELD System.String LastTipText
+  FIELD System.DateTime LastTipShown
+  FIELD System.Int32 MouseMoveLogs
+DumpType.exe : 
+所在位置 行:1 字符: 129
++ ... ew($false); & 'tools\v20-inspect\Dum ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+   由于 Exception.ToString() 失败，因此无法打印异常字符串。

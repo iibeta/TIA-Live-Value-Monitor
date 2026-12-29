@@ -1,0 +1,55 @@
+TITLE: VARIANT 指令 (S7-1200, S7-1500)
+SOURCE: ProgDatentypenzhCN.zip :: 65883487371/60107746443.htm
+
+﻿ 
+ VARIANT 指令 (S7-1200, S7-1500) 
+ VARIANT 指令
+ VARIANT 指令
+ TIA Portal 中提供了以下用于处理 VARIANT 的指令：
+ 基本指令
+ 类别
+ 指令
+ 说明
+ 比较器运算
+ EQ_Type
+ 比较数据类型与变量数据类型是否“相等”
+ NE_Type
+ 比较数据类型与变量数据类型是否“不相等”
+ EQ_ElemType
+ 比较 ARRAY 元素数据类型与变量数据类型是否“相等”
+ NE_ElemType
+ 比较 ARRAY 元素数据类型与变量数据类型是否“不相等”
+ IS_NULL
+ EQUALS ZERO 指针查询
+ NOT_NULL
+ UNEQUALS ZERO 指针查询
+ IS_ARRAY
+ 检查 ARRAY
+ TypeOf
+ 检查 VARIANT 变量的数据类型
+ TypeOfElements
+ 检查 VARIANT 变量的元素数据类型
+ 移动操作
+ MOVE_BLK_VARIANT
+ 块移动
+ VariantGet
+ 读取 VARIANT 变量值
+ VariantPut
+ 写入 VARIANT 变量值
+ CountOfElements
+ 获取 ARRAY 元素个数
+ 转换操作
+ VARIANT_TO_DB_ANY
+ 将 VARIANT 转换为 DB_ANY
+ DB_ANY_TO_VARIANT
+ 将 DB_ANY 转换为 VARIANT
+ 说明 
+ MOVE、MOVE_BLK 和 MOVE_BLK_VARIANT 之间的区别
+ 可使用“MOVE”指令来复制完整的结构。
+ 可使用“MOVE_BLK”指令来移动具有已知数据类型的 ARRAY 的部分。
+ 仅在您想要移动其数据类型仅在程序运行时期间已知的 ARRAY 的部分时，才需要使用 MOVE_BLK_VARIANT 指令。
+ 可以在信息系统的“基本指令 > 对应编程语言”(Basic instructions > Respective programming language) 下找到有关各种指令的其它信息。
+ 也可以在“扩展指令”(Extended instructions) 下找到同样用于处理 VARIANT 数据类型的其它指令。
+ 参见 
+ 有关 VARIANT 的基本信息 (S7-1200, S7-1500) 
+ 使用 VARIANT 数据类型间接寻址

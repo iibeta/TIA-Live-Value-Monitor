@@ -1,0 +1,81 @@
+TITLE: DWORD 显式转换 (S7-300, S7-400)
+SOURCE: ProgDatentypenzhCN.zip :: 65883487371/21488845707.htm
+
+﻿ 
+ DWORD 显式转换 (S7-300, S7-400) 
+ DWORD 显式转换
+ 显式转换选项
+ 下表列出了 DWORD 数据类型显式转换的选项和指令：
+ 源
+ 目标
+ 转换
+ 说明
+ 指令助记符
+ DWORD
+ BOOL
+ X
+ 可以是以下场景：
+ 如果源为“0”，则目标数据类型也为“0”，同时使能输出 ENO 为“1”。
+ 如果只有源值的最低有效位 LSB 为“1”，则目标数据类型也为“1”，同时使能输出 ENO 为“1”。
+ 如果源值其它位不等于最低有效位，则目标数据类型根据 LSB 进行设置且使能输出 ENO 为“0”。
+ CONVERT
+ BYTE
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ WORD
+ X
+ INT
+ X
+ ENO = TRUE
+ #int1 := DWORD_TO_INT(16#FFFF_FFFF); // -1 到
+#int1 := DWORD_TO_INT(16#FFFF_8000); // -32768
+#int1 := DWORD_TO_INT(16#0); // 0 到
+#int1 := DWORD_TO_INT(16#0000_7FFF); // 32767
+ ENO = FALSE
+ #int1 := DWORD_TO_INT(16#FFFF_7FFF); // -32769
+#int1 := DWORD_TO_INT(16#8000_0000); // -2147483648
+#int1 := DWORD_TO_INT(16#8000); // 32768 到
+#int1 := DWORD_TO_INT(16#7FFF_FFFF); // 2147483647
+ DINT
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ MOVE
+ REAL
+ X
+ TIME
+ X
+ S5TIME
+ -
+ 不能进行显式转换
+ -
+ DT
+ -
+ TOD
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ MOVE
+ DATE
+ -
+ 不能进行显式转换
+ -
+ STRING
+ -
+ CHAR
+ -
+ DWORD_BCD 1) 2) 
+ DINT
+ X
+ 如果超出目标数据类型允许的值范围或生成 A-F 范围内无效的四位二进制值，则将使能输出 ENO 置位为“0”。在这种情况下，转换结果无效。
+ DWORD_BCD_TO_DINT
+ BCD 1) 2) 
+ DINT
+ X
+ BCD_TO_DINT
+ x：可以转换
+ - :不可转换
+ 1) 待转换值为 -9999999 到 +9999999 之间的 BCD 码，数据类型为 DWORD。转换结果为 DINT 类型的整数（以二进制格式表示）。
+ 2) 适用于 SCL：如果该 BCD 码包含有伪四位二进制值，则 CPU 将报告编程错误并打开组织块“OB121”。如果组织块 OB121 不存在，则 CPU 将变更为 STOP 模式。
+ 参见 
+ DWORD 
+ 数据类型转换概述 (S7-300, S7-400) 
+ DWORD 隐式转换 (S7-300, S7-400)

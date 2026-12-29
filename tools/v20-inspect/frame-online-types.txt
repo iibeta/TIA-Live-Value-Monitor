@@ -1,0 +1,23 @@
+﻿TYPE Siemens.Automation.FrameApplication.Services.OnlineState base=System.Object
+  CTOR ()
+  FIELD System.Boolean m_IsOnline
+  FIELD System.Boolean m_IsDisconnected
+  PROP System.Boolean IsDisconnected
+  PROP System.Boolean IsOffline
+  PROP System.Boolean IsOnline
+  METHOD System.Void GoOnline()
+  METHOD System.Void GoOffline()
+  METHOD System.Void SetDisconnected(System.Boolean disconnected)
+  METHOD System.Boolean get_IsDisconnected()
+  METHOD System.Boolean get_IsOffline()
+  METHOD System.Boolean get_IsOnline()
+TYPE Siemens.Automation.FrameApplication.WindowManager.CaptionLookActiveMainAreaOnline base=Siemens.Automation.FrameApplication.WindowManager.CaptionLook
+  CTOR ()
+TYPE Siemens.Automation.FrameApplication.WindowManager.CaptionLookActiveSubAreaOnline base=Siemens.Automation.FrameApplication.WindowManager.CaptionLook
+  CTOR ()
+TYPE Siemens.Automation.FrameApplication.WindowManager.CaptionLookInactiveMainAreaOnline base=Siemens.Automation.FrameApplication.WindowManager.CaptionLook
+  CTOR ()
+TYPE Siemens.Automation.FrameApplication.WindowManager.CaptionLookInactiveSubAreaOnline base=Siemens.Automation.FrameApplication.WindowManager.CaptionLook
+  CTOR ()
+TYPE Siemens.Automation.FrameApplication.Navigation.Base.IOnlineStateDisplay base=
+  METHOD System.Void DisplayOnlineState(System.Boolean on)

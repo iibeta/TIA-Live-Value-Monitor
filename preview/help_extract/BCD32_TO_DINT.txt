@@ -1,0 +1,121 @@
+TITLE: DWORD 显式转换 (S7-1200)
+SOURCE: ProgDatentypenzhCN.zip :: 65883487371/21033853963.htm
+
+﻿ 
+ DWORD 显式转换 (S7-1200) 
+ DWORD 显式转换
+ 显式转换选项
+ 下表列出了 DWORD 数据类型显式转换的选项和指令：
+ 源
+ 目标
+ 转换
+ 说明
+ 指令助记符
+ DWORD 1) 
+ BOOL
+ X
+ 可以是以下场景：
+ 如果源为“0”，则目标数据类型也为“0”，同时使能输出 ENO 为“1”。
+ 如果只有源值的最低有效位 LSB 为“1”，则目标数据类型也为“1”，同时使能输出 ENO 为“1”。
+ 如果源值其它位不等于最低有效位，则目标数据类型根据 LSB 进行设置且使能输出 ENO 为“0”。
+ DWORD_TO_BOOL
+ BYTE 1) 
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ DWORD_TO_BYTE
+ WORD 1) 
+ X
+ DWORD_TO_WORD
+ SINT
+ X
+ ENO = TRUE
+ #sint1 := DWORD_TO_SINT(16#FFFF_FFFF); // -1 到
+#sint1 := DWORD_TO_SINT(16#FFFF_FF80); // -128
+#sint1 := DWORD_TO_SINT(16#0); // 0 到
+#sint1 := DWORD_TO_SINT(16#0000_007F); // 127
+ ENO = FALSE
+ #sint1 := DWORD_TO_SINT(16#FFFF_FF7F); // -129
+#sint1 := DWORD_TO_SINT(16#8000_0000); // -2147483648
+#sint1 := DWORD_TO_SINT(16#0000_0080); // 128 到
+#sint1 := DWORD_TO_SINT(16#7FFF_FFFF); // 2147483647
+ DWORD_TO_SINT
+ USINT
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ DWORD_TO_USINT
+ INT
+ X
+ ENO = TRUE
+ #int1 := DWORD_TO_INT(16#FFFF_FFFF); // -1 到
+#int1 := DWORD_TO_INT(16#FFFF_8000); // -32768
+#int1 := DWORD_TO_INT(16#0); // 0 到
+#int1 := DWORD_TO_INT(16#0000_7FFF); // 32767
+ ENO = FALSE
+ #int1 := DWORD_TO_INT(16#FFFF_7FFF); // -32769
+#int1 := DWORD_TO_INT(16#8000_0000); // -2147483648
+#int1 := DWORD_TO_INT(16#8000); // 32768 到
+#int1 := DWORD_TO_INT(16#7FFF_FFFF); // 2147483647
+ DWORD_TO_INT
+ UINT
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ DWORD_TO_UINT
+ DINT
+ X
+ DWORD_TO_DINT
+ UDINT
+ X
+ DWORD_TO_UDINT
+ REAL
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。如果在转换过程中出错，则 ENO 的信号状态将为 1；如果在处理过程中出错，则 ENO 的信号状态将为 0。
+ DWORD_TO_REAL
+ LREAL
+ -
+ 不能进行显式转换
+ -
+ TIME
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ DWORD_TO_TIME
+ DTL
+ -
+ 不能进行显式转换
+ -
+ TOD
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ DWORD_TO_TOD
+ DATE
+ X
+ DWORD_TO_DATE
+ STRING
+ -
+ 不能进行显式转换
+ -
+ WSTRING
+ -
+ -
+ CHAR
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ DWORD_TO_CHAR
+ WCHAR
+ X
+ DWORD_TO_WCHAR
+ DWORD_BCD32
+ DINT
+ X
+ 待转换值为 -9999999 到 +9999999 之间的 BCD 编码值，数据类型为 DWORD。转换结果为 DINT 类型的整数（以二进制格式表示）。进行实数转换。如果位模式包括一个无效的四位二进制值，不会触发同步错误，仅会将状态位 OV 置位。
+ DWORD_BCD32_TO_DINT
+ BCD32
+ DINT
+ X
+ BCD32_TO_DINT
+ x：可以转换
+ - :不可转换
+ 1) 位串（BYTE、WORD、DWORD）将解释为位长度相同的无符号整数。数据类型 BYTE 将解释为 USINT，WORD 将解释为 UINT，DWORD 将解释为 UDINT。
+ 参见 
+ DWORD 
+ DWORD 隐式转换 (S7-1200) 
+ 数据类型转换概述 (S7-1200)

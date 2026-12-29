@@ -1,0 +1,5 @@
+UDT_TIA_MON_TEST（在 TIA Portal 的 PLC 数据类型中手动新建）
+iValue : Int
+rValue : Real
+bFlag : Bool
+sText : String[16]

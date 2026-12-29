@@ -1,0 +1,92 @@
+22:31:46.427 START pid=11212 version=editor-inline-v57-native-array-readout-wired enabled=true
+22:31:46.430 RETIRED tia-st-monitor.editor.inline-prototype.experimental
+22:31:46.430 RETIRED tia-st-monitor.editor.inline-prototype.v21
+22:31:46.431 RETIRED tia-st-monitor.editor.inline-prototype.v22
+22:31:46.431 RETIRED tia-st-monitor.editor.inline-prototype.v23
+22:31:46.432 RETIRED tia-st-monitor.editor.inline-prototype.v24
+22:31:46.432 RETIRED tia-st-monitor.editor.inline-prototype.v25
+22:31:46.433 RETIRED tia-st-monitor.editor.inline-prototype.v26
+22:31:46.433 RETIRED tia-st-monitor.editor.inline-prototype.v27
+22:31:46.434 RETIRED tia-st-monitor.editor.inline-prototype.v28
+22:31:46.434 RETIRED tia-st-monitor.editor.inline-prototype.v29
+22:31:46.434 RETIRED tia-st-monitor.editor.inline-prototype.v30
+22:31:46.435 RETIRED tia-st-monitor.editor.inline-prototype.v31diag
+22:31:46.435 RETIRED tia-st-monitor.editor.inline-prototype.v32
+22:31:46.435 RETIRED tia-st-monitor.editor.inline-prototype.v33
+22:31:46.436 RETIRED tia-st-monitor.editor.inline-prototype.v34
+22:31:46.436 RETIRED tia-st-monitor.editor.inline-prototype.v35
+22:31:46.436 RETIRED tia-st-monitor.editor.inline-prototype.v36
+22:31:46.437 RETIRED tia-st-monitor.editor.inline-prototype.v37
+22:31:46.437 RETIRED tia-st-monitor.editor.inline-prototype.v38
+22:31:46.437 RETIRED tia-st-monitor.editor.inline-prototype.v39
+22:31:46.438 RETIRED tia-st-monitor.editor.inline-prototype.v40
+22:31:46.439 RETIRED tia-st-monitor.editor.inline-prototype.v41
+22:31:46.439 RETIRED tia-st-monitor.editor.inline-prototype.v42
+22:31:46.440 RETIRED tia-st-monitor.editor.inline-prototype.v43
+22:31:46.440 RETIRED tia-st-monitor.editor.inline-prototype.v44
+22:31:46.440 RETIRED tia-st-monitor.editor.inline-prototype.v45
+22:31:46.441 RETIRED tia-st-monitor.editor.inline-prototype.v46
+22:31:46.441 RETIRED tia-st-monitor.editor.inline-prototype.v47
+22:31:46.441 RETIRED tia-st-monitor.editor.inline-prototype.v48
+22:31:46.442 RETIRED tia-st-monitor.editor.inline-prototype.v49
+22:31:46.442 RETIRED tia-st-monitor.editor.inline-prototype.v50
+22:31:46.442 RETIRED tia-st-monitor.editor.inline-prototype.v51
+22:31:46.443 RETIRED tia-st-monitor.editor.inline-prototype.v52
+22:31:46.443 RETIRED tia-st-monitor.editor.inline-prototype.v53
+22:31:46.443 RETIRED tia-st-monitor.editor.inline-prototype.v54
+22:31:46.444 RETIRED tia-st-monitor.editor.inline-prototype.v55
+22:31:46.476 RETIRED tia-st-monitor.editor.inline-prototype.v56
+22:31:46.477 RETIRED tia-st-monitor.editor.inline-prototype.v57
+22:31:46.479 PATCHED Siemens.Automation.CommonServices.TextEditor.View.EditOverlay.DrawStringBuffer IL=45
+22:31:46.486 PATCHED_CARET forward=VirtualRCToPX inverse=PXToVirtualRC
+22:31:46.488 PATCHED_SELECTION_BACKGROUND
+22:31:46.492 TOOLBAR_HOST_WRAPPER type=Siemens.Automation.FrameApplication.WorkbenchFrame.Toolbar
+22:31:46.497 DETACHED_OLD_COPY TiaStMonitor.EditorPrototype.V56
+22:31:46.501 TOOLBAR_EMBEDDED type=Siemens.Automation.FrameApplication.WorkbenchFrame.Toolbar client={Width=1040, Height=25} screenHost={X=35,Y=131,Width=1040,Height=25} nativeRight=712 button={X=1012,Y=0,Width=24,Height=24} screenButton={X=1047,Y=131} gap=300
+22:31:46.558 NATIVE_TYPOGRAPHY view=009F6E04 zoom=1 family=Courier New nativePt=9 overlayPt=9 linePx=17 fontPx=12 charPX={Width=7, Height=15} state=active
+22:31:46.645 LAYOUT_SUMMARY view=009F6E04 spans=0 clipReject=0 linePx=17 fontPt=9 hash=CBF29CE484222325 changes=1 tokens=1 visible=2843 vars=295 offscreen=294 nonInline=0 valFail=0 arrayValues=0 anchorFail=1 badRun=0 clip={X=915,Y=2854,Width=59,Height=750}/{X=915,Y=2854,Width=59,Height=750} client={X=0,Y=0,Width=0,Height=0} long= sample=
+22:32:21.360 LAYOUT_SUMMARY view=009F6E04 spans=59 clipReject=3 linePx=17 fontPt=9 hash=B52E3084CDBF3EE5 changes=2 tokens=668 visible=2843 vars=295 offscreen=228 nonInline=0 valFail=5 arrayValues=12 anchorFail=0 badRun=0 clip={X=0,Y=2854,Width=974,Height=750}/{X=0,Y=2854,Width=974,Height=750} client={X=0,Y=0,Width=0,Height=0} long= sample=
+22:41:52.603 LAYOUT_SUMMARY view=009F6E04 spans=24 clipReject=2 linePx=17 fontPt=9 hash=CB815BEFC4D735C4 changes=3 tokens=508 visible=2843 vars=295 offscreen=248 nonInline=0 valFail=21 arrayValues=11 anchorFail=0 badRun=0 clip={X=0,Y=2454,Width=974,Height=750}/{X=0,Y=2454,Width=974,Height=750} client={X=0,Y=0,Width=0,Height=0} long= sample=
+22:41:52.892 LAYOUT_SUMMARY view=009F6E04 spans=0 clipReject=0 linePx=17 fontPt=9 hash=CBF29CE484222325 changes=4 tokens=368 visible=2843 vars=295 offscreen=258 nonInline=0 valFail=37 arrayValues=0 anchorFail=0 badRun=0 clip={X=0,Y=2054,Width=974,Height=750}/{X=0,Y=2054,Width=974,Height=750} client={X=0,Y=0,Width=0,Height=0} long= sample=
+22:41:55.294 LAYOUT_SUMMARY view=009F6E04 spans=76 clipReject=1 linePx=17 fontPt=9 hash=1EC6C10F606FECFF changes=5 tokens=531 visible=2843 vars=295 offscreen=218 nonInline=0 valFail=0 arrayValues=0 anchorFail=0 badRun=0 clip={X=0,Y=0,Width=974,Height=750}/{X=0,Y=0,Width=974,Height=750} client={X=0,Y=0,Width=0,Height=0} long= sample=
+22:56:59.829 ROLLBACK_BEGIN version=editor-inline-v57-native-array-readout-wired
+22:56:59.830 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.experimental
+22:56:59.830 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v21
+22:56:59.831 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v22
+22:56:59.832 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v23
+22:56:59.832 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v24
+22:56:59.833 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v25
+22:56:59.833 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v26
+22:56:59.833 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v27
+22:56:59.834 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v28
+22:56:59.834 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v29
+22:56:59.835 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v30
+22:56:59.835 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v31diag
+22:56:59.835 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v32
+22:56:59.836 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v33
+22:56:59.836 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v34
+22:56:59.837 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v35
+22:56:59.837 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v36
+22:56:59.837 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v37
+22:56:59.838 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v38
+22:56:59.839 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v39
+22:56:59.839 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v40
+22:56:59.840 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v41
+22:56:59.840 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v42
+22:56:59.840 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v43
+22:56:59.841 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v44
+22:56:59.841 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v45
+22:56:59.842 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v46
+22:56:59.842 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v47
+22:56:59.842 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v48
+22:56:59.843 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v49
+22:56:59.843 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v50
+22:56:59.843 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v51
+22:56:59.844 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v52
+22:56:59.844 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v53
+22:56:59.845 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v54
+22:56:59.846 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v55
+22:56:59.846 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v56
+22:56:59.882 ROLLBACK_OWNER tia-st-monitor.editor.inline-prototype.v57
+22:56:59.886 ROLLBACK_DONE
+22:56:59.890 HEALTH reason=rollback mode=1 prefixCalls=1939 paintCalls=1939 valuesRead=100127 typographyChanges=1 layoutChanges=5 glyphsDrawn=145608 glyphsClipped=0 geometrySkips=0 blockedPaints=0 glyphlessPaints=0 clippedAuxiliaryPaints=626 incompleteValuePaints=22 suppressedIncompletePaints=22 widthHits=200178 widthMisses=74 artHits=145550 artMisses=58 errors=0 logBytes=7948

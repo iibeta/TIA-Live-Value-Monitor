@@ -1,0 +1,520 @@
+=== METHOD TiaStMonitor.V20.CommentHover.EnsureHooks(HarmonyLib.Harmony) static=True attrs=PrivateScope, Public, Static, HideBySig
+  locals=0:System.Type, 1:System.Reflection.MethodInfo, 2:System.Reflection.MethodInfo, 3:System.Reflection.MethodInfo, 4:System.Reflection.MethodInfo, 5:System.Exception, 6:System.Type[], 7:System.Type[], 8:System.Object[]
+  IL_0000: ldarg.0
+  IL_0001: brtrue.s IL_0004
+  IL_0003: ret
+  IL_0004: ldstr "Siemens.Automation.CommonServices.TextEditor.PLITextView"
+  IL_0009: call TiaStMonitor.V20.CommentHover.FindType(System.String) [0x06000068]
+  IL_000E: stloc.0
+  IL_000F: ldloc.0
+  IL_0010: ldnull
+  IL_0011: call System.Type.op_Equality(System.Type,System.Type) [0x0A00003A]
+  IL_0016: brfalse.s IL_0027
+  IL_0018: ldstr "SCL_HOVER view-type-missing"
+  IL_001D: call TiaStMonitor.V20.Log.Write(System.String) [0x06000002]
+  IL_0022: leave IL_0159
+  IL_0027: ldloc.0
+  IL_0028: ldstr "OnMouseMove"
+  IL_002D: ldc.i4.s 52
+  IL_002F: ldnull
+  IL_0030: ldc.i4.1
+  IL_0031: newarr System.Type [0x01000010]
+  IL_0036: stloc.s 6
+  IL_0038: ldloc.s 6
+  IL_003A: ldc.i4.0
+  IL_003B: ldtoken System.Windows.Forms.MouseEventArgs [0x0100001C]
+  IL_0040: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_0045: stelem.ref
+  IL_0046: ldloc.s 6
+  IL_0048: ldnull
+  IL_0049: callvirt System.Type.GetMethod(System.String,System.Reflection.BindingFlags,System.Reflection.Binder,System.Type[],System.Reflection.ParameterModifier[]) [0x0A00004B]
+  IL_004E: stloc.1
+  IL_004F: ldloc.0
+  IL_0050: ldstr "OnMouseLeave"
+  IL_0055: ldc.i4.s 52
+  IL_0057: ldnull
+  IL_0058: ldc.i4.1
+  IL_0059: newarr System.Type [0x01000010]
+  IL_005E: stloc.s 7
+  IL_0060: ldloc.s 7
+  IL_0062: ldc.i4.0
+  IL_0063: ldtoken System.EventArgs [0x0100002A]
+  IL_0068: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_006D: stelem.ref
+  IL_006E: ldloc.s 7
+  IL_0070: ldnull
+  IL_0071: callvirt System.Type.GetMethod(System.String,System.Reflection.BindingFlags,System.Reflection.Binder,System.Type[],System.Reflection.ParameterModifier[]) [0x0A00004B]
+  IL_0076: stloc.2
+  IL_0077: ldtoken TiaStMonitor.V20.CommentHover [0x02000019]
+  IL_007C: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_0081: ldstr "OnMouseMovePostfix"
+  IL_0086: ldc.i4.s 40
+  IL_0088: call System.Type.GetMethod(System.String,System.Reflection.BindingFlags) [0x0A000066]
+  IL_008D: stloc.3
+  IL_008E: ldtoken TiaStMonitor.V20.CommentHover [0x02000019]
+  IL_0093: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_0098: ldstr "OnMouseLeavePostfix"
+  IL_009D: ldc.i4.s 40
+  IL_009F: call System.Type.GetMethod(System.String,System.Reflection.BindingFlags) [0x0A000066]
+  IL_00A4: stloc.s 4
+  IL_00A6: ldloc.1
+  IL_00A7: ldnull
+  IL_00A8: call System.Reflection.MethodInfo.op_Inequality(System.Reflection.MethodInfo,System.Reflection.MethodInfo) [0x0A00004C]
+  IL_00AD: brfalse.s IL_00C9
+  IL_00AF: ldloc.3
+  IL_00B0: ldnull
+  IL_00B1: call System.Reflection.MethodInfo.op_Inequality(System.Reflection.MethodInfo,System.Reflection.MethodInfo) [0x0A00004C]
+  IL_00B6: brfalse.s IL_00C9
+  IL_00B8: ldarg.0
+  IL_00B9: ldloc.1
+  IL_00BA: ldnull
+  IL_00BB: ldloc.3
+  IL_00BC: newobj HarmonyLib.HarmonyMethod..ctor(System.Reflection.MethodInfo) [0x0A00009A]
+  IL_00C1: ldnull
+  IL_00C2: ldnull
+  IL_00C3: callvirt HarmonyLib.Harmony.Patch(System.Reflection.MethodBase,HarmonyLib.HarmonyMethod,HarmonyLib.HarmonyMethod,HarmonyLib.HarmonyMethod,HarmonyLib.HarmonyMethod) [0x0A00009B]
+  IL_00C8: pop
+  IL_00C9: ldloc.2
+  IL_00CA: ldnull
+  IL_00CB: call System.Reflection.MethodInfo.op_Inequality(System.Reflection.MethodInfo,System.Reflection.MethodInfo) [0x0A00004C]
+  IL_00D0: brfalse.s IL_00EE
+  IL_00D2: ldloc.s 4
+  IL_00D4: ldnull
+  IL_00D5: call System.Reflection.MethodInfo.op_Inequality(System.Reflection.MethodInfo,System.Reflection.MethodInfo) [0x0A00004C]
+  IL_00DA: brfalse.s IL_00EE
+  IL_00DC: ldarg.0
+  IL_00DD: ldloc.2
+  IL_00DE: ldnull
+  IL_00DF: ldloc.s 4
+  IL_00E1: newobj HarmonyLib.HarmonyMethod..ctor(System.Reflection.MethodInfo) [0x0A00009A]
+  IL_00E6: ldnull
+  IL_00E7: ldnull
+  IL_00E8: callvirt HarmonyLib.Harmony.Patch(System.Reflection.MethodBase,HarmonyLib.HarmonyMethod,HarmonyLib.HarmonyMethod,HarmonyLib.HarmonyMethod,HarmonyLib.HarmonyMethod) [0x0A00009B]
+  IL_00ED: pop
+  IL_00EE: ldc.i4.6
+  IL_00EF: newarr System.Object [0x01000001]
+  IL_00F4: stloc.s 8
+  IL_00F6: ldloc.s 8
+  IL_00F8: ldc.i4.0
+  IL_00F9: ldstr "SCL_HOVER hooked move="
+  IL_00FE: stelem.ref
+  IL_00FF: ldloc.s 8
+  IL_0101: ldc.i4.1
+  IL_0102: ldloc.1
+  IL_0103: ldnull
+  IL_0104: call System.Reflection.MethodInfo.op_Inequality(System.Reflection.MethodInfo,System.Reflection.MethodInfo) [0x0A00004C]
+  IL_0109: box System.Boolean [0x01000047]
+  IL_010E: stelem.ref
+  IL_010F: ldloc.s 8
+  IL_0111: ldc.i4.2
+  IL_0112: ldstr " leave="
+  IL_0117: stelem.ref
+  IL_0118: ldloc.s 8
+  IL_011A: ldc.i4.3
+  IL_011B: ldloc.2
+  IL_011C: ldnull
+  IL_011D: call System.Reflection.MethodInfo.op_Inequality(System.Reflection.MethodInfo,System.Reflection.MethodInfo) [0x0A00004C]
+  IL_0122: box System.Boolean [0x01000047]
+  IL_0127: stelem.ref
+  IL_0128: ldloc.s 8
+  IL_012A: ldc.i4.4
+  IL_012B: ldstr " view="
+  IL_0130: stelem.ref
+  IL_0131: ldloc.s 8
+  IL_0133: ldc.i4.5
+  IL_0134: ldloc.0
+  IL_0135: callvirt System.Type.get_FullName() [0x0A00009C]
+  IL_013A: stelem.ref
+  IL_013B: ldloc.s 8
+  IL_013D: call System.String.Concat(System.Object[]) [0x0A00001D]
+  IL_0142: call TiaStMonitor.V20.Log.Write(System.String) [0x06000002]
+  IL_0147: leave.s IL_0159
+  IL_0149: stloc.s 5
+  IL_014B: ldstr "scl-hover-hooks"
+  IL_0150: ldloc.s 5
+  IL_0152: call TiaStMonitor.V20.Log.Error(System.String,System.Exception) [0x06000003]
+  IL_0157: leave.s IL_0159
+  IL_0159: ret
+=== METHOD TiaStMonitor.V20.CommentHover.Publish(System.Object,System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]) static=True attrs=PrivateScope, Public, Static, HideBySig
+  locals=0:System.Boolean, 1:System.Object
+  IL_0000: ldarg.0
+  IL_0001: brtrue.s IL_0004
+  IL_0003: ret
+  IL_0004: ldc.i4.0
+  IL_0005: stloc.0
+  IL_0006: ldsfld TiaStMonitor.V20.CommentHover.Gate [0x04000036]
+  IL_000B: dup
+  IL_000C: stloc.1
+  IL_000D: ldloca.s 0
+  IL_000F: call System.Threading.Monitor.Enter(System.Object,System.Boolean&) [0x0A000005]
+  IL_0014: ldarg.1
+  IL_0015: brfalse.s IL_001F
+  IL_0017: ldarg.1
+  IL_0018: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Count() [0x0A00009D]
+  IL_001D: brtrue.s IL_002D
+  IL_001F: ldsfld TiaStMonitor.V20.CommentHover.BoxesByView [0x04000037]
+  IL_0024: ldarg.0
+  IL_0025: callvirt System.Collections.Generic.Dictionary`2[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]].Remove(System.Object) [0x0A00009E]
+  IL_002A: pop
+  IL_002B: br.s IL_0039
+  IL_002D: ldsfld TiaStMonitor.V20.CommentHover.BoxesByView [0x04000037]
+  IL_0032: ldarg.0
+  IL_0033: ldarg.1
+  IL_0034: callvirt System.Collections.Generic.Dictionary`2[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]].set_Item(System.Object,System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]) [0x0A00009F]
+  IL_0039: leave.s IL_0045
+  IL_003B: ldloc.0
+  IL_003C: brfalse.s IL_0044
+  IL_003E: ldloc.1
+  IL_003F: call System.Threading.Monitor.Exit(System.Object) [0x0A00000C]
+  IL_0044: endfinally
+  IL_0045: ret
+=== METHOD TiaStMonitor.V20.CommentHover.FindType(System.String) static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=0:System.Reflection.Assembly, 1:System.Type, 2:System.Type, 3:System.Reflection.Assembly[], 4:System.Int32
+  IL_0000: call System.AppDomain.get_CurrentDomain() [0x0A0000A0]
+  IL_0005: callvirt System.AppDomain.GetAssemblies() [0x0A0000A1]
+  IL_000A: stloc.3
+  IL_000B: ldc.i4.0
+  IL_000C: stloc.s 4
+  IL_000E: br.s IL_0031
+  IL_0010: ldloc.3
+  IL_0011: ldloc.s 4
+  IL_0013: ldelem.ref
+  IL_0014: stloc.0
+  IL_0015: ldloc.0
+  IL_0016: ldarg.0
+  IL_0017: ldc.i4.0
+  IL_0018: callvirt System.Reflection.Assembly.GetType(System.String,System.Boolean) [0x0A000064]
+  IL_001D: stloc.1
+  IL_001E: ldloc.1
+  IL_001F: ldnull
+  IL_0020: call System.Type.op_Inequality(System.Type,System.Type) [0x0A000041]
+  IL_0025: brfalse.s IL_002B
+  IL_0027: ldloc.1
+  IL_0028: stloc.2
+  IL_0029: leave.s IL_003F
+  IL_002B: ldloc.s 4
+  IL_002D: ldc.i4.1
+  IL_002E: add
+  IL_002F: stloc.s 4
+  IL_0031: ldloc.s 4
+  IL_0033: ldloc.3
+  IL_0034: ldlen
+  IL_0035: conv.i4
+  IL_0036: blt.s IL_0010
+  IL_0038: leave.s IL_003D
+  IL_003A: pop
+  IL_003B: leave.s IL_003D
+  IL_003D: ldnull
+  IL_003E: ret
+  IL_003F: ldloc.2
+  IL_0040: ret
+=== METHOD TiaStMonitor.V20.CommentHover.OnMouseMovePostfix(System.Object,System.Windows.Forms.MouseEventArgs) static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=0:System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], 1:TiaStMonitor.V20.CommentHover+HoverBox, 2:System.Int32, 3:TiaStMonitor.V20.CommentHover+HoverBox, 4:System.Boolean, 5:System.Object, 6:System.Object[]
+  IL_0000: volatile.
+  IL_0002: ldsfld TiaStMonitor.V20.Session.Enabled [0x040000AA]
+  IL_0007: brfalse.s IL_000F
+  IL_0009: ldarg.0
+  IL_000A: brfalse.s IL_000F
+  IL_000C: ldarg.1
+  IL_000D: brtrue.s IL_0015
+  IL_000F: call TiaStMonitor.V20.CommentHover.HideTip() [0x0600006C]
+  IL_0014: ret
+  IL_0015: ldnull
+  IL_0016: stloc.0
+  IL_0017: ldc.i4.0
+  IL_0018: stloc.s 4
+  IL_001A: ldsfld TiaStMonitor.V20.CommentHover.Gate [0x04000036]
+  IL_001F: dup
+  IL_0020: stloc.s 5
+  IL_0022: ldloca.s 4
+  IL_0024: call System.Threading.Monitor.Enter(System.Object,System.Boolean&) [0x0A000005]
+  IL_0029: ldsfld TiaStMonitor.V20.CommentHover.BoxesByView [0x04000037]
+  IL_002E: ldarg.0
+  IL_002F: ldloca.s 0
+  IL_0031: callvirt System.Collections.Generic.Dictionary`2[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]].TryGetValue(System.Object,System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]&) [0x0A0000A2]
+  IL_0036: pop
+  IL_0037: leave.s IL_0045
+  IL_0039: ldloc.s 4
+  IL_003B: brfalse.s IL_0044
+  IL_003D: ldloc.s 5
+  IL_003F: call System.Threading.Monitor.Exit(System.Object) [0x0A00000C]
+  IL_0044: endfinally
+  IL_0045: ldnull
+  IL_0046: stloc.1
+  IL_0047: ldloc.0
+  IL_0048: brfalse.s IL_0092
+  IL_004A: ldc.i4.0
+  IL_004B: stloc.2
+  IL_004C: br.s IL_0089
+  IL_004E: ldloc.0
+  IL_004F: ldloc.2
+  IL_0050: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Item(System.Int32) [0x0A0000A3]
+  IL_0055: stloc.3
+  IL_0056: ldloc.3
+  IL_0057: brfalse.s IL_0085
+  IL_0059: ldloc.3
+  IL_005A: ldfld TiaStMonitor.V20.CommentHover+HoverBox.Text [0x0400003E]
+  IL_005F: call System.String.IsNullOrEmpty(System.String) [0x0A000007]
+  IL_0064: brtrue.s IL_0085
+  IL_0066: ldloc.3
+  IL_0067: ldflda TiaStMonitor.V20.CommentHover+HoverBox.Rect [0x0400003D]
+  IL_006C: ldarg.1
+  IL_006D: callvirt System.Windows.Forms.MouseEventArgs.get_X() [0x0A0000A4]
+  IL_0072: conv.r4
+  IL_0073: ldarg.1
+  IL_0074: callvirt System.Windows.Forms.MouseEventArgs.get_Y() [0x0A0000A5]
+  IL_0079: conv.r4
+  IL_007A: call System.Drawing.RectangleF.Contains(System.Single,System.Single) [0x0A0000A6]
+  IL_007F: brfalse.s IL_0085
+  IL_0081: ldloc.3
+  IL_0082: stloc.1
+  IL_0083: br.s IL_0092
+  IL_0085: ldloc.2
+  IL_0086: ldc.i4.1
+  IL_0087: add
+  IL_0088: stloc.2
+  IL_0089: ldloc.2
+  IL_008A: ldloc.0
+  IL_008B: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Count() [0x0A00009D]
+  IL_0090: blt.s IL_004E
+  IL_0092: ldsfld TiaStMonitor.V20.CommentHover.MouseMoveLogs [0x0400003C]
+  IL_0097: ldc.i4.8
+  IL_0098: bge IL_0124
+  IL_009D: ldsfld TiaStMonitor.V20.CommentHover.MouseMoveLogs [0x0400003C]
+  IL_00A2: ldc.i4.1
+  IL_00A3: add
+  IL_00A4: stsfld TiaStMonitor.V20.CommentHover.MouseMoveLogs [0x0400003C]
+  IL_00A9: ldc.i4.8
+  IL_00AA: newarr System.Object [0x01000001]
+  IL_00AF: stloc.s 6
+  IL_00B1: ldloc.s 6
+  IL_00B3: ldc.i4.0
+  IL_00B4: ldstr "SCL_MOUSE x="
+  IL_00B9: stelem.ref
+  IL_00BA: ldloc.s 6
+  IL_00BC: ldc.i4.1
+  IL_00BD: ldarg.1
+  IL_00BE: callvirt System.Windows.Forms.MouseEventArgs.get_X() [0x0A0000A4]
+  IL_00C3: box System.Int32 [0x0100003C]
+  IL_00C8: stelem.ref
+  IL_00C9: ldloc.s 6
+  IL_00CB: ldc.i4.2
+  IL_00CC: ldstr " y="
+  IL_00D1: stelem.ref
+  IL_00D2: ldloc.s 6
+  IL_00D4: ldc.i4.3
+  IL_00D5: ldarg.1
+  IL_00D6: callvirt System.Windows.Forms.MouseEventArgs.get_Y() [0x0A0000A5]
+  IL_00DB: box System.Int32 [0x0100003C]
+  IL_00E0: stelem.ref
+  IL_00E1: ldloc.s 6
+  IL_00E3: ldc.i4.4
+  IL_00E4: ldstr " boxes="
+  IL_00E9: stelem.ref
+  IL_00EA: ldloc.s 6
+  IL_00EC: ldc.i4.5
+  IL_00ED: ldloc.0
+  IL_00EE: brfalse.s IL_00F8
+  IL_00F0: ldloc.0
+  IL_00F1: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.CommentHover+HoverBox, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Count() [0x0A00009D]
+  IL_00F6: br.s IL_00F9
+  IL_00F8: ldc.i4.0
+  IL_00F9: box System.Int32 [0x0100003C]
+  IL_00FE: stelem.ref
+  IL_00FF: ldloc.s 6
+  IL_0101: ldc.i4.6
+  IL_0102: ldstr " hit="
+  IL_0107: stelem.ref
+  IL_0108: ldloc.s 6
+  IL_010A: ldc.i4.7
+  IL_010B: ldloc.1
+  IL_010C: ldnull
+  IL_010D: ceq
+  IL_010F: ldc.i4.0
+  IL_0110: ceq
+  IL_0112: box System.Boolean [0x01000047]
+  IL_0117: stelem.ref
+  IL_0118: ldloc.s 6
+  IL_011A: call System.String.Concat(System.Object[]) [0x0A00001D]
+  IL_011F: call TiaStMonitor.V20.Log.Write(System.String) [0x06000002]
+  IL_0124: ldloc.1
+  IL_0125: brtrue.s IL_012E
+  IL_0127: call TiaStMonitor.V20.CommentHover.HideTip() [0x0600006C]
+  IL_012C: leave.s IL_013E
+  IL_012E: ldloc.1
+  IL_012F: ldfld TiaStMonitor.V20.CommentHover+HoverBox.Text [0x0400003E]
+  IL_0134: call TiaStMonitor.V20.CommentHover.ShowTip(System.String) [0x0600006B]
+  IL_0139: leave.s IL_013E
+  IL_013B: pop
+  IL_013C: leave.s IL_013E
+  IL_013E: ret
+=== METHOD TiaStMonitor.V20.CommentHover.OnMouseLeavePostfix(System.Object) static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=
+  IL_0000: call TiaStMonitor.V20.CommentHover.HideTip() [0x0600006C]
+  IL_0005: ret
+=== METHOD TiaStMonitor.V20.CommentHover.ShowTip(System.String) static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=0:System.Drawing.Point, 1:System.Windows.Forms.Screen, 2:System.Exception, 3:System.TimeSpan, 4:System.Drawing.Rectangle, 5:System.Drawing.Rectangle, 6:System.Drawing.Rectangle, 7:System.Drawing.Rectangle
+  IL_0000: ldarg.0
+  IL_0001: call System.String.IsNullOrEmpty(System.String) [0x0A000007]
+  IL_0006: brfalse.s IL_0009
+  IL_0008: ret
+  IL_0009: ldarg.0
+  IL_000A: ldsfld TiaStMonitor.V20.CommentHover.LastTipText [0x0400003A]
+  IL_000F: call System.String.op_Equality(System.String,System.String) [0x0A0000A7]
+  IL_0014: brfalse.s IL_0039
+  IL_0016: call System.DateTime.get_UtcNow() [0x0A0000A8]
+  IL_001B: ldsfld TiaStMonitor.V20.CommentHover.LastTipShown [0x0400003B]
+  IL_0020: call System.DateTime.op_Subtraction(System.DateTime,System.DateTime) [0x0A0000A9]
+  IL_0025: stloc.3
+  IL_0026: ldloca.s 3
+  IL_0028: call System.TimeSpan.get_TotalMilliseconds() [0x0A0000AA]
+  IL_002D: ldc.r8 3000
+  IL_0036: bge.un.s IL_0039
+  IL_0038: ret
+  IL_0039: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_003E: brtrue IL_00DF
+  IL_0043: newobj System.Windows.Forms.Label..ctor() [0x0A0000AB]
+  IL_0048: stsfld TiaStMonitor.V20.CommentHover.TipLabel [0x04000039]
+  IL_004D: ldsfld TiaStMonitor.V20.CommentHover.TipLabel [0x04000039]
+  IL_0052: ldc.i4.1
+  IL_0053: callvirt System.Windows.Forms.Control.set_AutoSize(System.Boolean) [0x0A0000AC]
+  IL_0058: ldsfld TiaStMonitor.V20.CommentHover.TipLabel [0x04000039]
+  IL_005D: ldc.i4.6
+  IL_005E: newobj System.Windows.Forms.Padding..ctor(System.Int32) [0x0A0000AD]
+  IL_0063: callvirt System.Windows.Forms.Control.set_Padding(System.Windows.Forms.Padding) [0x0A0000AE]
+  IL_0068: ldsfld TiaStMonitor.V20.CommentHover.TipLabel [0x04000039]
+  IL_006D: ldc.i4 255
+  IL_0072: ldc.i4 255
+  IL_0077: ldc.i4 225
+  IL_007C: call System.Drawing.Color.FromArgb(System.Int32,System.Int32,System.Int32) [0x0A0000AF]
+  IL_0081: callvirt System.Windows.Forms.Control.set_BackColor(System.Drawing.Color) [0x0A0000B0]
+  IL_0086: ldsfld TiaStMonitor.V20.CommentHover.TipLabel [0x04000039]
+  IL_008B: call System.Drawing.Color.get_Black() [0x0A0000B1]
+  IL_0090: callvirt System.Windows.Forms.Control.set_ForeColor(System.Drawing.Color) [0x0A0000B2]
+  IL_0095: newobj TiaStMonitor.V20.CommentHover+PopupTipForm..ctor() [0x06000073]
+  IL_009A: stsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_009F: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_00A4: ldc.i4.1
+  IL_00A5: callvirt System.Windows.Forms.Form.set_FormBorderStyle(System.Windows.Forms.FormBorderStyle) [0x0A0000B3]
+  IL_00AA: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_00AF: ldc.i4.0
+  IL_00B0: callvirt System.Windows.Forms.Form.set_ShowInTaskbar(System.Boolean) [0x0A0000B4]
+  IL_00B5: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_00BA: ldc.i4.1
+  IL_00BB: callvirt System.Windows.Forms.Form.set_TopMost(System.Boolean) [0x0A0000B5]
+  IL_00C0: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_00C5: ldc.i4.0
+  IL_00C6: callvirt System.Windows.Forms.Form.set_StartPosition(System.Windows.Forms.FormStartPosition) [0x0A0000B6]
+  IL_00CB: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_00D0: callvirt System.Windows.Forms.Control.get_Controls() [0x0A0000B7]
+  IL_00D5: ldsfld TiaStMonitor.V20.CommentHover.TipLabel [0x04000039]
+  IL_00DA: callvirt System.Windows.Forms.Control+ControlCollection.Add(System.Windows.Forms.Control) [0x0A0000B8]
+  IL_00DF: ldsfld TiaStMonitor.V20.CommentHover.TipLabel [0x04000039]
+  IL_00E4: ldarg.0
+  IL_00E5: callvirt System.Windows.Forms.Control.set_Text(System.String) [0x0A0000B9]
+  IL_00EA: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_00EF: ldc.i4.1
+  IL_00F0: callvirt System.Windows.Forms.Control.set_AutoSize(System.Boolean) [0x0A0000AC]
+  IL_00F5: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_00FA: ldc.i4.0
+  IL_00FB: callvirt System.Windows.Forms.Form.set_AutoSizeMode(System.Windows.Forms.AutoSizeMode) [0x0A0000BA]
+  IL_0100: call System.Windows.Forms.Cursor.get_Position() [0x0A0000BB]
+  IL_0105: stloc.0
+  IL_0106: ldloca.s 0
+  IL_0108: ldc.i4.s 14
+  IL_010A: ldc.i4.s 18
+  IL_010C: call System.Drawing.Point.Offset(System.Int32,System.Int32) [0x0A0000BC]
+  IL_0111: ldloc.0
+  IL_0112: call System.Windows.Forms.Screen.FromPoint(System.Drawing.Point) [0x0A0000BD]
+  IL_0117: stloc.1
+  IL_0118: ldloca.s 0
+  IL_011A: call System.Drawing.Point.get_X() [0x0A000082]
+  IL_011F: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_0124: callvirt System.Windows.Forms.Control.get_Width() [0x0A0000BE]
+  IL_0129: add
+  IL_012A: ldloc.1
+  IL_012B: callvirt System.Windows.Forms.Screen.get_WorkingArea() [0x0A0000BF]
+  IL_0130: stloc.s 4
+  IL_0132: ldloca.s 4
+  IL_0134: call System.Drawing.Rectangle.get_Right() [0x0A0000C0]
+  IL_0139: ble.s IL_015C
+  IL_013B: ldloca.s 0
+  IL_013D: ldloc.1
+  IL_013E: callvirt System.Windows.Forms.Screen.get_WorkingArea() [0x0A0000BF]
+  IL_0143: stloc.s 5
+  IL_0145: ldloca.s 5
+  IL_0147: call System.Drawing.Rectangle.get_Right() [0x0A0000C0]
+  IL_014C: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_0151: callvirt System.Windows.Forms.Control.get_Width() [0x0A0000BE]
+  IL_0156: sub
+  IL_0157: call System.Drawing.Point.set_X(System.Int32) [0x0A0000C1]
+  IL_015C: ldloca.s 0
+  IL_015E: call System.Drawing.Point.get_Y() [0x0A000080]
+  IL_0163: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_0168: callvirt System.Windows.Forms.Control.get_Height() [0x0A0000C2]
+  IL_016D: add
+  IL_016E: ldloc.1
+  IL_016F: callvirt System.Windows.Forms.Screen.get_WorkingArea() [0x0A0000BF]
+  IL_0174: stloc.s 6
+  IL_0176: ldloca.s 6
+  IL_0178: call System.Drawing.Rectangle.get_Bottom() [0x0A0000C3]
+  IL_017D: ble.s IL_01A0
+  IL_017F: ldloca.s 0
+  IL_0181: ldloc.1
+  IL_0182: callvirt System.Windows.Forms.Screen.get_WorkingArea() [0x0A0000BF]
+  IL_0187: stloc.s 7
+  IL_0189: ldloca.s 7
+  IL_018B: call System.Drawing.Rectangle.get_Bottom() [0x0A0000C3]
+  IL_0190: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_0195: callvirt System.Windows.Forms.Control.get_Height() [0x0A0000C2]
+  IL_019A: sub
+  IL_019B: call System.Drawing.Point.set_Y(System.Int32) [0x0A0000C4]
+  IL_01A0: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_01A5: ldloc.0
+  IL_01A6: callvirt System.Windows.Forms.Form.set_Location(System.Drawing.Point) [0x0A0000C5]
+  IL_01AB: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_01B0: callvirt System.Windows.Forms.Control.get_Visible() [0x0A0000C6]
+  IL_01B5: brtrue.s IL_01C1
+  IL_01B7: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_01BC: callvirt System.Windows.Forms.Control.Show() [0x0A0000C7]
+  IL_01C1: ldarg.0
+  IL_01C2: stsfld TiaStMonitor.V20.CommentHover.LastTipText [0x0400003A]
+  IL_01C7: call System.DateTime.get_UtcNow() [0x0A0000A8]
+  IL_01CC: stsfld TiaStMonitor.V20.CommentHover.LastTipShown [0x0400003B]
+  IL_01D1: leave.s IL_01E1
+  IL_01D3: stloc.2
+  IL_01D4: ldstr "scl-tip"
+  IL_01D9: ldloc.2
+  IL_01DA: call TiaStMonitor.V20.Log.Error(System.String,System.Exception) [0x06000003]
+  IL_01DF: leave.s IL_01E1
+  IL_01E1: ret
+=== METHOD TiaStMonitor.V20.CommentHover.HideTip() static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=
+  IL_0000: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_0005: brfalse.s IL_001D
+  IL_0007: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_000C: callvirt System.Windows.Forms.Control.get_Visible() [0x0A0000C6]
+  IL_0011: brfalse.s IL_001D
+  IL_0013: ldsfld TiaStMonitor.V20.CommentHover.TipForm [0x04000038]
+  IL_0018: callvirt System.Windows.Forms.Control.Hide() [0x0A0000C8]
+  IL_001D: ldnull
+  IL_001E: stsfld TiaStMonitor.V20.CommentHover.LastTipText [0x0400003A]
+  IL_0023: leave.s IL_0028
+  IL_0025: pop
+  IL_0026: leave.s IL_0028
+  IL_0028: ret
+=== METHOD TiaStMonitor.V20.CommentHover+RefComparer.Equals(System.Object,System.Object) static=False attrs=PrivateScope, Public, Final, Virtual, HideBySig, VtableLayoutMask
+  locals=
+  IL_0000: ldarg.1
+  IL_0001: ldarg.2
+  IL_0002: call System.Object.ReferenceEquals(System.Object,System.Object) [0x0A000053]
+  IL_0007: ret
+=== METHOD TiaStMonitor.V20.CommentHover+RefComparer.GetHashCode(System.Object) static=False attrs=PrivateScope, Public, Final, Virtual, HideBySig, VtableLayoutMask
+  locals=
+  IL_0000: ldarg.1
+  IL_0001: call System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(System.Object) [0x0A000050]
+  IL_0006: ret
+=== METHOD TiaStMonitor.V20.CommentHover+PopupTipForm.get_ShowWithoutActivation() static=False attrs=PrivateScope, Family, Virtual, HideBySig, SpecialName
+  locals=
+  IL_0000: ldc.i4.1
+  IL_0001: ret

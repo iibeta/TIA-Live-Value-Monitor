@@ -1,0 +1,109 @@
+TITLE: WORD 显式转换 (S7-1200)
+SOURCE: ProgDatentypenzhCN.zip :: 65883487371/21033853195.htm
+
+﻿ 
+ WORD 显式转换 (S7-1200) 
+ WORD 显式转换
+ 显式转换选项
+ 下表列出了 WORD 数据类型显式转换的选项和指令：
+ 源
+ 目标
+ 转换
+ 说明
+ 指令助记符
+ WORD 1) 
+ BOOL
+ X
+ 可以是以下场景：
+ 如果源为“0”，则目标数据类型也为“0” 且使能输出 ENO 为“1”。
+ 如果只有源值的最低有效位 LSB 为“1”，则目标数据类型也为“1”且使能输出 ENO 为“1”。
+ 如果源值其它位不等于最低有效位，则目标数据类型根据最低有效位进行设置且使能输出 ENO 为“0”。
+ WORD_TO_BOOL
+ BYTE 1) 
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ WORD_TO_BYTE
+ DWORD 1) 
+ X
+ WORD_TO_DWORD
+ SINT
+ X
+ ENO = TRUE
+ #sint1 := WORD_TO_SINT(16#FFFF); // -1 至
+#sint1 := WORD_TO_SINT(16#FF80); // -128
+#sint1 := WORD_TO_SINT(16#0); // 0 至
+#sint1 := WORD_TO_SINT(16#007F); // 127
+ ENO = FALSE
+ #sint1 := WORD_TO_SINT(16#FF7F); // -129 至
+#sint1 := WORD_TO_SINT(16#8000); // -32768
+#sint1 := WORD_TO_SINT(16#0080); // 128 至
+#sint1 := WORD_TO_SINT(16#7FFF); // 32767
+ WORD_TO_SINT
+ USINT
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ WORD_TO_USINT
+ INT
+ X
+ WORD_TO_INT
+ UINT
+ X
+ WORD_TO_UINT
+ DINT
+ X
+ WORD_TO_DINT
+ UDINT
+ X
+ WORD_TO_UDINT
+ REAL
+ -
+ 不能进行显式转换
+ -
+ LREAL
+ -
+ -
+ TIME
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ WORD_TO_TIME
+ DTL
+ -
+ 不能进行显式转换
+ -
+ TOD
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ WORD_TO_TOD
+ DATE
+ X
+ WORD_TO_DATE
+ STRING
+ -
+ 不能进行显式转换
+ -
+ WSTRING
+ -
+ -
+ CHAR
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。
+ WORD_TO_CHAR
+ WCHAR
+ X
+ WORD_TO_WCHAR
+ WORD_BCD16
+ INT
+ X
+ 待转换值的数据类型为 WORD，而且是一个介于 -999 到 +999 之间的 BCD 编码值。转换结果为 INT 类型的整数（以二进制格式表示）。 进行实数转换。 如果位模式包括一个无效的四位二进制值，不会触发同步错误，仅会将状态位 OV 置位。
+ WORD_BCD16_TO_INT
+ BCD16
+ INT
+ X
+ BCD16_TO_INT
+ x: 可以转换
+ - : 不可转换
+ 1) 位串（BYTE、WORD、DWORD）将解释为位长度相同的无符号整数。 数据类型 BYTE 将解释为 USINT，WORD 将解释为 UINT，DWORD 将解释为 UDINT。
+ 参见 
+ WORD 
+ WORD 隐式转换 (S7-1200) 
+ 数据类型转换概述 (S7-1200)

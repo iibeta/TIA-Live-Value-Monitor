@@ -1,0 +1,46 @@
+TITLE: LOWER_BOUND：读取 ARRAY 的下限 (S7-1200, S7-1500)
+SOURCE: ProgSCL2MzhCN.zip :: 15889037451/81882533131.htm
+
+﻿ 
+ LOWER_BOUND：读取 ARRAY 的下限 (S7-1200, S7-1500) 
+ LOWER_BOUND：读取 ARRAY 的下限
+ 说明
+ 在函数块或函数的块接口中，可声明 ARRAY[*] 数据类型的变量。这些局部变量可读取 ARRAY 限值。此时，需要在 DIM 参数中指定维数。
+ 可以使用（读取 ARRAY 下限）指令，读取 ARRAY 变量的下限。
+ 说明 
+ 该指令的可用性
+ 该指令可用于于固件版本为 V4.2 及以上版本的 S7-1200 系列 CPU 和固件版本为 V2.0 及以上版本的 S7-1500 系列 CPU。
+ 参数
+ 下表列出了该指令的参数：
+ 参数
+ 声明
+ 数据类型
+ 存储区
+ 说明
+ ARR
+ Input
+ ARRAY​[*]
+ FB => InOut 部分
+ FC => Input 和 InOut 部分
+ 待读取可变下限的 ARRAY。
+ DIM
+ Input
+ UDINT
+ I、Q、M、D、L、P 或常量
+ 待读取可变下限的 ARRAY 维度。
+ 函数值
+ DINT
+ I、Q、M、D、L、P
+ 结果
+ 示例
+ 以下示例说明了该指令的工作原理：
+ SCL 
+ "Result" := LOWER_BOUND(ARR := #ARRAY_A,
+                         DIM := 2);
+ 该指令将从第二维度读取 ARRAY #ARRAY_A 的可变下限值。如果成功执行该指令，则结果将写入操作数“Result”中。
+ 参见 
+ 有效数据类型概述 
+ 有关 ARRAY 的基本信息 
+ 存储区 (S7-1500) 
+ SCL 的基础知识 
+ 存储区 (S7-1200)

@@ -1,0 +1,62 @@
+TITLE: 系统数据类型 ResolvedSymbol (S7-1500)
+SOURCE: ProgSCL2MzhCN.zip :: 15889037451/146790967563.htm
+
+﻿ 
+ 系统数据类型 ResolvedSymbol (S7-1500) 
+ 系统数据类型 ResolvedSymbol
+ 说明
+ 执行“运行期间进行符号化访问”功能时，需要使用系统数据类型“ResolvedSymbol”。该此系统数据类型也用于“CountOfElements”指令。该数据类型会保存对 PLC 程序中变量的引用，并会保存用于生成这些引用的状态信息。系统数据类型需位于优化存储器中。
+ 在固件版本 V3.0 及以上版本，系统数据类型“ResolvedSymbol”可声明为 PLC 数据类型的元素。 
+ 说明 
+ 查询被引用变量的数据类型
+ 使用“TypeOf”指令，可查询“ResolvedSymbol”所引用变量的数据类型。 
+ 另请参见“ TypeOf：检查数据类型为 VARIANT 或 ResolvedSymbol 的变量 ”
+ 系统数据类型的结构
+ 系统数据类型“ResolvedSymbol”具有以下可见元素：
+ 参数名称
+ 数据类型
+ 说明
+ resolved
+ BOOL
+ 指示符号是否成功解析：
+ resolved = FALSE + status = 0 
+=> 尚未尝试进行符号解析。
+ resolved = FALSE + status <> 0 
+=> 符号解析失败
+status 参数值指示无法解析的变量中的结构等级。
+负值表示因超出范围等原因导致该符号无法解析。
+正值表示变量不可访问或不可通过 HMI/OPC UA 或 Web API 写入。
+ resolved = TRUE + status = 0 
+=> 符号已成功解析。
+ resolved = TRUE + status <> 0 
+=> 符号已成功解析，但该 DB 由“RUN”模式下的后续加载结果覆盖。
+ status
+ INT
+ 元素“resolved”用于指示某个符号是否已成功解析。仅当符号成功解析时，status 参数的值为 0，且“ResolvedSymbol”结构中包含正确的信息。 
+ 除了这两个参数之外，系统数据类型还包含用于保存变量数据类型、长度和地址信息的内部参数，但这些参数不可访问。
+ 如果该符号解析错误，则参数“status” 返回以下值：
+ 错误代码 (W#16#...)
+ 说明
+ 8021
+ WSTRING 表示符号变量名称为空。
+ 8022
+ WSTRING 表示符号变量名称包含无效字符。
+ 8023
+ 被引用变量的数据类型声明缺失。 
+ 8024
+ 该引用指向的变量已不存在。可能被“RUN”模式下的下载操作覆盖。
+ 8054
+ 被引用变量的数据类型不受支持。
+ 80B4
+ 项目不一致。
+ 系统数据类型“ResolvedSymbol”中的无效引用
+ 如果在“RUN”模式下因加载过程导致被引用变量覆盖，则 SDT“ResolvedSymbol”中的引用可能变为无效。引用可能指向不存在的变量。“status”参数中的错误代码指示引用无效。 
+ 以下示例中显示了出错时如何中断 Move 指令的执行以及如何重新解析该符号：
+ 在调用“MoveResolvedSymbolsToBuffer”指令之前，需进行检查，确定符号解析是否成功以及“MoveResolvedSymbolsToBuffer”是否可以执行。
+ 即使符号解析成功，执行“MoveResolvedSymbolToBuffer”时也可能出错。例如，在 RUN 模式下因加载导致变量覆盖。此时，返回值“err”为复制失败的进程数。 
+ 如果识别到复制过程失败，则后续的 IF 指令将“EnableMove”设置为 FALSE。这样，系统将不再执行“MoveResolvedSymbolsToBuffer”。 
+ 之后，FOR 指令将进行检查，确定产生错误代码的相关符号。这些符号的错误代码将复制到“status”参数中。 
+ 同时，参数“resolved”设置为 FALSE。现在，需要重新使用异步操作指令“ResolveSymbols”进行符号解析。
+ 参见 
+ 运行期间进行符号化访问 (S7-1500) 
+ CountOfElements：获取 ARRAY 元素数量 (S7-1200, S7-1500)

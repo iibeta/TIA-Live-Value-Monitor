@@ -1,0 +1,138 @@
+﻿TYPE Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueCollector base=System.Object
+  CTOR (Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.IECPLTextEditor textEditor, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueContainerForDebugValueCollector debugValueContainer, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.GetDebugDetailNodes getDebugDetailNodes)
+  NESTED Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueCollector+DebugValueWithSettableAge enum=False
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.IECPLTextEditor m_TextEditor
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueContainerForDebugValueCollector DebugValueContainerForDebugValueCollector
+  FIELD System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand, Siemens.Simatic.Lang.PLInterface, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] m_DelayedWriteItems
+  FIELD System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand, Siemens.Simatic.Lang.PLInterface, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] m_DelayedReadItems
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.GetDebugDetailNodes GetDebugDetailNodes
+  METHOD System.Void CleanUpDebugValues()
+  METHOD System.Boolean RequestDebugValues(Siemens.Simatic.PlcLanguages.VatService.IMonitorHandler monitorHandler, System.Int32 netId, System.Int32 uId, Siemens.Simatic.PlcLanguages.VatService.MonitorMultiResultHandler jobResultAsync)
+  METHOD System.Void Update(System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.IDebugValue, Siemens.Simatic.Lang.PLInterface, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] results, System.Collections.Generic.List`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] readUids)
+  METHOD System.Void AddDebugItemToList(System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand, Siemens.Simatic.Lang.PLInterface, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] debugItems, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugItem debugItem, System.Int32 netId)
+  METHOD Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand GetNodeOperand(Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugItem item)
+  METHOD Siemens.Simatic.Lang.Model.Idents.XRefAccessKind GetIdentXrefKind(Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand operand, System.Int32 netId, System.Int32 uId)
+  METHOD System.Void AddOperandToDictionary(System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand, Siemens.Simatic.Lang.PLInterface, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] dictionary, System.Int32 key, Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand value)
+  METHOD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugElement, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] CollectDebugDetailNodes(System.Int32 uId)
+  METHOD Siemens.Automation.CommonServices.TextEditor.IPLINode GetParentBreakpointNode(Siemens.Automation.CommonServices.TextEditor.IPLINode node)
+  METHOD System.Boolean IsNodeInParentOrUnknow(Siemens.Automation.CommonServices.TextEditor.IPLINode node, Siemens.Automation.CommonServices.TextEditor.IPLINode parent)
+TYPE Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueContainer base=System.Object
+  CTOR ()
+  NESTED Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueContainer+<>c enum=False
+  FIELD System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Collections.Generic.Dictionary`2[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugInfoAccessMode, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null],[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueProxy, Siemens.Simatic.Lang.BlockEditorFrame, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] m_DebugValues
+  PROP System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Collections.Generic.Dictionary`2[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugInfoAccessMode, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null],[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueProxy, Siemens.Simatic.Lang.BlockEditorFrame, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] DebugValues
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugValue GetDebugValue(System.Int32 uid, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugInfoAccessMode accessMode)
+  METHOD System.Boolean IsDebugValueActual(System.Int32 uid, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugInfoAccessMode accessMode)
+  METHOD System.Void AddDebugValue(System.Int32 uid, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugInfoAccessMode accessMode, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugValue debugValue)
+  METHOD System.Void CleanupDebugValues()
+  METHOD System.Void DeleteDebugValue(System.Int32 uid)
+  METHOD System.Void DeleteAllDebugValues()
+  METHOD System.Void SetAllDebugValueAgeToOne()
+  METHOD System.Void AddDebugValue(System.Int32 uid, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugValue debugValue)
+  METHOD System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Collections.Generic.Dictionary`2[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugInfoAccessMode, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null],[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueProxy, Siemens.Simatic.Lang.BlockEditorFrame, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] get_DebugValues()
+  METHOD System.Void RemoveProxiesWithoutDebugValueTester()
+  METHOD System.Void RemoveProxiesWithoutDebugValue()
+TYPE Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueAppender base=System.Object
+  CTOR (Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.IECPLTextEditor textEditor, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueContainer debugValueContainer)
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.IECPLTextEditor m_TextEditor
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueContainer m_DebugValueContainer
+  METHOD Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.AppendJobResult AppendDebugValue(Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.IDebugJob job, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugItem debugItem)
+TYPE Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueProxy base=System.Object
+  CTOR (Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugValue debugValue)
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugValue m_DebugValue
+  FIELD System.Int32 m_Age
+  FIELD System.Boolean m_StatusValid
+  FIELD System.String m_OutputString
+  FIELD Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass m_DataType
+  FIELD System.Boolean m_Actualized
+  FIELD Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.ISplTypeInfo m_SplTypeInfo
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugValue DebugValue
+  PROP System.Boolean Actualized
+  PROP System.Boolean CachingActive
+  PROP System.Int32 InternalAge
+  PROP System.Boolean InternalStatusValid
+  PROP System.String InternalOutputString
+  PROP Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass InternalDataType
+  PROP System.Int32 Age
+  PROP System.Boolean StatusValid
+  PROP Siemens.Simatic.Lang.Model.Idents.Format OutputFormat
+  PROP System.String OutputString
+  PROP Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass DataType
+  PROP Siemens.Simatic.Lang.Model.Idents.Format DefaultFormat
+  PROP System.Collections.Generic.IEnumerable`1[[Siemens.Simatic.Lang.Model.Idents.Format, Siemens.Simatic.Lang.Model, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] PossibleFormatList
+  PROP Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.ISplTypeInfo Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugValue.SplTypeInfo
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugValue get_DebugValue()
+  METHOD System.Void set_DebugValue(Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugValue value)
+  METHOD System.Boolean get_Actualized()
+  METHOD System.Boolean get_CachingActive()
+  METHOD System.Int32 get_InternalAge()
+  METHOD System.Void set_InternalAge(System.Int32 value)
+  METHOD System.Boolean get_InternalStatusValid()
+  METHOD System.Void set_InternalStatusValid(System.Boolean value)
+  METHOD System.String get_InternalOutputString()
+  METHOD System.Void set_InternalOutputString(System.String value)
+  METHOD Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass get_InternalDataType()
+  METHOD System.Void set_InternalDataType(Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass value)
+  METHOD System.Void SetActualized(System.Boolean value)
+  METHOD System.Void CleanUp()
+  METHOD System.Int32 get_Age()
+  METHOD System.Void set_Age(System.Int32 value)
+  METHOD System.Boolean get_StatusValid()
+  METHOD Siemens.Simatic.Lang.Model.Idents.Format get_OutputFormat()
+  METHOD System.Void set_OutputFormat(Siemens.Simatic.Lang.Model.Idents.Format value)
+  METHOD System.String get_OutputString()
+  METHOD Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass get_DataType()
+  METHOD Siemens.Simatic.Lang.Model.Idents.Format get_DefaultFormat()
+  METHOD System.Collections.Generic.IEnumerable`1[[Siemens.Simatic.Lang.Model.Idents.Format, Siemens.Simatic.Lang.Model, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] get_PossibleFormatList()
+  METHOD Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.ISplTypeInfo Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugValue.get_SplTypeInfo()
+  METHOD System.Void SaveCurrentOutputString()
+  METHOD System.Void SaveCurrentDataType()
+TYPE Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugManager base=System.Object
+  CTOR (Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.IECPLTextEditor textEditor)
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.IECPLTextEditor m_TextEditor
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.Overlay.DebugOverlay m_DebugOverlay
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueContainer m_DebugValueContainer
+  FIELD System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DisplayFormat, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] m_DisplayFormats
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueAppender m_DebugValueAppender
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueCollector m_DebugValueCollector
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueContainer DebugValueContainer
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueContainerForDebugValueCollector DebugValueContainerForDebugValueCollector
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueAppender DebugValueAppender
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueCollector DebugValueCollector
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueContainer get_DebugValueContainer()
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueContainerForDebugValueCollector get_DebugValueContainerForDebugValueCollector()
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueAppender get_DebugValueAppender()
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueCollector get_DebugValueCollector()
+  METHOD System.Void ViewLogic_TreeChanging(System.Object sender, Siemens.Automation.CommonServices.TextEditor.PLIChangingEventArgs e)
+  METHOD System.Void Init()
+  METHOD System.Void Reset()
+  METHOD System.Void UpdateOverlayBounds()
+  METHOD System.Collections.Generic.Dictionary`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugElement, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] GetDebugNodes()
+  METHOD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugElement, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] GetDebugDetailNodes(System.Int32 visibleLineNumber)
+  METHOD System.Void CleanupDebugValues()
+  METHOD System.Boolean RequestDebugValues(Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.IDebugJob job, System.Drawing.Rectangle screenRectangle, System.Int32 uID)
+  METHOD System.Boolean RequestDebugValues(Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.IDebugJob job, System.Drawing.Rectangle screenRectangle, System.Int32[] uIDs)
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugItem DebugItemUderMouse(System.Drawing.Point location)
+  METHOD System.Void SetDisplayFormatForDebugItem(Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugItem debugItem, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DisplayFormat displayFormat)
+  METHOD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugItem, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] DebugItemsAll()
+  METHOD System.Void Dispose()
+  METHOD System.Void SetDebugValueCollectorMockForTest(Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueCollector debugValueColletor)
+  METHOD Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.AppendJobResult AddDebugValue(Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.IDebugJob job, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugItem debugItem)
+  METHOD System.Void Dispose(System.Boolean disposing)
+  METHOD System.Void SetDebugItemDisplayFormat(Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugItem debugItem)
+  METHOD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugElement, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] GetDebugDetailNodes(System.Int32 visibleLineNumber, System.Boolean filtered)
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueCollector CreateDebugValueCollector(Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.IECPLTextEditor textEditor, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.IDebugValueContainerForDebugValueCollector debugValueContainet, Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.GetDebugDetailNodes getDebugDetailNodes)
+  METHOD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.ITEDebugElement, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] <get_DebugValueCollector>b__13_0(System.Int32 visibleLineNumber)
+TYPE Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueCollector+DebugValueWithSettableAge base=Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.TEDebugValue
+  CTOR (Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.IDebugValue debugValue)
+  FIELD System.Int32 m_Age
+  PROP System.Int32 Age
+  METHOD System.Int32 get_Age()
+  METHOD System.Void set_Age(System.Int32 value)
+TYPE Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueContainer+<>c base=System.Object
+  CTOR ()
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueContainer+<>c <>9
+  FIELD System.Func`2[[System.Collections.Generic.KeyValuePair`2[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugInfoAccessMode, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null],[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueProxy, Siemens.Simatic.Lang.BlockEditorFrame, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] <>9__4_1
+  FIELD System.Func`2[[System.Collections.Generic.KeyValuePair`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Collections.Generic.Dictionary`2[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugInfoAccessMode, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null],[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueProxy, Siemens.Simatic.Lang.BlockEditorFrame, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] <>9__4_0
+  METHOD System.Boolean <CleanupDebugValues>b__4_0(System.Collections.Generic.KeyValuePair`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Collections.Generic.Dictionary`2[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugInfoAccessMode, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null],[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueProxy, Siemens.Simatic.Lang.BlockEditorFrame, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] debugValues)
+  METHOD System.Boolean <CleanupDebugValues>b__4_1(System.Collections.Generic.KeyValuePair`2[[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugInfoAccessMode, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null],[Siemens.Simatic.PlcLanguages.BlockEditorFrame.Controls.IECPLTextEditor.DebugSupport.DebugValueProxy, Siemens.Simatic.Lang.BlockEditorFrame, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null]] debugValue)

@@ -1,0 +1,923 @@
+﻿TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildContext base=System.Object
+  CTOR (Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXView view)
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXView m_View
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles Borderstyle
+  PROP System.Drawing.Color BackColor
+  PROP System.Boolean DebugMode
+  PROP System.Int32 TopBorder
+  PROP System.Int32 InternalHeight
+  PROP System.Drawing.Pen BorderPenSingleLine
+  PROP System.Drawing.Size InternalSize
+  PROP System.Drawing.SizeF ReferenceSpaceSize
+  PROP System.Boolean Focused
+  PROP System.Drawing.Point CaretLocation
+  PROP System.Drawing.SizeF ReferenceCharSize
+  PROP System.Int32 LineCount
+  PROP System.Int32 LineHeight
+  PROP System.Boolean IsDisablingSupported
+  PROP System.Boolean IsLoopMonitoringEnabled
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.ISTXContentManager ContentManager
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.DebugSupport.IDebugManager DebugManager
+  PROP System.Windows.Forms.Cursor Cursor
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings BlockDisplaySettings
+  PROP System.Drawing.Size MinimumSize
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles get_Borderstyle()
+  METHOD System.Drawing.Color get_BackColor()
+  METHOD System.Boolean get_DebugMode()
+  METHOD System.Int32 get_TopBorder()
+  METHOD System.Int32 get_InternalHeight()
+  METHOD System.Drawing.Pen get_BorderPenSingleLine()
+  METHOD System.Drawing.Size get_InternalSize()
+  METHOD System.Drawing.SizeF get_ReferenceSpaceSize()
+  METHOD System.Boolean get_Focused()
+  METHOD System.Drawing.Point get_CaretLocation()
+  METHOD System.Drawing.SizeF get_ReferenceCharSize()
+  METHOD System.Int32 get_LineCount()
+  METHOD System.Int32 get_LineHeight()
+  METHOD System.Boolean get_IsDisablingSupported()
+  METHOD System.Boolean get_IsLoopMonitoringEnabled()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.ISTXContentManager get_ContentManager()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.DebugSupport.IDebugManager get_DebugManager()
+  METHOD System.Windows.Forms.Cursor get_Cursor()
+  METHOD System.Void set_Cursor(System.Windows.Forms.Cursor value)
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings get_BlockDisplaySettings()
+  METHOD System.Drawing.Size get_MinimumSize()
+  METHOD System.Void GetViewAttributesOverlay(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles& borderstyle, System.Drawing.Color& bordercolor, System.Int32& leftborder, System.Int32& topborder, System.Drawing.Color& backgroundcolor, System.Drawing.Font& headerfont, System.Drawing.Font& cellfont, System.Drawing.Brush& cellbkgndbrush, System.Drawing.Brush& highlightbkgndbrush)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine GetDisplayLine(System.Int32 lineNumber)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine GetNextVisibleLine(System.Int32& lineNumber)
+  METHOD System.Void GetViewAttributesDebug(System.Drawing.Brush& trueBrush, System.Drawing.Brush& falseBrush, System.Drawing.Color& oldColor)
+  METHOD System.Boolean LineIsInsideOfLoop(System.Int32 lineNumber)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXSelectionInfo GetSelectionInfo(System.Int32 mouseY)
+  METHOD System.Int32 GetLineNumberFromPoint(System.Int32 mouseY)
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader base=System.Object
+  CTOR (Siemens.Automation.Basics.MultiLanguageString text, System.Int32 width, System.Int32 index, System.Int32 widthMin, System.Int32 widthMax)
+  FIELD System.Int32 m_Index
+  FIELD Siemens.Automation.Basics.MultiLanguageString m_Text
+  FIELD System.Int32 m_Width
+  FIELD System.Int32 m_WidthMin
+  FIELD System.Int32 m_WidthMax
+  PROP System.Int32 Index
+  PROP Siemens.Automation.Basics.MultiLanguageString Text
+  PROP System.Int32 Width
+  PROP System.Int32 MinWidth
+  METHOD System.Int32 get_Index()
+  METHOD Siemens.Automation.Basics.MultiLanguageString get_Text()
+  METHOD System.Void set_Text(Siemens.Automation.Basics.MultiLanguageString value)
+  METHOD System.Int32 get_Width()
+  METHOD System.Void set_Width(System.Int32 value)
+  METHOD System.Int32 get_MinWidth()
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewDebugInfo base=Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChild
+  CTOR (Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewChildContext context, System.Int32 order, System.String settingId)
+  NESTED Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewDebugInfo+<>c enum=False
+  FIELD System.Drawing.Brush m_OnlineCellBkgndBrush
+  FIELD System.Drawing.Brush m_STXOnlnValueBoolTBackBrush
+  FIELD System.Drawing.Brush m_STXOnlnValueBoolFBackBrush
+  FIELD System.Drawing.Color m_STXOnlnValueOldForeColor
+  FIELD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] m_InOutHeaders
+  FIELD System.Collections.Generic.List`1[[System.Drawing.Rectangle[], System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a]] m_InOutRectangles
+  FIELD System.Double m_InOutRatio
+  FIELD System.Single[] m_ColumnMaxTextWidth
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader m_ActiveHeader
+  FIELD System.Boolean m_WritingSettingsInProgress
+  FIELD System.Int32 m_ActiveHeaderLeft
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ToggleAndModifyHandler m_ToggleAndModifyHandler
+  FIELD System.Int32[] s_HeaderDefaultWidths
+  FIELD System.String c_MonitorLoopToolTipHelpId
+  FIELD System.String c_MonitorLoopTooltipResourceId
+  FIELD System.Int32 c_HeaderIndexRLO
+  FIELD System.Int32 c_HeaderIndexValue
+  FIELD System.Int32 c_HeaderIndexExtra
+  FIELD System.Int32 c_SnapRadius
+  FIELD System.Int32 c_SensitiveAreaWidth
+  PROP System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] InOutHeaders
+  PROP System.Int32 Width
+  METHOD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] get_InOutHeaders()
+  METHOD System.Void GetHeaderAreaBorder(System.Int32 column, System.Int32& leftborder, System.Int32& rightborder)
+  METHOD System.Void GetIOHeaderAreaBorder(System.Int32 column, System.Int32& leftborder, System.Int32& rightborder)
+  METHOD Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.AwlRequestIndex GetRequestIndexFromColumn(System.Int32 index)
+  METHOD System.Drawing.Rectangle GetTooltipRectFromPoint(System.Drawing.Point pt, System.Int32 leftoffset)
+  METHOD System.String GetTooltipTextFromPoint(System.Drawing.Point pt, System.Int32 leftoffset, System.String& cascadingToolTipHelpId)
+  METHOD System.Void Dispose(System.Boolean disposing)
+  METHOD System.Void HandleHotRect(System.Drawing.Point pt)
+  METHOD System.Void RemoveHotRect()
+  METHOD System.Boolean HasHotRect(System.Int32 lineNumber, System.Int32 segmentNumber)
+  METHOD System.Int32 get_Width()
+  METHOD System.Void set_Width(System.Int32 value)
+  METHOD System.Void Draw(System.Windows.Forms.PaintEventArgs e)
+  METHOD System.Boolean CheckCursorAction(System.Drawing.Point mousePoint)
+  METHOD System.Boolean ProcessMouseDown(System.Drawing.Point mousePoint)
+  METHOD System.Void ProcessMouseMove(System.Drawing.Point mousePoint)
+  METHOD System.Void ProcessMouseUp(System.Drawing.Point mousePoint)
+  METHOD System.Void ProcessDoubleClick(System.Drawing.Point mousePoint)
+  METHOD System.Void ReadSettings(Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings settings)
+  METHOD System.Void WriteSettings(Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings settings)
+  METHOD System.Void ApplySetting(System.String name, System.Object value)
+  METHOD System.Void ResizeActiveHeader(System.Drawing.Point mousePoint)
+  METHOD System.Boolean ResizeInOutColumns(System.Drawing.Point mousePoint)
+  METHOD System.Int32 ClampInOutColumnsResizeX(System.Int32 x, System.Int32 columnSumWidth)
+  METHOD System.Void AssignHeaderWidth(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader header, System.Object width)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader GetInOutHeaderAtResizePoint(System.Drawing.Point mousePoint)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader GetHeaderAtResizePoint(System.Drawing.Point mousePoint, System.Int32& headerLeft)
+  METHOD System.Void DrawInOutHeaders(System.Drawing.Graphics grfx, Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line, System.Drawing.Rectangle[]& headerRectangles)
+  METHOD System.Void DrawLines(System.Drawing.Graphics grfx)
+  METHOD System.Void DrawCallSeparator(System.Drawing.Graphics grfx, Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine curSTXLine)
+  METHOD System.Void DrawLine(System.Drawing.Graphics grfx, System.Drawing.Rectangle[] remainings, System.String[] debugStrings, System.Drawing.Color drawColor, System.Drawing.Brush[] backBrushes, System.Boolean considerHoverEffect)
+  METHOD System.Void DrawCurrentLineMarker(System.Drawing.Graphics grfx, System.Drawing.Rectangle rect)
+  METHOD System.Drawing.Rectangle[] GetDefaultGeometry(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine curSTXLine)
+  METHOD System.Drawing.Rectangle[] GetGeometryForCalls(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine curSTXLine)
+  METHOD System.Void GetLineData(System.Boolean lineBelongsToCall, Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.DebugSupport.IDebugValueIdentifier identifier, System.String[]& debugStrings, System.Boolean[]& debugLineContainsValues, System.Drawing.Color& drawColor, System.Drawing.Brush[]& backBrushes)
+  METHOD System.Single[] SaveTextWidth(System.Drawing.Graphics grfx, System.String[] debugStrings, System.Single[] columnMaxTextWidth)
+  METHOD System.String GetMonitorLoopTooltipStringFromResource()
+  METHOD System.Boolean IsMonitoringOfLineDisabled(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line, System.Int32 lineNumber)
+  METHOD System.Boolean LineIsInsideLoop(System.Int32 lineNumber)
+  METHOD System.Boolean LineCanHaveDebugValue(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line)
+  METHOD System.Drawing.Rectangle[] UnionRectangles(System.Drawing.Rectangle[] dest, System.Drawing.Rectangle[] rects)
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView base=Siemens.Simatic.PlcLanguages.BlockEditorFrame.AbstractUIControlWindowlessLayoutable
+  CTOR ()
+  NESTED Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+DomainSelectionProvider enum=False
+  NESTED Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+PrintHelper enum=False
+  NESTED Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+STXSessionState enum=False
+  NESTED Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+CaretShapeMode enum=True
+  NESTED Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea enum=True
+  NESTED Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+<>c enum=False
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea[] m_AllViewAreas
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXCaret m_Caret
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+CaretShapeMode m_CaretShapeMode
+  FIELD System.Drawing.Point m_CaretLocation
+  FIELD System.Int32 m_CaretLocationX_Aimed
+  FIELD System.Drawing.Point m_SelectionStart
+  FIELD System.Boolean m_ConsiderStoredAutoScrollPosition
+  FIELD System.Drawing.Point m_AutoScrollPosition
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles m_Borderstyle
+  FIELD System.Drawing.Color m_Bordercolor
+  FIELD System.Drawing.Pen m_BorderPenSingleLine
+  FIELD System.Drawing.Pen m_BorderPenDoubleLine
+  FIELD System.Drawing.Pen m_BorderPenLineNrArea
+  FIELD System.Drawing.Brush m_LineNrAreaBkgndBrush
+  FIELD System.Drawing.Pen m_LineNrAreaBkgndPen
+  FIELD System.Drawing.Brush m_LineNrAreaFocusBrush
+  FIELD System.Drawing.Brush m_LineNrAreaTextBrush
+  FIELD System.Drawing.Brush m_ReadonlyAreaBkgndBrush
+  FIELD System.Drawing.Brush m_BreakpointAreaBkgndBrush
+  FIELD System.Drawing.Color m_FormalParaAreaBkgndColor
+  FIELD System.Drawing.Brush m_FormalParaAreaBkgndBrush
+  FIELD System.Drawing.Pen m_BreakpointAreaBkgndPen
+  FIELD System.Drawing.Color m_TokenModeFrameColor
+  FIELD System.Drawing.Pen m_ContainerStructLinePen
+  FIELD System.Drawing.Pen m_MultiLineStructLinePen
+  FIELD System.Drawing.Brush m_HighlightCurrentLineBkgBrush
+  FIELD System.Drawing.Pen m_HighlightCurrentLineBkgPen
+  FIELD System.Drawing.Brush m_HighlightDirtyLineBkgBrush
+  FIELD System.Drawing.Brush m_HighlightAssociatedItemsBkgBrush
+  FIELD System.Drawing.Pen m_HighlightBorderPen
+  FIELD System.Drawing.Brush m_HighlightBrush
+  FIELD System.Drawing.Size m_MinimumSize
+  FIELD System.Drawing.SizeF m_ReferenceCharSize
+  FIELD System.Drawing.SizeF m_ReferenceSpaceSize
+  FIELD System.Drawing.Color m_SelectionForeColor
+  FIELD System.Drawing.Brush m_SelectionForeBrush
+  FIELD System.Drawing.Brush m_SelectionBackBrush
+  FIELD System.Drawing.Color m_SelectionForeColorUnfocused
+  FIELD System.Drawing.Brush m_SelectionForeBrushUnfocused
+  FIELD System.Drawing.Brush m_SelectionBackBrushUnfocused
+  FIELD System.Drawing.Pen m_FocusPen
+  FIELD System.Drawing.Brush m_FocusBrush
+  FIELD System.Drawing.Color m_FocusColor
+  FIELD System.Drawing.Brush m_HoverBrush
+  FIELD System.Drawing.Color m_HoverColor
+  FIELD System.Drawing.Brush m_WarningBackBrush
+  FIELD System.Drawing.Brush m_WarningBackBrush_ActualLine
+  FIELD System.Drawing.Brush m_ErrorBackBrush_ActualLine
+  FIELD System.Drawing.Pen m_ErrorSquigglePen
+  FIELD System.Drawing.Brush m_ErrorForeBrush
+  FIELD System.Drawing.Brush m_ErrorBackBrush
+  FIELD System.Drawing.Font m_ErrorFont
+  FIELD System.Drawing.Color m_InteractionHighlightAreaBackColorGradientStart
+  FIELD System.Drawing.Color m_InteractionHighlightAreaBackColorGradientEnd
+  FIELD System.Drawing.Brush m_InteractionHighlightAreaBackBrushGradientEnd
+  FIELD System.Drawing.Color m_InteractionHighlightAreaFrameColor
+  FIELD System.Drawing.Brush m_FailsafeOperandBkgndBrush
+  FIELD System.Drawing.Color m_STXOnlnViewBackColor
+  FIELD System.Drawing.Font m_STXOnlnHeaderFont
+  FIELD System.Drawing.Font m_STXOnlnValueFont
+  FIELD System.Drawing.Color m_STXOnlnValueForeColor
+  FIELD System.Drawing.Brush m_STXOnlnValueBackBrush
+  FIELD System.Drawing.Brush m_STXOnlnValueBoolTBackBrush
+  FIELD System.Drawing.Brush m_STXOnlnValueBoolFBackBrush
+  FIELD System.Drawing.Color m_STXOnlnValueOldForeColor
+  FIELD System.Drawing.Brush m_ComparisonElementBrush
+  FIELD System.Drawing.Brush m_ComparisonLineBrush
+  FIELD System.Boolean m_SuspendRedraw
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDragDropHandler m_FrameDragDropHandler
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.ISTXContentManager m_ContentManager
+  FIELD Siemens.Automation.CommonServices.ILocalSelectionProvider m_localSelectionProvider
+  FIELD Siemens.Automation.CommonServices.ILocalSelectionProvider m_PropertySelectionManager
+  FIELD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.STXDisplayObjectSegmentAttributes, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] m_LineSegmentAttributes
+  FIELD System.Boolean m_FocusIsMine
+  FIELD System.Drawing.StringFormat m_StringFormat
+  FIELD System.Drawing.Text.TextRenderingHint m_TextRenderingHint
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.STXDisplayObjectSegmentAttributes m_DefaultSegmentAttributes
+  FIELD System.Boolean m_SelectionIsActive
+  FIELD System.Boolean m_MouseLButtonHold
+  FIELD System.Drawing.Point m_DnDTargetPosition
+  FIELD System.Int32 m_DnDTargetPositionCharCount
+  FIELD System.Int32 m_DnDTargetPositionHorz
+  FIELD System.Drawing.Point m_InteractionHighlightArea
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine m_HoverObjLine
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment m_HoverObjSegment
+  FIELD System.Drawing.Rectangle m_HoverRect
+  FIELD System.Drawing.Rectangle m_HoverNonClientRect
+  FIELD System.Windows.Forms.Cursor m_MouseCursorWhenControlIsEntered
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXToolTipExtender m_ToolTipExtender
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXInfoRollout m_InfoRollout
+  FIELD System.Int32 m_LeftLineNumWidth
+  FIELD System.Int32 m_LeftNumCount
+  FIELD System.Int32 m_LeftNumCountMin
+  FIELD System.Int32 m_LeftLineNumWidthCalc
+  FIELD System.Int32 m_LeftBreakpointWidth
+  FIELD System.Int32 m_LeftBreakpointWidthCalc
+  FIELD System.Int32 m_LeftStructure
+  FIELD System.Int32 m_LeftBorder
+  FIELD System.Int32 m_TopBorder
+  FIELD System.Drawing.Rectangle m_LineNumberHotRect
+  FIELD System.Boolean m_ShowAssociatedItemsHighlight
+  FIELD System.Boolean m_ShowLineNumbers
+  FIELD System.Boolean m_ShowBreakPointArea
+  FIELD System.Boolean m_ShowContainerStructure
+  FIELD System.Boolean m_ShowTokenModeFrame
+  FIELD System.Boolean m_ShowViewObjectsStructure
+  FIELD System.Boolean m_ShowSuperUserToolTips
+  FIELD System.Boolean m_ShowAdditionalAbsoluteValues
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewSymInfo m_STXViewSymInfo
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewDebugInfo m_STXViewDebugInfo
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewTagInfo m_STXViewTagInfo
+  FIELD System.Boolean m_ShowAdditionalComments
+  FIELD System.Boolean m_ShowAdditionalCommentsHierarchy
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildrenManager m_STXViewChildrenManager
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXIntellisenseActivator m_STXIntellisenseActivator
+  FIELD System.Int32 m_Intellisense_LastCancelledLineNr
+  FIELD System.Collections.Generic.IList`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.IIntellisenseAutomaticModeData, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] m_Intellisense_AutomaticModeData
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXTemplateComboBoxActivator m_STXTemplateComboBoxActivator
+  FIELD System.Boolean m_HighlightCurrentLine
+  FIELD System.Boolean m_HighlightDirtyLine
+  FIELD System.Boolean m_IsDisposing
+  FIELD System.Boolean m_IsDisposed
+  FIELD System.Boolean m_DebugMode
+  FIELD System.Boolean m_KeepFocus
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.DebugSupport.DebugManager m_DebugManager
+  FIELD Siemens.Automation.Basics.ImageResource m_icon_forced
+  FIELD Siemens.Automation.Basics.ImageResource m_icon_forced_partly
+  FIELD Siemens.Automation.Basics.ImageResource m_icon_force_failed
+  FIELD System.Boolean m_ChangeViaXML
+  FIELD System.Object m_WorkedOnObject
+  FIELD System.Collections.Generic.List`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] m_ComparisonObjectIds
+  FIELD System.Collections.Generic.List`1[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] m_ComparisonLinesNumbers
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings m_DisplaySettings
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings m_BlockDisplaySettings
+  FIELD Siemens.Simatic.PlcLanguages.PLInterface.ILanguageServiceProvider m_LanguageServiceProvider
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.ILanguageControlContainer m_LanguageControlContainer
+  FIELD System.Boolean m_InitialDrawHappened
+  FIELD System.Boolean m_MustUpdateGrfxRelatedAttributes
+  FIELD Siemens.Automation.UI.Controls.WindowlessFramework.HostElement m_CurrentHostElement
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IHostElementEventHelper m_HostElementEventHelper
+  FIELD System.Single m_Scaling
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IScaleManager m_ScaleManager
+  FIELD System.Drawing.Size m_InternalSize
+  FIELD System.Boolean m_SuppressDefaultSelection
+  FIELD System.Windows.Forms.Keys m_Modifier
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Navigation.INavigationManager m_NavigationManager
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildContext m_STXViewChildContext
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.InvalidateViewWhenBreakpointServiceStartsRunning m_BreakpointStartsRunning
+  FIELD System.Boolean <SuspendTemplateCombobox>k__BackingField
+  FIELD System.Drawing.Point <CaretLocationForGotFocus>k__BackingField
+  FIELD System.Boolean <LastDragDropCancelled>k__BackingField
+  FIELD System.Boolean <DenyScaleManager>k__BackingField
+  FIELD System.EventHandler RequestPaletteExpand
+  FIELD System.Object s_ControlResized
+  FIELD System.Object s_SelectionChanged
+  FIELD System.Object s_DelayedSelectionChanged
+  FIELD System.Object s_SelectionChanging
+  FIELD System.Object s_ErrorStateChanged
+  FIELD System.Object s_HoverObjectsChanged
+  FIELD System.Object s_CaretLocationChanged
+  FIELD System.Object s_CaretLocationPixelChanged
+  FIELD System.Object s_ReferenceMetricsUpdated
+  FIELD System.Object s_CaretUpdateRequest
+  FIELD System.Drawing.Point s_InvalidScrollLocation
+  FIELD System.Int32 c_STXViewSymInfoKey
+  FIELD System.Int32 c_STXViewDebugInfoKey
+  FIELD System.Int32 c_STXViewTagInfoKey
+  FIELD System.Boolean IsZoomingOnGoing
+  PROP System.Drawing.Pen BorderPenSingleLine
+  PROP System.Boolean KeepFocus
+  PROP System.Boolean IsDisposed
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.IHelpDataProvider HelpServiceProvider
+  PROP System.Int32 LeftBorder
+  PROP System.Int32 TopBorder
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles Borderstyle
+  PROP System.Boolean SuspendRedraw
+  PROP System.Boolean SuspendTemplateCombobox
+  PROP System.Drawing.Size MinimumSize
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.ISTXContentManager ContentManager
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.IModifyOperand ModifyOperand
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.IOnlineValueTooltipExtender OnlineValueTooltipExtender
+  PROP System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.STXDisplayObjectSegmentAttributes, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] LineSegmentAttributes
+  PROP System.Drawing.SizeF ReferenceSpaceSize
+  PROP System.Drawing.SizeF ReferenceCharSize
+  PROP System.Boolean ShowLineNumbers
+  PROP System.Boolean ShowBreakPointArea
+  PROP System.Boolean ShowAssociatedItemHighlight
+  PROP System.Boolean ShowTokenModeFrame
+  PROP System.Boolean ShowViewObjectsStructure
+  PROP System.Boolean ShowContainerStructure
+  PROP System.Boolean ShowSuperUserToolTips
+  PROP System.Boolean ShowAdditionalAbsoluteValues
+  PROP System.Boolean ShowAdditionalComments
+  PROP System.Boolean ShowAdditionalCommentsHierarchy
+  PROP System.Boolean HighlightCurrentLine
+  PROP System.Boolean HighlightDirtyLine
+  PROP System.Boolean SelectionIsActive
+  PROP System.Drawing.Point CaretLocation
+  PROP System.Drawing.Point CaretLocationForGotFocus
+  PROP System.Drawing.Point CaretLocationPixel
+  PROP System.Boolean CaretVisibility
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+CaretShapeMode CaretShape
+  PROP System.Boolean Focused
+  PROP System.Int32 SelectionStart_X
+  PROP System.Int32 SelectionStart_Y
+  PROP System.Drawing.Rectangle HoverRect
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine HoverLine
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment HoverSegment
+  PROP System.Drawing.Rectangle HoverNonClientRect
+  PROP System.Boolean MouseLButtonHold
+  PROP System.Drawing.StringFormat StringFormat
+  PROP System.Drawing.Text.TextRenderingHint TextRenderingHint
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.DebugSupport.IDebugManager DebugManager
+  PROP System.Boolean ReadOnly
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings DisplaySettings
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings BlockDisplaySettings
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.IHostElementEventHelper HostElementEventHelper
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXIntellisenseActivator STXIntellisenseActivator
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXTemplateComboBoxActivator STXTemplateComboBoxActivator
+  PROP System.Int32 Intellisense_LastCancelledLineNr
+  PROP System.Collections.Generic.IList`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.IIntellisenseAutomaticModeData, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] Intellisense_AutomaticModeData
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXInfoRollout InfoRollout
+  PROP System.Boolean DebugMode
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.IScaleManager ScaleManager
+  PROP System.Drawing.Size InternalSize
+  PROP System.Int32 InternalHeight
+  PROP System.Int32 InternalWidth
+  PROP System.Boolean LastDragDropCancelled
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDragDropHandler FrameDragDropHandler
+  PROP Siemens.Simatic.PlcLanguages.BlockEditorFrame.Navigation.INavigationManager NavigationManager
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.IDebugLoopHandling DebugLoopHandling
+  PROP Siemens.Automation.UI.Controls.WindowlessFramework.UIElement UiElement
+  PROP System.Boolean ChangeViaXML
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildrenManager STXViewChildrenManager
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewSymInfo STXViewSymInfo
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewDebugInfo STXViewDebugInfo
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewTagInfo STXViewTagInfo
+  PROP Siemens.Simatic.PlcLanguages.PLInterface.ILanguageServiceProvider LanguageServiceProvider
+  PROP System.Object PrimarySelection
+  PROP System.Int32 SelectionCount
+  PROP System.Object WorkedOnObject
+  PROP Siemens.Automation.CommonServices.IDomainSelectionProvider DomainSelection
+  PROP System.Boolean IsPrimaryBasedMultiSelection
+  PROP System.Boolean DenyScaleManager
+  PROP System.Drawing.Font Font
+  METHOD System.Void RequestHelp(System.Windows.Forms.HelpEventArgs helpeventargs)
+  METHOD System.Void Siemens.Simatic.PlcLanguages.BlockEditorFrame.IPrepareGraphics.PrepareGraphics(System.Drawing.Graphics grfx)
+  METHOD System.Void add_RequestPaletteExpand(System.EventHandler value)
+  METHOD System.Void remove_RequestPaletteExpand(System.EventHandler value)
+  METHOD System.Void OnRequestPaletteExpand(System.EventArgs args)
+  METHOD System.Void Siemens.Simatic.PlcLanguages.BlockEditorFrame.Navigation.INavigationTarget.Enter(Siemens.Simatic.PlcLanguages.BlockEditorFrame.Navigation.NavigationType type)
+  METHOD System.Void OnParentChanged(System.EventArgs eventArgs)
+  METHOD System.Void Dispose(System.Boolean disposing)
+  METHOD System.Void OnPaint(System.Windows.Forms.PaintEventArgs e)
+  METHOD System.Boolean CheckBounds()
+  METHOD System.Boolean IsInputChar(System.Char charCode)
+  METHOD System.Boolean IsInputKey(System.Windows.Forms.Keys keyData)
+  METHOD System.Void OnLocationChanged(System.EventArgs eventArgs)
+  METHOD System.Void OnMouseClick(System.Windows.Forms.MouseEventArgs e)
+  METHOD System.Void OnMouseDown(System.Windows.Forms.MouseEventArgs e)
+  METHOD System.Void OnMouseUp(System.Windows.Forms.MouseEventArgs e)
+  METHOD System.Void OnMouseWheel(Siemens.Automation.UI.Controls.WindowlessFramework.MouseWheelEventArgs e)
+  METHOD System.Void OnMouseMove(System.Windows.Forms.MouseEventArgs e)
+  METHOD System.Void OnMouseEnter(System.EventArgs e)
+  METHOD System.Void OnMouseLeave(System.EventArgs e)
+  METHOD System.Void OnMouseDoubleClick(System.Windows.Forms.MouseEventArgs e)
+  METHOD System.Void OnKeyDown(System.Windows.Forms.KeyEventArgs e)
+  METHOD System.Void OnKeyPress(System.Windows.Forms.KeyPressEventArgs e)
+  METHOD System.Void OnGotFocus(Siemens.Simatic.PlcLanguages.BlockEditorFrame.GotFocusEventArgs e)
+  METHOD System.Void OnLostFocus(System.EventArgs e)
+  METHOD System.Void OnEnter(System.EventArgs e)
+  METHOD System.Void OnLeave(System.EventArgs e)
+  METHOD System.Drawing.Font get_Font()
+  METHOD System.Void set_Font(System.Drawing.Font value)
+  METHOD  GetLanguageService()
+  METHOD System.Object GetLanguageService(System.String typeName)
+  METHOD System.Drawing.Graphics CreatePreparedGraphics()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXTextRenderer CreateTextRenderer()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXTextRenderer CreateTextRenderer(System.Drawing.Graphics grfx)
+  METHOD System.Drawing.Size TransformSize(System.Drawing.Size size, System.Drawing.Drawing2D.CoordinateSpace destSpace, System.Drawing.Drawing2D.CoordinateSpace srcSpace, System.Boolean roundUp)
+  METHOD System.Drawing.Point TransformPoint(System.Drawing.Point point, System.Drawing.Drawing2D.CoordinateSpace destSpace, System.Drawing.Drawing2D.CoordinateSpace srcSpace, System.Boolean roundUp)
+  METHOD System.Drawing.Rectangle TransformRect(System.Drawing.Rectangle rect, System.Drawing.Drawing2D.CoordinateSpace destSpace, System.Drawing.Drawing2D.CoordinateSpace srcSpace, System.Boolean roundUp)
+  METHOD System.Drawing.Size InternalToExternalSize(System.Drawing.Size size)
+  METHOD System.Drawing.Size ExternalToInternalSize(System.Drawing.Size size)
+  METHOD System.Drawing.Point InternalToExternalPoint(System.Drawing.Point point, System.Boolean roundUp)
+  METHOD System.Drawing.Point ExternalToInternalPoint(System.Drawing.Point point, System.Boolean roundUp)
+  METHOD System.Boolean TryGetBlockDisplaySetting(System.String name, System.Object& value)
+  METHOD System.Drawing.Brush GetStatementLineBackgroundBrush(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line, System.Int32 linenr)
+  METHOD System.Drawing.Brush GetIndividualLineBackgroundBrush(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line)
+  METHOD System.Drawing.Brush GetIndividualSegmentBackgroundBrush(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment segment)
+  METHOD System.Drawing.Brush GetIndividualSegmentForgroundBrush(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment segment)
+  METHOD System.Boolean IsCompareLine(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line)
+  METHOD System.Boolean IsCompareSegment(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment segment)
+  METHOD System.Void EnsureCaretVisibility(System.Drawing.Point caretpixelpos)
+  METHOD Siemens.Automation.ObjectFrame.ICoreObject GetFolderData()
+  METHOD System.Int16 GetKeyState(System.Int32 vKey)
+  METHOD System.Boolean UpdateDisplaySettings()
+  METHOD System.Void SetDisplaySettings(System.String name, System.Object value)
+  METHOD System.Void ReadDrawSettings()
+  METHOD System.Void SetDnDTargetPositions(System.Int32 targetposx, System.Int32 targetposy, System.Int32 charcount, System.Int32 targetposhorz)
+  METHOD System.Int32 LineNrFromScreenPoint(System.Drawing.Point point)
+  METHOD System.Void InitializeComponent()
+  METHOD System.Void STXViewChildrenManager_LeftOrWidthChanged(System.Object sender, System.EventArgs e)
+  METHOD System.Void DrawBackground(System.Drawing.Graphics grfx)
+  METHOD System.Void DrawBorder(System.Drawing.Graphics grfx)
+  METHOD System.Void CalcVisibleLineArea(System.Drawing.Rectangle cliprect, System.Int32& firstlinenumber, System.Int32& lastlinenumber)
+  METHOD System.Void DrawStatementLineTextSegments(System.Drawing.Graphics grfx, Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line, System.Drawing.Brush overridebrush)
+  METHOD System.Void DrawStatementLineText(System.Drawing.Graphics grfx, Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line, System.Int32 linenr, System.Drawing.Point& selstart, System.Drawing.Point& selend)
+  METHOD System.Boolean IsForceOk(Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IIdent ident)
+  METHOD System.Void DrawStatementLineBackground(System.Drawing.Graphics grfx, Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line, System.Int32 linenr, System.Drawing.Point& selstart, System.Drawing.Point& selend)
+  METHOD System.Void DrawStatementLine(System.Drawing.Graphics grfx, Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line, System.Int32 linenr, System.Drawing.Point& selstart, System.Drawing.Point& selend)
+  METHOD System.Void DrawStatementLineIcon(System.Drawing.Graphics grfx, Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line)
+  METHOD System.Void DrawAssociatedItemHighlight(System.Drawing.Graphics grfx, System.Drawing.Rectangle cliprect)
+  METHOD System.Void DrawNonClientItems(System.Drawing.Graphics grfx, System.Drawing.Rectangle cliprect)
+  METHOD System.Void DrawAdditionalInternalInfos(System.Drawing.Graphics grfx, System.Drawing.Rectangle cliprect)
+  METHOD System.Void DrawLines(System.Drawing.Graphics grfx, System.Drawing.Rectangle cliprect)
+  METHOD System.Void DrawCaretRect(System.Drawing.Graphics grfx)
+  METHOD System.Void DrawDnDTargetPosition(System.Drawing.Graphics grfx)
+  METHOD System.Void DrawDnDTargetPositionHorz(System.Drawing.Graphics grfx)
+  METHOD System.Void DrawSquiggels(System.Drawing.Graphics grfx, System.Int32 X, System.Int32 Y, System.Int32 Width)
+  METHOD System.Boolean IsLineNumberValid(System.Int32 lineNumber)
+  METHOD System.Boolean IsCaretLocationValid(System.Int32 x, System.Int32 y)
+  METHOD System.Void Recalculate(System.Boolean recalculatelines)
+  METHOD System.Void Recalculate(System.Drawing.Graphics grfx, System.Boolean recalculatelines)
+  METHOD System.Drawing.Point GetCaretLocationPixel(System.Int32 x, System.Int32 y)
+  METHOD System.Drawing.Point GetCaretLocationPixel(System.Int32 x, System.Int32 y, System.Drawing.Graphics grfx)
+  METHOD System.Void STXCaret_CaretLocationPixelChanged(System.Object sender, Siemens.Simatic.PlcLanguages.StatementTextEditor.View.CaretLocationPixelChangedEventArgs e)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea GetViewAreaFromPoint(System.Drawing.Point pt)
+  METHOD System.Void UpdateHoverObjects(System.Drawing.Point pt)
+  METHOD System.Void DrawBreakpoint(System.Drawing.Graphics grfx, Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line)
+  METHOD System.Void HandleLineNumberHotRect(System.Drawing.Point point)
+  METHOD System.Void DrawLineNumberHotRect(System.Drawing.Graphics grfx)
+  METHOD System.Void RemoveLineNumberHotRect()
+  METHOD System.Void RemoveLineNumberHotRect(System.Drawing.Graphics grfx)
+  METHOD System.Void RemoveHoverObjects()
+  METHOD System.Void RemoveHoverRect()
+  METHOD System.Void StoreAimedCaretLocation(System.Int32 x)
+  METHOD System.Collections.Generic.IEnumerable`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] GetSegmentsInSelection()
+  METHOD System.Collections.Generic.IEnumerable`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] GetSegmentsInSelectionPlusPrimarySelection()
+  METHOD System.Void SwitchDebugMode()
+  METHOD System.Void HandleAdditionalAbsoluteValues()
+  METHOD System.Void DoShowAdditionalAbsoluteValues()
+  METHOD System.Void HandleTagComments()
+  METHOD System.Void DoShowTagComments()
+  METHOD System.Void AvoidCaretOverlayOverlap()
+  METHOD System.Boolean IsTypeTemplateParameter(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.TemplateParameterInfo info)
+  METHOD System.Void Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXView.Activate()
+  METHOD System.Windows.Forms.DragDropEffects Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXView.DoDragDrop(System.Object data, System.Windows.Forms.DragDropEffects allowedEffects)
+  METHOD System.Void Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXView.add_Validating(System.ComponentModel.CancelEventHandler value)
+  METHOD System.Void Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXView.remove_Validating(System.ComponentModel.CancelEventHandler value)
+  METHOD System.Boolean Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXView.Focus()
+  METHOD System.Drawing.Point Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXView.PointToClient(System.Drawing.Point point)
+  METHOD System.Drawing.Rectangle Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXView.RectangleToScreen(System.Drawing.Rectangle rect)
+  METHOD Siemens.Automation.UI.Controls.WindowlessFramework.HostElement Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXView.FindHostElement()
+  METHOD System.Drawing.Pen get_BorderPenSingleLine()
+  METHOD System.Void set_BorderPenSingleLine(System.Drawing.Pen value)
+  METHOD System.Boolean get_KeepFocus()
+  METHOD System.Void set_KeepFocus(System.Boolean value)
+  METHOD System.Boolean get_IsDisposed()
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IHelpDataProvider get_HelpServiceProvider()
+  METHOD System.Int32 get_LeftBorder()
+  METHOD System.Int32 get_TopBorder()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles get_Borderstyle()
+  METHOD System.Void set_Borderstyle(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles value)
+  METHOD System.Boolean get_SuspendRedraw()
+  METHOD System.Void set_SuspendRedraw(System.Boolean value)
+  METHOD System.Boolean get_SuspendTemplateCombobox()
+  METHOD System.Void set_SuspendTemplateCombobox(System.Boolean value)
+  METHOD System.Drawing.Size get_MinimumSize()
+  METHOD System.Void set_MinimumSize(System.Drawing.Size value)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.ISTXContentManager get_ContentManager()
+  METHOD System.Void set_ContentManager(Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.ISTXContentManager value)
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IModifyOperand get_ModifyOperand()
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IOnlineValueTooltipExtender get_OnlineValueTooltipExtender()
+  METHOD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.STXDisplayObjectSegmentAttributes, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] get_LineSegmentAttributes()
+  METHOD System.Drawing.SizeF get_ReferenceSpaceSize()
+  METHOD System.Drawing.SizeF get_ReferenceCharSize()
+  METHOD System.Boolean get_ShowLineNumbers()
+  METHOD System.Void set_ShowLineNumbers(System.Boolean value)
+  METHOD System.Boolean get_ShowBreakPointArea()
+  METHOD System.Void set_ShowBreakPointArea(System.Boolean value)
+  METHOD System.Boolean get_ShowAssociatedItemHighlight()
+  METHOD System.Void set_ShowAssociatedItemHighlight(System.Boolean value)
+  METHOD System.Boolean get_ShowTokenModeFrame()
+  METHOD System.Void set_ShowTokenModeFrame(System.Boolean value)
+  METHOD System.Boolean get_ShowViewObjectsStructure()
+  METHOD System.Void set_ShowViewObjectsStructure(System.Boolean value)
+  METHOD System.Boolean get_ShowContainerStructure()
+  METHOD System.Void set_ShowContainerStructure(System.Boolean value)
+  METHOD System.Boolean get_ShowSuperUserToolTips()
+  METHOD System.Void set_ShowSuperUserToolTips(System.Boolean value)
+  METHOD System.Boolean get_ShowAdditionalAbsoluteValues()
+  METHOD System.Void set_ShowAdditionalAbsoluteValues(System.Boolean value)
+  METHOD System.Boolean get_ShowAdditionalComments()
+  METHOD System.Void set_ShowAdditionalComments(System.Boolean value)
+  METHOD System.Boolean get_ShowAdditionalCommentsHierarchy()
+  METHOD System.Void set_ShowAdditionalCommentsHierarchy(System.Boolean value)
+  METHOD System.Boolean get_HighlightCurrentLine()
+  METHOD System.Void set_HighlightCurrentLine(System.Boolean value)
+  METHOD System.Boolean get_HighlightDirtyLine()
+  METHOD System.Void set_HighlightDirtyLine(System.Boolean value)
+  METHOD System.Boolean get_SelectionIsActive()
+  METHOD System.Drawing.Point get_CaretLocation()
+  METHOD System.Void set_CaretLocation(System.Drawing.Point value)
+  METHOD System.Drawing.Point get_CaretLocationForGotFocus()
+  METHOD System.Void set_CaretLocationForGotFocus(System.Drawing.Point value)
+  METHOD System.Drawing.Point get_CaretLocationPixel()
+  METHOD System.Void set_CaretVisibility(System.Boolean value)
+  METHOD System.Boolean get_CaretVisibility()
+  METHOD System.Void set_CaretShape(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+CaretShapeMode value)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+CaretShapeMode get_CaretShape()
+  METHOD System.Boolean get_Focused()
+  METHOD System.Int32 get_SelectionStart_X()
+  METHOD System.Void set_SelectionStart_X(System.Int32 value)
+  METHOD System.Int32 get_SelectionStart_Y()
+  METHOD System.Void set_SelectionStart_Y(System.Int32 value)
+  METHOD System.Drawing.Rectangle get_HoverRect()
+  METHOD System.Void set_HoverRect(System.Drawing.Rectangle value)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine get_HoverLine()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment get_HoverSegment()
+  METHOD System.Drawing.Rectangle get_HoverNonClientRect()
+  METHOD System.Void add_HoverObjectsChanged(System.EventHandler value)
+  METHOD System.Void remove_HoverObjectsChanged(System.EventHandler value)
+  METHOD System.Void add_CaretLocationChanged(System.EventHandler`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.CaretLocationChangedEventArgs, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] value)
+  METHOD System.Void remove_CaretLocationChanged(System.EventHandler`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.CaretLocationChangedEventArgs, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] value)
+  METHOD System.Void add_CaretLocationPixelChanged(System.EventHandler`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.CaretLocationPixelChangedEventArgs, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] value)
+  METHOD System.Void remove_CaretLocationPixelChanged(System.EventHandler`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.CaretLocationPixelChangedEventArgs, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] value)
+  METHOD System.Void add_ReferenceMetricsUpdated(System.EventHandler value)
+  METHOD System.Void remove_ReferenceMetricsUpdated(System.EventHandler value)
+  METHOD System.Void add_CaretUpdateRequest(System.EventHandler value)
+  METHOD System.Void remove_CaretUpdateRequest(System.EventHandler value)
+  METHOD System.Void SetInteractionHighlightArea(System.Drawing.Point area)
+  METHOD System.Boolean get_MouseLButtonHold()
+  METHOD System.Void set_MouseLButtonHold(System.Boolean value)
+  METHOD System.Drawing.StringFormat get_StringFormat()
+  METHOD System.Drawing.Text.TextRenderingHint get_TextRenderingHint()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.DebugSupport.IDebugManager get_DebugManager()
+  METHOD System.Boolean get_ReadOnly()
+  METHOD System.Void set_ReadOnly(System.Boolean value)
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings get_DisplaySettings()
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings get_BlockDisplaySettings()
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IHostElementEventHelper get_HostElementEventHelper()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXIntellisenseActivator get_STXIntellisenseActivator()
+  METHOD System.Void set_STXIntellisenseActivator(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXIntellisenseActivator value)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXTemplateComboBoxActivator get_STXTemplateComboBoxActivator()
+  METHOD System.Void set_STXTemplateComboBoxActivator(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXTemplateComboBoxActivator value)
+  METHOD System.Int32 get_Intellisense_LastCancelledLineNr()
+  METHOD System.Void set_Intellisense_LastCancelledLineNr(System.Int32 value)
+  METHOD System.Collections.Generic.IList`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.IIntellisenseAutomaticModeData, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] get_Intellisense_AutomaticModeData()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXInfoRollout get_InfoRollout()
+  METHOD System.Boolean get_DebugMode()
+  METHOD System.Void set_DebugMode(System.Boolean value)
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IScaleManager get_ScaleManager()
+  METHOD System.Void set_ScaleManager(Siemens.Simatic.PlcLanguages.BlockEditorFrame.IScaleManager value)
+  METHOD System.Drawing.Size get_InternalSize()
+  METHOD System.Void set_InternalSize(System.Drawing.Size value)
+  METHOD System.Int32 get_InternalHeight()
+  METHOD System.Void set_InternalHeight(System.Int32 value)
+  METHOD System.Int32 get_InternalWidth()
+  METHOD System.Void set_InternalWidth(System.Int32 value)
+  METHOD System.Boolean get_LastDragDropCancelled()
+  METHOD System.Void set_LastDragDropCancelled(System.Boolean value)
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDragDropHandler get_FrameDragDropHandler()
+  METHOD Siemens.Simatic.PlcLanguages.BlockEditorFrame.Navigation.INavigationManager get_NavigationManager()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.IDebugLoopHandling get_DebugLoopHandling()
+  METHOD Siemens.Automation.UI.Controls.WindowlessFramework.UIElement get_UiElement()
+  METHOD System.Void InitialDrawHappened()
+  METHOD System.Void OnHostElementChanged(Siemens.Automation.UI.Controls.WindowlessFramework.HostElement newHostElement, Siemens.Automation.UI.Controls.WindowlessFramework.HostElement oldHostElement)
+  METHOD System.Void DisplaySettingsSettingChanged(System.Object sender, Siemens.Simatic.PlcLanguages.BlockEditorFrame.DisplaySettingChangedEventArgs argument)
+  METHOD System.Void OnCaretUpdateRequest(System.EventArgs e)
+  METHOD System.Void OnSizeChanged(System.EventArgs e)
+  METHOD System.Void OnInternalSizeChanged(System.EventArgs e)
+  METHOD System.Void OnControlResized(Siemens.Simatic.PlcLanguages.BlockEditorFrame.ControlResizeEventArgs e)
+  METHOD System.Void OnSelectionChanging(System.EventArgs e)
+  METHOD System.Void OnSelectionChanged(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment selectedSegment)
+  METHOD System.Void OnErrorStateChanged(System.EventArgs e)
+  METHOD System.Void ContentManager_DrawSettingsChanged(System.Object sender, System.EventArgs e)
+  METHOD System.Void ContentManager_ModelChanged(System.Object sender, Siemens.Simatic.PlcLanguages.StatementTextEditor.Controller.ModelChangedEventArgs e)
+  METHOD System.Void ContentManager_OperandRepresentationChanged(System.Object sender, System.EventArgs e)
+  METHOD System.Void ContentManager_CreateErrorMessagesFinished(System.Object sender, System.EventArgs e)
+  METHOD System.Void DisplayFormats_FormatChanged(System.Object sender, System.EventArgs e)
+  METHOD System.Void OnHoverObjectsChanged(System.EventArgs e)
+  METHOD System.Void STXView_Validating(System.Object sender, System.ComponentModel.CancelEventArgs e)
+  METHOD System.Void STXView_Validated(System.Object sender, System.EventArgs e)
+  METHOD System.Void OnCaretLocationChanged(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.CaretLocationChangedEventArgs e)
+  METHOD System.Void OnCaretLocationPixelChanged(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.CaretLocationPixelChangedEventArgs e)
+  METHOD System.Void OnReferenceMetricsUpdated(System.EventArgs e)
+  METHOD System.Void STXView_DragEnter(System.Object sender, System.Windows.Forms.DragEventArgs e)
+  METHOD System.Void STXView_DragEnterInternal(System.Object sender, System.Windows.Forms.DragEventArgs e)
+  METHOD System.Void STXView_DragOver(System.Object sender, System.Windows.Forms.DragEventArgs e)
+  METHOD System.Void STXView_DragOverInternal(System.Object sender, System.Windows.Forms.DragEventArgs e)
+  METHOD System.Void STXView_DragLeave(System.Object sender, System.EventArgs e)
+  METHOD System.Void STXView_DragLeaveInternal(System.Object sender, System.EventArgs e)
+  METHOD System.Void STXView_DragDrop(System.Object sender, System.Windows.Forms.DragEventArgs e)
+  METHOD System.Void STXView_DragDropInternal(System.Object sender, System.Windows.Forms.DragEventArgs e)
+  METHOD System.Void GetViewAreaBorders(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea area, System.Int32& leftborder, System.Int32& rightborder)
+  METHOD System.Windows.Forms.Control GetParentContainer()
+  METHOD System.IAsyncResult BeginInvoke(System.Delegate method, System.Object[] arguments)
+  METHOD System.IAsyncResult BeginInvoke(System.Delegate method)
+  METHOD System.Object Invoke(System.Delegate method, System.Object[] arguments)
+  METHOD System.Object Invoke(System.Delegate method)
+  METHOD System.Void RemoveDragImage()
+  METHOD System.Void SetDnDTargetPosition(System.Int32 targetposx, System.Int32 targetposy, System.Int32 charcount, System.Int32 targethorz)
+  METHOD System.Void SetDnDTargetPosition(System.Int32 targetposx, System.Int32 targetposy, System.Int32 charcount)
+  METHOD System.Void SetDnDTargetPosition(System.Int32 targetposx, System.Int32 targetposy)
+  METHOD System.Void SetDnDTargetPosition(System.Int32 targetposy)
+  METHOD System.Void ResetSelection()
+  METHOD System.Void SetSelection(System.Int32 startcolumn, System.Int32 startlinenumber, System.Int32 endcolumn, System.Int32 endlinenumber, System.Boolean storeaimedendcolumn, System.Boolean ensureSelectionVisible)
+  METHOD System.Void Redraw(System.Windows.Forms.PaintEventArgs e)
+  METHOD System.Void UpdateReferenceMetrics(System.Drawing.Graphics grfx, System.Drawing.Font currfont)
+  METHOD System.Void EnsureSelectionVisibility()
+  METHOD System.Void EnsureCaretVisibility()
+  METHOD System.Void GetViewAttributesOverlay(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles& borderstyle, System.Drawing.Color& bordercolor, System.Int32& leftborder, System.Int32& topborder, System.Drawing.Color& backgroundcolor, System.Drawing.Font& headerfont, System.Drawing.Font& cellfont, System.Drawing.Brush& cellbkgndbrush, System.Drawing.Brush& highlightbkgndbrush)
+  METHOD System.Void GetViewAttributesDebug(System.Drawing.Brush& trueBrush, System.Drawing.Brush& falseBrush, System.Drawing.Color& oldColor)
+  METHOD System.Void GetViewAttributesDebugValueColors(System.Drawing.Color& upToDateValueColor, System.Drawing.Color& oldValueColor)
+  METHOD System.Int32 CalcPixelLineFromLineNumber(System.Int32 linenumber)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXSelectionInfo BuildSelectionInfo(Siemens.Simatic.PlcLanguages.StatementTextEditor.STXDefinitions+BuildSelectionInfoMode currmode)
+  METHOD System.Void ReApplySelectionInfo(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXSelectionInfo selinfo)
+  METHOD System.Boolean IsPointInStructureArea(System.Drawing.Point point)
+  METHOD System.Boolean IsPointInLineNumberArea(System.Drawing.Point point)
+  METHOD System.Boolean IsPointInBreakpointArea(System.Drawing.Point point)
+  METHOD System.Boolean IsPointInOverlayArea(System.Drawing.Point point)
+  METHOD System.Boolean IsPointInNonClientArea(System.Drawing.Point point)
+  METHOD System.Boolean IsPointInSelection(System.Drawing.Point point)
+  METHOD System.Boolean IsPointInSelectionStart(System.Drawing.Point point)
+  METHOD System.Boolean IsPointInSelectionEnd(System.Drawing.Point point)
+  METHOD System.Void CaretLocationChangedByUser()
+  METHOD System.Boolean get_ChangeViaXML()
+  METHOD System.Void set_ChangeViaXML(System.Boolean value)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildrenManager get_STXViewChildrenManager()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewSymInfo get_STXViewSymInfo()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewDebugInfo get_STXViewDebugInfo()
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewTagInfo get_STXViewTagInfo()
+  METHOD System.Void InstallIntellisense()
+  METHOD System.Void UninstallIntellisense()
+  METHOD System.Void ShowIntellisense(Siemens.Automation.Basics.DataBinding.AutoCompletionFilterReason filterReason)
+  METHOD System.Void InstallTemplateComboBox()
+  METHOD System.Void UninstallTemplateComboBox()
+  METHOD System.Void ShowTemplateComboBox()
+  METHOD System.Drawing.Bitmap ToBitmapInternal(System.Drawing.Rectangle viewport)
+  METHOD Siemens.Simatic.PlcLanguages.PLInterface.ILanguageServiceProvider get_LanguageServiceProvider()
+  METHOD System.Void set_LanguageServiceProvider(Siemens.Simatic.PlcLanguages.PLInterface.ILanguageServiceProvider value)
+  METHOD System.Void ServicesInitialized()
+  METHOD System.Void HostElement_AutoscrollOrSizeChanged(System.Object sender, System.EventArgs e)
+  METHOD System.Void Siemens.Simatic.PlcLanguages.BlockEditorFrame.IOptimizedUseLanguageServices.ReuseServicesInitialized()
+  METHOD System.Boolean GetComponentSelected(System.Object component)
+  METHOD System.Collections.ICollection GetSelectedComponents()
+  METHOD System.Boolean IsTypeSelected(System.Type type)
+  METHOD System.Void SetSelectedComponents(System.Collections.ICollection components, System.ComponentModel.Design.SelectionTypes selectionType)
+  METHOD System.Void SetSelectedComponents(System.Collections.ICollection components)
+  METHOD System.Object get_PrimarySelection()
+  METHOD System.Void set_PrimarySelection(System.Object value)
+  METHOD System.Int32 get_SelectionCount()
+  METHOD System.Object get_WorkedOnObject()
+  METHOD System.Void set_WorkedOnObject(System.Object value)
+  METHOD System.Void SetSelection(System.Object primarySelection, System.Object workedOnObject, System.Collections.ICollection selectedComponents)
+  METHOD System.Void add_SelectionChanging(System.EventHandler value)
+  METHOD System.Void remove_SelectionChanging(System.EventHandler value)
+  METHOD System.Void add_SelectionChanged(System.EventHandler value)
+  METHOD System.Void remove_SelectionChanged(System.EventHandler value)
+  METHOD System.Void add_DelayedSelectionChanged(System.EventHandler value)
+  METHOD System.Void remove_DelayedSelectionChanged(System.EventHandler value)
+  METHOD Siemens.Automation.CommonServices.IDomainSelectionProvider get_DomainSelection()
+  METHOD System.Boolean get_IsPrimaryBasedMultiSelection()
+  METHOD System.Void SetSelection(System.Object primarySelection, System.Object workedOnObject, System.Collections.ICollection selectedComponents, System.Boolean isPrimaryBasedMultiSelection)
+  METHOD System.Void GetContent(System.Object payload, Siemens.Automation.CommonServices.Printing.Content.IClientContentDocument document, Siemens.Automation.CommonServices.Printing.Service.IDocumentationEventLogger eventLogger)
+  METHOD System.Object[] GetSubstructure(System.Object payload, Siemens.Automation.CommonServices.Printing.Service.IDocumentationAttributes attributes)
+  METHOD Siemens.Automation.CommonServices.ILocalSelectionProvider Enquire(System.String id)
+  METHOD System.Void SetScaling(System.Int32 scaling)
+  METHOD System.Void SetScaling(System.Int32 scaling, Siemens.Simatic.PlcLanguages.BlockEditorFrame.IScaleManager scaleManager)
+  METHOD System.Int32 GetScaling()
+  METHOD System.Boolean get_DenyScaleManager()
+  METHOD System.Void set_DenyScaleManager(System.Boolean value)
+  METHOD System.Void OnLocationChangedDeep(System.EventArgs args)
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChild base=Siemens.Simatic.PlcLanguages.StatementTextEditor.View.AbstractSTXViewChild
+  CTOR (Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewChildContext context, System.Int32 order, System.String settingId)
+  FIELD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] m_Headers
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles m_BorderStyle
+  FIELD System.Drawing.Color m_BackColor
+  FIELD System.Drawing.StringFormat m_StringFormat
+  FIELD System.Drawing.Color m_BorderColor
+  FIELD System.Drawing.Font m_HeaderFont
+  FIELD System.Drawing.Font m_CellFont
+  FIELD System.Drawing.Brush m_CellBkgndBrush
+  FIELD System.Drawing.Pen m_CellBkgndPen
+  FIELD System.Drawing.Brush m_HighlightCurrentLineBkgBrush
+  PROP System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] Headers
+  PROP System.Drawing.Brush HighlightCurrentLineBkgBrush
+  PROP System.Drawing.Brush CellBkgndBrush
+  PROP System.Drawing.Pen CellBkgndPen
+  PROP System.Drawing.StringFormat StringFormat
+  PROP System.Drawing.Font CellFont
+  PROP System.Drawing.Font HeaderFont
+  PROP System.Drawing.Color BorderColor
+  PROP Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles BorderStyle
+  PROP System.Drawing.Color BackColor
+  METHOD System.Collections.Generic.List`1[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] get_Headers()
+  METHOD System.Drawing.Brush get_HighlightCurrentLineBkgBrush()
+  METHOD System.Drawing.Brush get_CellBkgndBrush()
+  METHOD System.Drawing.Pen get_CellBkgndPen()
+  METHOD System.Drawing.StringFormat get_StringFormat()
+  METHOD System.Drawing.Font get_CellFont()
+  METHOD System.Drawing.Font get_HeaderFont()
+  METHOD System.Drawing.Color get_BorderColor()
+  METHOD System.Void set_BorderColor(System.Drawing.Color value)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.Borderstyles get_BorderStyle()
+  METHOD System.Drawing.Color get_BackColor()
+  METHOD System.Void set_BackColor(System.Drawing.Color value)
+  METHOD System.Void InitializeComponent()
+  METHOD System.Void DrawHeaderHorizDividerLine(System.Drawing.Graphics grfx, System.Int32 startx, System.Int32 starty, System.Int32 endx, System.Int32 endy)
+  METHOD System.Void DrawHeaders(System.Drawing.Graphics grfx)
+  METHOD System.Void Dispose()
+  METHOD System.Void Dispose(System.Boolean disposing)
+  METHOD System.Void Draw(System.Windows.Forms.PaintEventArgs e)
+  METHOD System.Int32 GetBorderSize()
+  METHOD System.Void DrawBorder(System.Drawing.Graphics grfx)
+  METHOD System.Void DrawBackground(System.Drawing.Graphics grfx)
+  METHOD System.Void DrawHeaderBkgnd(System.Drawing.Graphics grfx, System.Drawing.Rectangle rect)
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildrenManager base=System.Object
+  CTOR (Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewChildContext context)
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewChildContext m_Context
+  FIELD System.Collections.Generic.SortedList`2[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewOverlay, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]] m_ChildList
+  FIELD System.Int32 m_MinimumLeft
+  FIELD System.Int32 m_Left
+  FIELD System.Int32 m_Width
+  FIELD System.Drawing.Point m_ActionOrigin
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewOverlay m_ActionChild
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewOverlay m_InternalActionChild
+  FIELD System.Boolean m_Resizing
+  FIELD System.Int32 m_OldWidth
+  FIELD System.Boolean m_Moving
+  FIELD System.Int32 m_OldLeft
+  FIELD Siemens.Simatic.PlcLanguages.BlockEditorFrame.IDisplaySettings m_DisplaySettings
+  FIELD System.Int32 <MaximumLeft>k__BackingField
+  FIELD System.EventHandler LeftChanged
+  FIELD System.EventHandler WidthChanged
+  FIELD System.Int32 m_SuspendCounter
+  FIELD System.Int32 m_SuspendedLeft
+  FIELD System.Int32 m_SuspendedWidth
+  FIELD Siemens.Simatic.PlcLanguages.PLInterface.ILanguageServiceProvider <LanguageServiceProvider>k__BackingField
+  FIELD System.Int32 c_SensitiveAreaWidth
+  FIELD System.Int32 c_ChildOverlap
+  PROP System.Int32 Left
+  PROP System.Int32 Width
+  PROP System.Int32 MinimumLeft
+  PROP System.Int32 MaximumLeft
+  PROP System.Boolean HasChildren
+  PROP Siemens.Simatic.PlcLanguages.PLInterface.ILanguageServiceProvider LanguageServiceProvider
+  METHOD System.Int32 get_Left()
+  METHOD System.Void set_Left(System.Int32 value)
+  METHOD System.Int32 get_Width()
+  METHOD System.Void set_Width(System.Int32 value)
+  METHOD System.Int32 get_MinimumLeft()
+  METHOD System.Void set_MinimumLeft(System.Int32 value)
+  METHOD System.Int32 get_MaximumLeft()
+  METHOD System.Void set_MaximumLeft(System.Int32 value)
+  METHOD System.Boolean get_HasChildren()
+  METHOD System.Void add_LeftChanged(System.EventHandler value)
+  METHOD System.Void remove_LeftChanged(System.EventHandler value)
+  METHOD System.Void add_WidthChanged(System.EventHandler value)
+  METHOD System.Void remove_WidthChanged(System.EventHandler value)
+  METHOD System.Void SuspendEvents()
+  METHOD System.Void ResumeEvents()
+  METHOD System.Void Add(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewOverlay child)
+  METHOD System.Void Remove(System.Int32 key)
+  METHOD System.Int32 GetChildPosition(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewOverlay child)
+  METHOD System.Boolean OnMouseMoveHandled(System.Windows.Forms.MouseEventArgs e)
+  METHOD System.Boolean OnMouseDownHandled(System.Windows.Forms.MouseEventArgs e)
+  METHOD System.Boolean OnMouseUpHandled(System.Windows.Forms.MouseEventArgs e)
+  METHOD System.Boolean OnMouseClickHandled(System.Windows.Forms.MouseEventArgs e)
+  METHOD System.Boolean OnMouseDoubleClickHandled(System.Windows.Forms.MouseEventArgs e)
+  METHOD System.Void OnMouseLeave()
+  METHOD System.Void OnPaint(System.Windows.Forms.PaintEventArgs e)
+  METHOD System.Void RemoveHotRect()
+  METHOD System.Boolean HitTest(System.Drawing.Point pt)
+  METHOD System.Drawing.Rectangle GetTooltipRectFromPoint(System.Drawing.Point pt)
+  METHOD System.String GetTooltipTextFromPoint(System.Drawing.Point pt, System.String& cascadingToolTipHelpId)
+  METHOD Siemens.Simatic.PlcLanguages.PLInterface.ILanguageServiceProvider get_LanguageServiceProvider()
+  METHOD System.Void set_LanguageServiceProvider(Siemens.Simatic.PlcLanguages.PLInterface.ILanguageServiceProvider value)
+  METHOD System.Void ServicesInitialized()
+  METHOD System.Void OnLeftChanged(System.EventArgs e)
+  METHOD System.Void OnWidthChanged(System.EventArgs e)
+  METHOD System.Int32 GetChildArea(System.Drawing.Point mousePoint, System.Boolean& isMove, System.Boolean& isResize)
+  METHOD System.Int32 CalculateRight(System.Int32 endIndex)
+  METHOD System.Int32 CalculateRight(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewOverlay endOverlay)
+  METHOD System.Void CheckLocation()
+  METHOD System.Void CheckChildWidth(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewOverlay child)
+  METHOD System.Void RecalcWidth()
+  METHOD System.Void Child_WidthChanged(System.Object sender, System.EventArgs e)
+  METHOD System.Void StartAction(System.Boolean isMove, System.Boolean isResize, Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewOverlay child, System.Drawing.Point origin)
+  METHOD System.Void EndAction()
+  METHOD System.Int32 CalculateLeftOfChild(System.Int32 index)
+  METHOD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewOverlay GetInternalActionChild(System.Drawing.Point mousePoint, System.Int32& childLeft)
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewSymInfo base=Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChild
+  CTOR (Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewChildContext context, System.Int32 order, System.String settingId)
+  PROP System.Int32 Width
+  METHOD System.String GetTooltipTextFromPoint(System.Drawing.Point pt, System.Int32 leftoffset, System.String& cascadingToolTipHelpId)
+  METHOD System.Int32 get_Width()
+  METHOD System.Void set_Width(System.Int32 value)
+  METHOD System.Void Draw(System.Windows.Forms.PaintEventArgs e)
+  METHOD System.Void DrawBackground(System.Drawing.Graphics grfx)
+  METHOD System.Void DrawLines(System.Drawing.Graphics grfx)
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewTagInfo base=Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChild
+  CTOR (Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewChildContext context, System.Int32 order, System.String settingId)
+  FIELD System.Boolean m_ShowHierarchy
+  PROP System.Boolean ShowHierarchy
+  PROP System.Int32 Width
+  METHOD System.Void set_ShowHierarchy(System.Boolean value)
+  METHOD System.String GetTooltipTextFromPoint(System.Drawing.Point pt, System.Int32 leftoffset, System.String& cascadingToolTipHelpId)
+  METHOD System.Int32 get_Width()
+  METHOD System.Void set_Width(System.Int32 value)
+  METHOD System.Void Draw(System.Windows.Forms.PaintEventArgs e)
+  METHOD System.Void DrawBackground(System.Drawing.Graphics grfx)
+  METHOD System.Void DrawLines(System.Drawing.Graphics grfx)
+  METHOD System.String GetLineComment(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectLine line)
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewDebugUIdInfo base=Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChild
+  CTOR (Siemens.Simatic.PlcLanguages.StatementTextEditor.View.ISTXViewChildContext context, System.Int32 order, System.String settingId)
+  PROP System.Int32 Width
+  METHOD System.Int32 get_Width()
+  METHOD System.Void set_Width(System.Int32 value)
+  METHOD System.Void Draw(System.Windows.Forms.PaintEventArgs e)
+  METHOD System.Void DrawBackground(System.Drawing.Graphics grfx)
+  METHOD System.Void DrawLines(System.Drawing.Graphics grfx)
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewDebugInfo+<>c base=System.Object
+  CTOR ()
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewDebugInfo+<>c <>9
+  FIELD System.Func`2[[Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] <>9__45_0
+  METHOD System.Int32 <ResizeInOutColumns>b__45_0(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXViewChildHeader _)
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+DomainSelectionProvider base=System.Object
+  CTOR (System.Collections.ICollection list, System.Object workedOnObject)
+  FIELD System.Collections.Generic.IList`1[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] m_List
+  FIELD System.Object m_WorkedOnObject
+  PROP System.Object PrimarySelection
+  PROP System.Int32 SelectionCount
+  PROP System.Object WorkedOnObject
+  METHOD System.Boolean GetComponentSelected(System.Object component)
+  METHOD System.Collections.ICollection GetSelectedComponents()
+  METHOD System.Boolean IsTypeSelected(System.Type type)
+  METHOD System.Object get_PrimarySelection()
+  METHOD System.Int32 get_SelectionCount()
+  METHOD System.Object get_WorkedOnObject()
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+PrintHelper base=System.Object
+  CTOR ()
+  METHOD System.Void PrintView(Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView view, System.String title, Siemens.Automation.CommonServices.Printing.Content.IClientContentDocument document)
+  METHOD System.Collections.Generic.Dictionary`2[[Siemens.Simatic.PlcLanguages.StatementTextEditor.SegmentType, Siemens.Simatic.Lang.PLInternal, Version=2000.7.201.2, Culture=neutral, PublicKeyToken=null],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] GetSegmentTypes()
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+STXSessionState base=System.Object
+  CTOR (System.Int32 currentlocationx, System.Int32 currentlocationy)
+  CTOR (Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+STXSessionState tocopy)
+  FIELD System.Int32 <CurrentLocationX>k__BackingField
+  FIELD System.Int32 <CurrentLocationY>k__BackingField
+  FIELD System.Int32 <SelectionStartX>k__BackingField
+  FIELD System.Int32 <SelectionStartY>k__BackingField
+  PROP System.Int32 CurrentLocationX
+  PROP System.Int32 CurrentLocationY
+  PROP System.Int32 SelectionStartX
+  PROP System.Int32 SelectionStartY
+  METHOD System.Int32 get_CurrentLocationX()
+  METHOD System.Void set_CurrentLocationX(System.Int32 value)
+  METHOD System.Int32 get_CurrentLocationY()
+  METHOD System.Void set_CurrentLocationY(System.Int32 value)
+  METHOD System.Int32 get_SelectionStartX()
+  METHOD System.Void set_SelectionStartX(System.Int32 value)
+  METHOD System.Int32 get_SelectionStartY()
+  METHOD System.Void set_SelectionStartY(System.Int32 value)
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+CaretShapeMode base=System.Enum
+  FIELD System.Int32 value__
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+CaretShapeMode IBeam
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+CaretShapeMode Rectangle
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea base=System.Enum
+  FIELD System.Int32 value__
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea None
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea Breakpoints
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea Linenumbers
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea Structure
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea Content
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+ViewArea DebugOverlay
+TYPE Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+<>c base=System.Object
+  CTOR ()
+  FIELD Siemens.Simatic.PlcLanguages.StatementTextEditor.View.STXView+<>c <>9
+  FIELD System.Func`2[[Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment, Siemens.Simatic.Lang.StatementTextEditor, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null],[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] <>9__524_0
+  METHOD System.Int32 <IsCompareLine>b__524_0(Siemens.Simatic.PlcLanguages.StatementTextEditor.Model.ISTXDisplayObjectSegment segment)

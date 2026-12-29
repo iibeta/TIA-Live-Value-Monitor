@@ -1,0 +1,104 @@
+TITLE: DINT 显式转换 (S7-1200)
+SOURCE: ProgDatentypenzhCN.zip :: 65883487371/20926018443.htm
+
+﻿ 
+ DINT 显式转换 (S7-1200) 
+ DINT 显式转换
+ 显式转换选项
+ 下表列出了显式转换 DINT 数据类型的转换选项和指令：
+ 源
+ 目标
+ 转换
+ 说明
+ 指令助记符
+ DINT
+ BOOL
+ X
+ 可能的场景，如下所示：
+ 如果源为“0”，则目标数据类型也为“0”，同时使能输出 ENO 为“1”。
+ 如果只有源值的最低有效位 LSB 为“1”，则目标数据类型也为“1”，同时使能输出 ENO 为“1”。
+ 如果源值中的其它位与 LSB 不相同，则目标数据类型的设置取决于 LSB，同时使能输出 ENO 为“0”。
+ DINT_TO_BOOL
+ BYTE 1) 
+ X
+ 源值的位模式以右对齐方式原样传递到目标数据类型。如果将负值转换为一个无符号目标数据类型，则使能输出 ENO 设置为“0”。
+ DINT_TO_BYTE
+ WORD 1) 
+ X
+ DINT_TO_WORD
+ DWORD 1) 
+ X
+ DINT_TO_DWORD
+ SINT
+ X
+ 转换源值的位模式，并传递给目标数据类型。（值“-1”(16#FF) 变为“-1”(16#FFFFFFFF)）。如果将负值转换为一个无符号目标数据类型，则使能输出 ENO 设置为“0”。
+ DINT_TO_SINT
+ USINT
+ X
+ DINT_TO_USINT
+ INT
+ X
+ DINT_TO_INT
+ UINT
+ X
+ DINT_TO_UINT
+ UDINT
+ X
+ DINT_TO_UDINT
+ REAL
+ X
+ 数值转换为目标数据类型的格式（例如：通过“转换值”(CONVERT) 指令将值“-1”转换为“-1.0”）。
+ DINT_TO_REAL, NORM_X
+ LREAL
+ X
+ DINT_TO_LREAL, NORM_X
+ TIME
+ X
+ 数值传递给目标数据类型，单位为毫秒。
+ DINT_TO_TIME, T_CONV
+ DTL
+ -
+ 不能进行显式转换
+ -
+ TOD
+ X
+ 转换源值的位模式，并传递给目标数据类型。（值“-1”(16#FF) 变为“-1”(16#FFFFFFFF)）。如果将负值转换为一个无符号目标数据类型，则使能输出 ENO 将置位为“0”。（由于格式为 0:0，因此单位为毫秒）
+ DINT_TO_TOD
+ DATE
+ X
+ 转换源值的位模式，并传递给目标数据类型。（值“-1”(16#FF) 变为“-1”(16#FFFFFFFF)）。如果将负值转换为一个无符号目标数据类型，则使能输出 ENO 将置位为“0”。（由于格式为 1990-1-1，因此单位为天）
+ DINT_TO_DATE
+ STRING
+ X
+ 将值转换为一个字符串。
+ 该字符串的前几个字符将使用空格进行填充。空格的数量取决于数字值的长度。
+ 输出正数值时不带符号。 
+ 如果超出字符串所允许的长度，则使能输出 ENO 设置为“0”。
+ SCL 具有以下特性：
+ 不插入空格。
+ 字符串前面带一个符号。
+ DINT_TO_STRING, S_CONV, VAL_STRG
+ WSTRING
+ X
+ DINT_TO_WSTRING
+ CHAR 1) 
+ X
+ 转换源值的位模式，并传递给目标数据类型。（值“-1”(16#FF) 变为“-1”(16#FFFFFFFF)）。如果将负值转换为一个无符号目标数据类型，则使能输出 ENO 设置为“0”。
+ DINT_TO_CHAR
+ WCHAR 1) 
+ X
+ DINT_TO_WCHAR
+ BCD32
+ X
+ 待转换值为 –999999 到 +9999999 之间的整数值，数据类型为 DINT。转换结果为 DWORD 类型的 BCD 码。发生溢出时，将使能输出设置为“0”。进行实数转换。如果值不在目标区域内，不会触发同步错误，而只会置位状态位 OV。
+ DINT_TO_BCD32
+ BCD32_DWORD
+ X
+ DINT_TO_BCD32_DWORD
+ √：可以转换
+ -：不可转换
+ 1) 位串（BYTE、WORD、DWORD）和数据类型 CHAR 一开始就扩展成包括符号位在内所需的宽度，然后复制这些位。源类型决定了解释方法。
+ 参见 
+ DINT（32 位整数） 
+ DINT 隐式转换 (S7-1200) 
+ 数据类型转换概述 (S7-1200)

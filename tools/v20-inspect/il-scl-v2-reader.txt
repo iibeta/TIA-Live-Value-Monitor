@@ -1,0 +1,1433 @@
+=== METHOD TiaStMonitor.V20.CommentReader.Read(System.Object,System.Object) static=True attrs=PrivateScope, Public, Static, HideBySig
+  locals=0:System.String, 1:System.Boolean, 2:System.Object
+  IL_0000: ldarg.0
+  IL_0001: brfalse.s IL_0006
+  IL_0003: ldarg.1
+  IL_0004: brtrue.s IL_0008
+  IL_0006: ldnull
+  IL_0007: ret
+  IL_0008: ldsfld TiaStMonitor.V20.CommentReader.resolved [0x04000040]
+  IL_000D: brtrue.s IL_0015
+  IL_000F: ldarg.0
+  IL_0010: call TiaStMonitor.V20.CommentReader.Resolve(System.Object) [0x06000077]
+  IL_0015: ldsfld TiaStMonitor.V20.CommentReader.editorGetter [0x04000041]
+  IL_001A: brtrue.s IL_001E
+  IL_001C: ldnull
+  IL_001D: ret
+  IL_001E: ldnull
+  IL_001F: stloc.0
+  IL_0020: ldsfld TiaStMonitor.V20.CommentReader.editorGetter [0x04000041]
+  IL_0025: ldarg.0
+  IL_0026: ldarg.1
+  IL_0027: callvirt TiaStMonitor.V20.CommentReader+CommentGetter.Invoke(System.Object,System.Object) [0x0600007D]
+  IL_002C: stloc.0
+  IL_002D: leave.s IL_0032
+  IL_002F: pop
+  IL_0030: leave.s IL_0032
+  IL_0032: ldloc.0
+  IL_0033: call TiaStMonitor.V20.CommentReader.Clean(System.String) [0x06000076]
+  IL_0038: stloc.0
+  IL_0039: ldloc.0
+  IL_003A: callvirt System.String.get_Length() [0x0A0000CB]
+  IL_003F: ldc.i4.0
+  IL_0040: ble.s IL_0044
+  IL_0042: ldloc.0
+  IL_0043: ret
+  IL_0044: ldc.i4.0
+  IL_0045: stloc.1
+  IL_0046: ldsfld TiaStMonitor.V20.CommentReader.modeProperty [0x04000044]
+  IL_004B: ldnull
+  IL_004C: call System.Reflection.PropertyInfo.op_Inequality(System.Reflection.PropertyInfo,System.Reflection.PropertyInfo) [0x0A000045]
+  IL_0051: brfalse.s IL_008C
+  IL_0053: ldsfld TiaStMonitor.V20.CommentReader.modeProperty [0x04000044]
+  IL_0058: ldarg.0
+  IL_0059: ldnull
+  IL_005A: callvirt System.Reflection.PropertyInfo.GetValue(System.Object,System.Object[]) [0x0A000049]
+  IL_005F: stloc.2
+  IL_0060: ldloc.2
+  IL_0061: brfalse.s IL_008C
+  IL_0063: ldsfld TiaStMonitor.V20.CommentReader.commentModeType [0x04000045]
+  IL_0068: ldnull
+  IL_0069: call System.Type.op_Inequality(System.Type,System.Type) [0x0A000041]
+  IL_006E: brfalse.s IL_008C
+  IL_0070: ldloc.2
+  IL_0071: callvirt System.Object.GetType() [0x0A00003C]
+  IL_0076: ldsfld TiaStMonitor.V20.CommentReader.commentModeType [0x04000045]
+  IL_007B: call System.Type.op_Equality(System.Type,System.Type) [0x0A00003A]
+  IL_0080: brfalse.s IL_008C
+  IL_0082: ldloc.2
+  IL_0083: call System.Convert.ToInt32(System.Object) [0x0A0000CC]
+  IL_0088: ldc.i4.2
+  IL_0089: ceq
+  IL_008B: stloc.1
+  IL_008C: ldloc.1
+  IL_008D: brfalse.s IL_00BD
+  IL_008F: ldsfld TiaStMonitor.V20.CommentReader.tagHierarchicalGetter [0x04000043]
+  IL_0094: ldarg.0
+  IL_0095: ldarg.1
+  IL_0096: call TiaStMonitor.V20.CommentReader.TryTag(TiaStMonitor.V20.CommentReader+CommentGetter,System.Object,System.Object) [0x06000075]
+  IL_009B: call TiaStMonitor.V20.CommentReader.Clean(System.String) [0x06000076]
+  IL_00A0: stloc.0
+  IL_00A1: ldloc.0
+  IL_00A2: callvirt System.String.get_Length() [0x0A0000CB]
+  IL_00A7: brtrue.s IL_00E9
+  IL_00A9: ldsfld TiaStMonitor.V20.CommentReader.tagCommentGetter [0x04000042]
+  IL_00AE: ldarg.0
+  IL_00AF: ldarg.1
+  IL_00B0: call TiaStMonitor.V20.CommentReader.TryTag(TiaStMonitor.V20.CommentReader+CommentGetter,System.Object,System.Object) [0x06000075]
+  IL_00B5: call TiaStMonitor.V20.CommentReader.Clean(System.String) [0x06000076]
+  IL_00BA: stloc.0
+  IL_00BB: br.s IL_00E9
+  IL_00BD: ldsfld TiaStMonitor.V20.CommentReader.tagCommentGetter [0x04000042]
+  IL_00C2: ldarg.0
+  IL_00C3: ldarg.1
+  IL_00C4: call TiaStMonitor.V20.CommentReader.TryTag(TiaStMonitor.V20.CommentReader+CommentGetter,System.Object,System.Object) [0x06000075]
+  IL_00C9: call TiaStMonitor.V20.CommentReader.Clean(System.String) [0x06000076]
+  IL_00CE: stloc.0
+  IL_00CF: ldloc.0
+  IL_00D0: callvirt System.String.get_Length() [0x0A0000CB]
+  IL_00D5: brtrue.s IL_00E9
+  IL_00D7: ldsfld TiaStMonitor.V20.CommentReader.tagHierarchicalGetter [0x04000043]
+  IL_00DC: ldarg.0
+  IL_00DD: ldarg.1
+  IL_00DE: call TiaStMonitor.V20.CommentReader.TryTag(TiaStMonitor.V20.CommentReader+CommentGetter,System.Object,System.Object) [0x06000075]
+  IL_00E3: call TiaStMonitor.V20.CommentReader.Clean(System.String) [0x06000076]
+  IL_00E8: stloc.0
+  IL_00E9: leave.s IL_00EE
+  IL_00EB: pop
+  IL_00EC: leave.s IL_00EE
+  IL_00EE: ldloc.0
+  IL_00EF: callvirt System.String.get_Length() [0x0A0000CB]
+  IL_00F4: brfalse.s IL_00F8
+  IL_00F6: ldloc.0
+  IL_00F7: ret
+  IL_00F8: ldnull
+  IL_00F9: ret
+=== METHOD TiaStMonitor.V20.CommentReader.TryTag(TiaStMonitor.V20.CommentReader+CommentGetter,System.Object,System.Object) static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=0:System.String
+  IL_0000: ldarg.0
+  IL_0001: brtrue.s IL_0005
+  IL_0003: ldnull
+  IL_0004: ret
+  IL_0005: ldarg.0
+  IL_0006: ldarg.1
+  IL_0007: ldarg.2
+  IL_0008: callvirt TiaStMonitor.V20.CommentReader+CommentGetter.Invoke(System.Object,System.Object) [0x0600007D]
+  IL_000D: stloc.0
+  IL_000E: leave.s IL_0015
+  IL_0010: pop
+  IL_0011: ldnull
+  IL_0012: stloc.0
+  IL_0013: leave.s IL_0015
+  IL_0015: ldloc.0
+  IL_0016: ret
+=== METHOD TiaStMonitor.V20.CommentReader.Clean(System.String) static=True attrs=PrivateScope, Public, Static, HideBySig
+  locals=
+  IL_0000: ldarg.0
+  IL_0001: call System.String.IsNullOrEmpty(System.String) [0x0A000007]
+  IL_0006: brfalse.s IL_000E
+  IL_0008: ldstr ""
+  IL_000D: ret
+  IL_000E: ldarg.0
+  IL_000F: ldstr "
+"
+  IL_0014: ldstr " "
+  IL_0019: callvirt System.String.Replace(System.String,System.String) [0x0A0000CD]
+  IL_001E: ldc.i4.s 13
+  IL_0020: ldc.i4.s 32
+  IL_0022: callvirt System.String.Replace(System.Char,System.Char) [0x0A0000CE]
+  IL_0027: ldc.i4.s 10
+  IL_0029: ldc.i4.s 32
+  IL_002B: callvirt System.String.Replace(System.Char,System.Char) [0x0A0000CE]
+  IL_0030: callvirt System.String.Trim() [0x0A0000CF]
+  IL_0035: ret
+=== METHOD TiaStMonitor.V20.CommentReader.Resolve(System.Object) static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=0:System.Type, 1:System.Reflection.MethodInfo, 2:System.Reflection.MethodInfo, 3:System.Type, 4:System.Linq.Expressions.ParameterExpression, 5:System.Linq.Expressions.ParameterExpression, 6:System.Linq.Expressions.Expression, 7:System.Exception, 8:System.Boolean, 9:System.Object, 10:System.Reflection.MethodInfo[], 11:System.Int32, 12:System.Linq.Expressions.Expression[], 13:System.Linq.Expressions.ParameterExpression[], 14:System.Object[]
+  IL_0000: ldc.i4.0
+  IL_0001: stloc.s 8
+  IL_0003: ldsfld TiaStMonitor.V20.CommentReader.Gate [0x0400003F]
+  IL_0008: dup
+  IL_0009: stloc.s 9
+  IL_000B: ldloca.s 8
+  IL_000D: call System.Threading.Monitor.Enter(System.Object,System.Boolean&) [0x0A000005]
+  IL_0012: ldsfld TiaStMonitor.V20.CommentReader.resolved [0x04000040]
+  IL_0017: brfalse.s IL_001E
+  IL_0019: leave IL_01ED
+  IL_001E: ldc.i4.1
+  IL_001F: stsfld TiaStMonitor.V20.CommentReader.resolved [0x04000040]
+  IL_0024: ldarg.0
+  IL_0025: callvirt System.Object.GetType() [0x0A00003C]
+  IL_002A: stloc.0
+  IL_002B: ldnull
+  IL_002C: stloc.1
+  IL_002D: ldloc.0
+  IL_002E: ldc.i4.s 52
+  IL_0030: callvirt System.Type.GetMethods(System.Reflection.BindingFlags) [0x0A0000D0]
+  IL_0035: stloc.s 10
+  IL_0037: ldc.i4.0
+  IL_0038: stloc.s 11
+  IL_003A: br.s IL_0069
+  IL_003C: ldloc.s 10
+  IL_003E: ldloc.s 11
+  IL_0040: ldelem.ref
+  IL_0041: stloc.2
+  IL_0042: ldloc.2
+  IL_0043: callvirt System.Reflection.MemberInfo.get_Name() [0x0A00001B]
+  IL_0048: ldstr "GetComment"
+  IL_004D: call System.String.op_Equality(System.String,System.String) [0x0A0000A7]
+  IL_0052: brfalse.s IL_0063
+  IL_0054: ldloc.2
+  IL_0055: callvirt System.Reflection.MethodBase.GetParameters() [0x0A000054]
+  IL_005A: ldlen
+  IL_005B: conv.i4
+  IL_005C: ldc.i4.1
+  IL_005D: bne.un.s IL_0063
+  IL_005F: ldloc.2
+  IL_0060: stloc.1
+  IL_0061: br.s IL_0071
+  IL_0063: ldloc.s 11
+  IL_0065: ldc.i4.1
+  IL_0066: add
+  IL_0067: stloc.s 11
+  IL_0069: ldloc.s 11
+  IL_006B: ldloc.s 10
+  IL_006D: ldlen
+  IL_006E: conv.i4
+  IL_006F: blt.s IL_003C
+  IL_0071: ldloc.1
+  IL_0072: ldnull
+  IL_0073: call System.Reflection.MethodInfo.op_Equality(System.Reflection.MethodInfo,System.Reflection.MethodInfo) [0x0A000034]
+  IL_0078: brfalse.s IL_0094
+  IL_007A: ldstr "COMMENT_API editor GetComment(IIdent) not found on "
+  IL_007F: ldloc.0
+  IL_0080: callvirt System.Type.get_FullName() [0x0A00009C]
+  IL_0085: call System.String.Concat(System.String,System.String) [0x0A00000D]
+  IL_008A: call TiaStMonitor.V20.Log.Write(System.String) [0x06000002]
+  IL_008F: leave IL_01ED
+  IL_0094: ldloc.1
+  IL_0095: callvirt System.Reflection.MethodBase.GetParameters() [0x0A000054]
+  IL_009A: ldc.i4.0
+  IL_009B: ldelem.ref
+  IL_009C: callvirt System.Reflection.ParameterInfo.get_ParameterType() [0x0A000055]
+  IL_00A1: stloc.3
+  IL_00A2: ldtoken System.Object [0x01000001]
+  IL_00A7: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_00AC: ldstr "v"
+  IL_00B1: call System.Linq.Expressions.Expression.Parameter(System.Type,System.String) [0x0A0000D1]
+  IL_00B6: stloc.s 4
+  IL_00B8: ldtoken System.Object [0x01000001]
+  IL_00BD: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_00C2: ldstr "i"
+  IL_00C7: call System.Linq.Expressions.Expression.Parameter(System.Type,System.String) [0x0A0000D1]
+  IL_00CC: stloc.s 5
+  IL_00CE: ldloc.s 4
+  IL_00D0: ldloc.1
+  IL_00D1: callvirt System.Reflection.MemberInfo.get_DeclaringType() [0x0A000026]
+  IL_00D6: call System.Linq.Expressions.Expression.Convert(System.Linq.Expressions.Expression,System.Type) [0x0A0000D2]
+  IL_00DB: ldloc.1
+  IL_00DC: ldc.i4.1
+  IL_00DD: newarr System.Linq.Expressions.Expression [0x01000062]
+  IL_00E2: stloc.s 12
+  IL_00E4: ldloc.s 12
+  IL_00E6: ldc.i4.0
+  IL_00E7: ldloc.s 5
+  IL_00E9: ldloc.3
+  IL_00EA: call System.Linq.Expressions.Expression.Convert(System.Linq.Expressions.Expression,System.Type) [0x0A0000D2]
+  IL_00EF: stelem.ref
+  IL_00F0: ldloc.s 12
+  IL_00F2: call System.Linq.Expressions.Expression.Call(System.Linq.Expressions.Expression,System.Reflection.MethodInfo,System.Linq.Expressions.Expression[]) [0x0A0000D3]
+  IL_00F7: stloc.s 6
+  IL_00F9: ldloc.s 6
+  IL_00FB: ldtoken System.String [0x01000034]
+  IL_0100: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_0105: call System.Linq.Expressions.Expression.Convert(System.Linq.Expressions.Expression,System.Type) [0x0A0000D2]
+  IL_010A: ldc.i4.2
+  IL_010B: newarr System.Linq.Expressions.ParameterExpression [0x01000063]
+  IL_0110: stloc.s 13
+  IL_0112: ldloc.s 13
+  IL_0114: ldc.i4.0
+  IL_0115: ldloc.s 4
+  IL_0117: stelem.ref
+  IL_0118: ldloc.s 13
+  IL_011A: ldc.i4.1
+  IL_011B: ldloc.s 5
+  IL_011D: stelem.ref
+  IL_011E: ldloc.s 13
+  IL_0120: call System.Linq.Expressions.Expression.Lambda(System.Linq.Expressions.Expression,System.Linq.Expressions.ParameterExpression[]) [0x2B000001]
+  IL_0125: callvirt System.Linq.Expressions.Expression`1[[TiaStMonitor.V20.CommentReader+CommentGetter, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].Compile() [0x0A0000D5]
+  IL_012A: stsfld TiaStMonitor.V20.CommentReader.editorGetter [0x04000041]
+  IL_012F: ldloc.0
+  IL_0130: ldloc.1
+  IL_0131: callvirt System.Reflection.MemberInfo.get_DeclaringType() [0x0A000026]
+  IL_0136: ldloc.3
+  IL_0137: ldc.i4.s 52
+  IL_0139: call TiaStMonitor.V20.CommentReader.TryBuildTagGetters(System.Type,System.Type,System.Type,System.Reflection.BindingFlags) [0x06000078]
+  IL_013E: ldc.i4.8
+  IL_013F: newarr System.Object [0x01000001]
+  IL_0144: stloc.s 14
+  IL_0146: ldloc.s 14
+  IL_0148: ldc.i4.0
+  IL_0149: ldstr "COMMENT_API ready view="
+  IL_014E: stelem.ref
+  IL_014F: ldloc.s 14
+  IL_0151: ldc.i4.1
+  IL_0152: ldloc.0
+  IL_0153: callvirt System.Type.get_FullName() [0x0A00009C]
+  IL_0158: stelem.ref
+  IL_0159: ldloc.s 14
+  IL_015B: ldc.i4.2
+  IL_015C: ldstr " ident="
+  IL_0161: stelem.ref
+  IL_0162: ldloc.s 14
+  IL_0164: ldc.i4.3
+  IL_0165: ldloc.3
+  IL_0166: callvirt System.Type.get_FullName() [0x0A00009C]
+  IL_016B: stelem.ref
+  IL_016C: ldloc.s 14
+  IL_016E: ldc.i4.4
+  IL_016F: ldstr " tagComment="
+  IL_0174: stelem.ref
+  IL_0175: ldloc.s 14
+  IL_0177: ldc.i4.5
+  IL_0178: ldsfld TiaStMonitor.V20.CommentReader.tagCommentGetter [0x04000042]
+  IL_017D: ldnull
+  IL_017E: ceq
+  IL_0180: ldc.i4.0
+  IL_0181: ceq
+  IL_0183: box System.Boolean [0x01000047]
+  IL_0188: stelem.ref
+  IL_0189: ldloc.s 14
+  IL_018B: ldc.i4.6
+  IL_018C: ldstr " tagHier="
+  IL_0191: stelem.ref
+  IL_0192: ldloc.s 14
+  IL_0194: ldc.i4.7
+  IL_0195: ldsfld TiaStMonitor.V20.CommentReader.tagHierarchicalGetter [0x04000043]
+  IL_019A: ldnull
+  IL_019B: ceq
+  IL_019D: ldc.i4.0
+  IL_019E: ceq
+  IL_01A0: box System.Boolean [0x01000047]
+  IL_01A5: stelem.ref
+  IL_01A6: ldloc.s 14
+  IL_01A8: call System.String.Concat(System.Object[]) [0x0A00001D]
+  IL_01AD: call TiaStMonitor.V20.Log.Write(System.String) [0x06000002]
+  IL_01B2: leave.s IL_01DF
+  IL_01B4: stloc.s 7
+  IL_01B6: ldstr "COMMENT_API failed: "
+  IL_01BB: ldloc.s 7
+  IL_01BD: callvirt System.Exception.GetType() [0x0A00001A]
+  IL_01C2: callvirt System.Reflection.MemberInfo.get_Name() [0x0A00001B]
+  IL_01C7: ldstr ": "
+  IL_01CC: ldloc.s 7
+  IL_01CE: callvirt System.Exception.get_Message() [0x0A00001C]
+  IL_01D3: call System.String.Concat(System.String,System.String,System.String,System.String) [0x0A000013]
+  IL_01D8: call TiaStMonitor.V20.Log.Write(System.String) [0x06000002]
+  IL_01DD: leave.s IL_01DF
+  IL_01DF: leave.s IL_01ED
+  IL_01E1: ldloc.s 8
+  IL_01E3: brfalse.s IL_01EC
+  IL_01E5: ldloc.s 9
+  IL_01E7: call System.Threading.Monitor.Exit(System.Object) [0x0A00000C]
+  IL_01EC: endfinally
+  IL_01ED: ret
+=== METHOD TiaStMonitor.V20.CommentReader.TryBuildTagGetters(System.Type,System.Type,System.Type,System.Reflection.BindingFlags) static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=0:System.Reflection.PropertyInfo, 1:System.Reflection.PropertyInfo, 2:System.Reflection.PropertyInfo, 3:System.Type, 4:System.Type, 5:System.Reflection.PropertyInfo, 6:System.Type, 7:System.Reflection.MethodInfo, 8:System.Reflection.MethodInfo, 9:System.Reflection.MethodInfo, 10:System.Reflection.MethodInfo, 11:System.Type, 12:System.Reflection.PropertyInfo, 13:System.Reflection.PropertyInfo, 14:System.Reflection.MethodInfo[], 15:System.Int32, 16:System.Reflection.MethodInfo[], 17:System.Int32
+  IL_0000: ldarg.1
+  IL_0001: ldstr "CommentMode"
+  IL_0006: ldarg.3
+  IL_0007: callvirt System.Type.GetProperty(System.String,System.Reflection.BindingFlags) [0x0A000044]
+  IL_000C: stloc.0
+  IL_000D: ldloc.0
+  IL_000E: ldnull
+  IL_000F: call System.Reflection.PropertyInfo.op_Inequality(System.Reflection.PropertyInfo,System.Reflection.PropertyInfo) [0x0A000045]
+  IL_0014: brfalse.s IL_0027
+  IL_0016: ldloc.0
+  IL_0017: stsfld TiaStMonitor.V20.CommentReader.modeProperty [0x04000044]
+  IL_001C: ldloc.0
+  IL_001D: callvirt System.Reflection.PropertyInfo.get_PropertyType() [0x0A000048]
+  IL_0022: stsfld TiaStMonitor.V20.CommentReader.commentModeType [0x04000045]
+  IL_0027: ldarg.1
+  IL_0028: ldstr "ViewLogic"
+  IL_002D: ldarg.3
+  IL_002E: callvirt System.Type.GetProperty(System.String,System.Reflection.BindingFlags) [0x0A000044]
+  IL_0033: stloc.1
+  IL_0034: ldloc.1
+  IL_0035: ldnull
+  IL_0036: call System.Reflection.PropertyInfo.op_Equality(System.Reflection.PropertyInfo,System.Reflection.PropertyInfo) [0x0A00007F]
+  IL_003B: brfalse.s IL_0042
+  IL_003D: leave IL_020F
+  IL_0042: ldloc.1
+  IL_0043: callvirt System.Reflection.PropertyInfo.get_PropertyType() [0x0A000048]
+  IL_0048: ldstr "PLLogic"
+  IL_004D: ldarg.3
+  IL_004E: callvirt System.Type.GetProperty(System.String,System.Reflection.BindingFlags) [0x0A000044]
+  IL_0053: stloc.2
+  IL_0054: ldloc.2
+  IL_0055: ldnull
+  IL_0056: call System.Reflection.PropertyInfo.op_Equality(System.Reflection.PropertyInfo,System.Reflection.PropertyInfo) [0x0A00007F]
+  IL_005B: brfalse.s IL_0062
+  IL_005D: leave IL_020F
+  IL_0062: ldstr "Siemens.Simatic.PlcLanguages.BlockEditorFrame.IUseLanguageServices"
+  IL_0067: call TiaStMonitor.V20.CommentReader.FindType(System.String) [0x0600007A]
+  IL_006C: stloc.3
+  IL_006D: ldstr "Siemens.Simatic.PlcLanguages.BlockEditorFrame.ITagInfoFactory"
+  IL_0072: call TiaStMonitor.V20.CommentReader.FindType(System.String) [0x0600007A]
+  IL_0077: stloc.s 4
+  IL_0079: ldloc.3
+  IL_007A: ldnull
+  IL_007B: call System.Type.op_Equality(System.Type,System.Type) [0x0A00003A]
+  IL_0080: brtrue.s IL_008C
+  IL_0082: ldloc.s 4
+  IL_0084: ldnull
+  IL_0085: call System.Type.op_Equality(System.Type,System.Type) [0x0A00003A]
+  IL_008A: brfalse.s IL_0091
+  IL_008C: leave IL_020F
+  IL_0091: ldloc.3
+  IL_0092: ldstr "LanguageServiceProvider"
+  IL_0097: ldarg.3
+  IL_0098: callvirt System.Type.GetProperty(System.String,System.Reflection.BindingFlags) [0x0A000044]
+  IL_009D: stloc.s 5
+  IL_009F: ldloc.s 5
+  IL_00A1: ldnull
+  IL_00A2: call System.Reflection.PropertyInfo.op_Equality(System.Reflection.PropertyInfo,System.Reflection.PropertyInfo) [0x0A00007F]
+  IL_00A7: brfalse.s IL_00AE
+  IL_00A9: leave IL_020F
+  IL_00AE: ldloc.s 5
+  IL_00B0: callvirt System.Reflection.PropertyInfo.get_PropertyType() [0x0A000048]
+  IL_00B5: stloc.s 6
+  IL_00B7: ldnull
+  IL_00B8: stloc.s 7
+  IL_00BA: ldloc.s 6
+  IL_00BC: callvirt System.Type.GetMethods() [0x0A0000D6]
+  IL_00C1: stloc.s 14
+  IL_00C3: ldc.i4.0
+  IL_00C4: stloc.s 15
+  IL_00C6: br.s IL_0122
+  IL_00C8: ldloc.s 14
+  IL_00CA: ldloc.s 15
+  IL_00CC: ldelem.ref
+  IL_00CD: stloc.s 8
+  IL_00CF: ldloc.s 8
+  IL_00D1: callvirt System.Reflection.MemberInfo.get_Name() [0x0A00001B]
+  IL_00D6: ldstr "GetLanguageService"
+  IL_00DB: call System.String.op_Equality(System.String,System.String) [0x0A0000A7]
+  IL_00E0: brfalse.s IL_011C
+  IL_00E2: ldloc.s 8
+  IL_00E4: callvirt System.Reflection.MethodBase.get_IsGenericMethod() [0x0A0000D7]
+  IL_00E9: brtrue.s IL_011C
+  IL_00EB: ldloc.s 8
+  IL_00ED: callvirt System.Reflection.MethodBase.GetParameters() [0x0A000054]
+  IL_00F2: ldlen
+  IL_00F3: conv.i4
+  IL_00F4: ldc.i4.1
+  IL_00F5: bne.un.s IL_011C
+  IL_00F7: ldloc.s 8
+  IL_00F9: callvirt System.Reflection.MethodBase.GetParameters() [0x0A000054]
+  IL_00FE: ldc.i4.0
+  IL_00FF: ldelem.ref
+  IL_0100: callvirt System.Reflection.ParameterInfo.get_ParameterType() [0x0A000055]
+  IL_0105: ldtoken System.Type [0x01000010]
+  IL_010A: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_010F: call System.Type.op_Equality(System.Type,System.Type) [0x0A00003A]
+  IL_0114: brfalse.s IL_011C
+  IL_0116: ldloc.s 8
+  IL_0118: stloc.s 7
+  IL_011A: br.s IL_012A
+  IL_011C: ldloc.s 15
+  IL_011E: ldc.i4.1
+  IL_011F: add
+  IL_0120: stloc.s 15
+  IL_0122: ldloc.s 15
+  IL_0124: ldloc.s 14
+  IL_0126: ldlen
+  IL_0127: conv.i4
+  IL_0128: blt.s IL_00C8
+  IL_012A: ldloc.s 7
+  IL_012C: ldnull
+  IL_012D: call System.Reflection.MethodInfo.op_Equality(System.Reflection.MethodInfo,System.Reflection.MethodInfo) [0x0A000034]
+  IL_0132: brfalse.s IL_0139
+  IL_0134: leave IL_020F
+  IL_0139: ldnull
+  IL_013A: stloc.s 9
+  IL_013C: ldloc.s 4
+  IL_013E: callvirt System.Type.GetMethods() [0x0A0000D6]
+  IL_0143: stloc.s 16
+  IL_0145: ldc.i4.0
+  IL_0146: stloc.s 17
+  IL_0148: br.s IL_019B
+  IL_014A: ldloc.s 16
+  IL_014C: ldloc.s 17
+  IL_014E: ldelem.ref
+  IL_014F: stloc.s 10
+  IL_0151: ldloc.s 10
+  IL_0153: callvirt System.Reflection.MemberInfo.get_Name() [0x0A00001B]
+  IL_0158: ldstr "CreateFromIdent"
+  IL_015D: call System.String.op_Equality(System.String,System.String) [0x0A0000A7]
+  IL_0162: brfalse.s IL_0195
+  IL_0164: ldloc.s 10
+  IL_0166: callvirt System.Reflection.MethodBase.get_IsGenericMethod() [0x0A0000D7]
+  IL_016B: brtrue.s IL_0195
+  IL_016D: ldloc.s 10
+  IL_016F: callvirt System.Reflection.MethodBase.GetParameters() [0x0A000054]
+  IL_0174: ldlen
+  IL_0175: conv.i4
+  IL_0176: ldc.i4.1
+  IL_0177: bne.un.s IL_0195
+  IL_0179: ldloc.s 10
+  IL_017B: callvirt System.Reflection.MethodBase.GetParameters() [0x0A000054]
+  IL_0180: ldc.i4.0
+  IL_0181: ldelem.ref
+  IL_0182: callvirt System.Reflection.ParameterInfo.get_ParameterType() [0x0A000055]
+  IL_0187: ldarg.2
+  IL_0188: callvirt System.Type.IsAssignableFrom(System.Type) [0x0A00006A]
+  IL_018D: brfalse.s IL_0195
+  IL_018F: ldloc.s 10
+  IL_0191: stloc.s 9
+  IL_0193: br.s IL_01A3
+  IL_0195: ldloc.s 17
+  IL_0197: ldc.i4.1
+  IL_0198: add
+  IL_0199: stloc.s 17
+  IL_019B: ldloc.s 17
+  IL_019D: ldloc.s 16
+  IL_019F: ldlen
+  IL_01A0: conv.i4
+  IL_01A1: blt.s IL_014A
+  IL_01A3: ldloc.s 9
+  IL_01A5: ldnull
+  IL_01A6: call System.Reflection.MethodInfo.op_Equality(System.Reflection.MethodInfo,System.Reflection.MethodInfo) [0x0A000034]
+  IL_01AB: brfalse.s IL_01AF
+  IL_01AD: leave.s IL_020F
+  IL_01AF: ldloc.s 9
+  IL_01B1: callvirt System.Reflection.MethodInfo.get_ReturnType() [0x0A000037]
+  IL_01B6: stloc.s 11
+  IL_01B8: ldloc.s 11
+  IL_01BA: ldstr "Comment"
+  IL_01BF: ldarg.3
+  IL_01C0: callvirt System.Type.GetProperty(System.String,System.Reflection.BindingFlags) [0x0A000044]
+  IL_01C5: stloc.s 12
+  IL_01C7: ldloc.s 11
+  IL_01C9: ldstr "HierarchicalComment"
+  IL_01CE: ldarg.3
+  IL_01CF: callvirt System.Type.GetProperty(System.String,System.Reflection.BindingFlags) [0x0A000044]
+  IL_01D4: stloc.s 13
+  IL_01D6: ldarg.0
+  IL_01D7: ldarg.1
+  IL_01D8: ldarg.2
+  IL_01D9: ldloc.3
+  IL_01DA: ldloc.1
+  IL_01DB: ldloc.2
+  IL_01DC: ldloc.s 5
+  IL_01DE: ldloc.s 7
+  IL_01E0: ldloc.s 4
+  IL_01E2: ldloc.s 9
+  IL_01E4: ldloc.s 12
+  IL_01E6: call TiaStMonitor.V20.CommentReader.BuildTagGetter(System.Type,System.Type,System.Type,System.Type,System.Reflection.PropertyInfo,System.Reflection.PropertyInfo,System.Reflection.PropertyInfo,System.Reflection.MethodInfo,System.Type,System.Reflection.MethodInfo,System.Reflection.PropertyInfo) [0x06000079]
+  IL_01EB: stsfld TiaStMonitor.V20.CommentReader.tagCommentGetter [0x04000042]
+  IL_01F0: ldarg.0
+  IL_01F1: ldarg.1
+  IL_01F2: ldarg.2
+  IL_01F3: ldloc.3
+  IL_01F4: ldloc.1
+  IL_01F5: ldloc.2
+  IL_01F6: ldloc.s 5
+  IL_01F8: ldloc.s 7
+  IL_01FA: ldloc.s 4
+  IL_01FC: ldloc.s 9
+  IL_01FE: ldloc.s 13
+  IL_0200: call TiaStMonitor.V20.CommentReader.BuildTagGetter(System.Type,System.Type,System.Type,System.Type,System.Reflection.PropertyInfo,System.Reflection.PropertyInfo,System.Reflection.PropertyInfo,System.Reflection.MethodInfo,System.Type,System.Reflection.MethodInfo,System.Reflection.PropertyInfo) [0x06000079]
+  IL_0205: stsfld TiaStMonitor.V20.CommentReader.tagHierarchicalGetter [0x04000043]
+  IL_020A: leave.s IL_020F
+  IL_020C: pop
+  IL_020D: leave.s IL_020F
+  IL_020F: ret
+=== METHOD TiaStMonitor.V20.CommentReader.BuildTagGetter(System.Type,System.Type,System.Type,System.Type,System.Reflection.PropertyInfo,System.Reflection.PropertyInfo,System.Reflection.PropertyInfo,System.Reflection.MethodInfo,System.Type,System.Reflection.MethodInfo,System.Reflection.PropertyInfo) static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=0:System.Linq.Expressions.ParameterExpression, 1:System.Linq.Expressions.ParameterExpression, 2:System.Linq.Expressions.Expression, 3:System.Linq.Expressions.Expression, 4:System.Linq.Expressions.Expression, 5:System.Linq.Expressions.Expression, 6:System.Linq.Expressions.Expression, 7:System.Linq.Expressions.Expression, 8:System.Linq.Expressions.Expression, 9:System.Linq.Expressions.Expression, 10:System.Linq.Expressions.Expression, 11:System.Linq.Expressions.Expression, 12:System.Linq.Expressions.Expression[], 13:System.Linq.Expressions.Expression[], 14:System.Linq.Expressions.ParameterExpression[]
+  IL_0000: ldarg.s 10
+  IL_0002: ldnull
+  IL_0003: call System.Reflection.PropertyInfo.op_Equality(System.Reflection.PropertyInfo,System.Reflection.PropertyInfo) [0x0A00007F]
+  IL_0008: brfalse.s IL_000C
+  IL_000A: ldnull
+  IL_000B: ret
+  IL_000C: ldtoken System.Object [0x01000001]
+  IL_0011: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_0016: ldstr "v"
+  IL_001B: call System.Linq.Expressions.Expression.Parameter(System.Type,System.String) [0x0A0000D1]
+  IL_0020: stloc.0
+  IL_0021: ldtoken System.Object [0x01000001]
+  IL_0026: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_002B: ldstr "i"
+  IL_0030: call System.Linq.Expressions.Expression.Parameter(System.Type,System.String) [0x0A0000D1]
+  IL_0035: stloc.1
+  IL_0036: ldloc.0
+  IL_0037: ldarg.1
+  IL_0038: call System.Linq.Expressions.Expression.Convert(System.Linq.Expressions.Expression,System.Type) [0x0A0000D2]
+  IL_003D: stloc.2
+  IL_003E: ldloc.2
+  IL_003F: ldarg.s 4
+  IL_0041: call System.Linq.Expressions.Expression.Property(System.Linq.Expressions.Expression,System.Reflection.PropertyInfo) [0x0A0000D8]
+  IL_0046: stloc.3
+  IL_0047: ldloc.3
+  IL_0048: ldarg.s 5
+  IL_004A: call System.Linq.Expressions.Expression.Property(System.Linq.Expressions.Expression,System.Reflection.PropertyInfo) [0x0A0000D8]
+  IL_004F: stloc.s 4
+  IL_0051: ldloc.s 4
+  IL_0053: ldarg.3
+  IL_0054: call System.Linq.Expressions.Expression.TypeAs(System.Linq.Expressions.Expression,System.Type) [0x0A0000D9]
+  IL_0059: stloc.s 5
+  IL_005B: ldloc.s 5
+  IL_005D: ldarg.s 6
+  IL_005F: call System.Linq.Expressions.Expression.Property(System.Linq.Expressions.Expression,System.Reflection.PropertyInfo) [0x0A0000D8]
+  IL_0064: stloc.s 6
+  IL_0066: ldloc.s 6
+  IL_0068: ldarg.s 6
+  IL_006A: callvirt System.Reflection.PropertyInfo.get_PropertyType() [0x0A000048]
+  IL_006F: call System.Linq.Expressions.Expression.Convert(System.Linq.Expressions.Expression,System.Type) [0x0A0000D2]
+  IL_0074: stloc.s 7
+  IL_0076: ldloc.s 7
+  IL_0078: ldarg.s 7
+  IL_007A: ldc.i4.1
+  IL_007B: newarr System.Linq.Expressions.Expression [0x01000062]
+  IL_0080: stloc.s 12
+  IL_0082: ldloc.s 12
+  IL_0084: ldc.i4.0
+  IL_0085: ldarg.s 8
+  IL_0087: ldtoken System.Type [0x01000010]
+  IL_008C: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_0091: call System.Linq.Expressions.Expression.Constant(System.Object,System.Type) [0x0A0000DA]
+  IL_0096: stelem.ref
+  IL_0097: ldloc.s 12
+  IL_0099: call System.Linq.Expressions.Expression.Call(System.Linq.Expressions.Expression,System.Reflection.MethodInfo,System.Linq.Expressions.Expression[]) [0x0A0000D3]
+  IL_009E: stloc.s 8
+  IL_00A0: ldloc.s 8
+  IL_00A2: ldarg.s 8
+  IL_00A4: call System.Linq.Expressions.Expression.Convert(System.Linq.Expressions.Expression,System.Type) [0x0A0000D2]
+  IL_00A9: stloc.s 9
+  IL_00AB: ldloc.s 9
+  IL_00AD: ldarg.s 9
+  IL_00AF: ldc.i4.1
+  IL_00B0: newarr System.Linq.Expressions.Expression [0x01000062]
+  IL_00B5: stloc.s 13
+  IL_00B7: ldloc.s 13
+  IL_00B9: ldc.i4.0
+  IL_00BA: ldloc.1
+  IL_00BB: ldarg.2
+  IL_00BC: call System.Linq.Expressions.Expression.Convert(System.Linq.Expressions.Expression,System.Type) [0x0A0000D2]
+  IL_00C1: stelem.ref
+  IL_00C2: ldloc.s 13
+  IL_00C4: call System.Linq.Expressions.Expression.Call(System.Linq.Expressions.Expression,System.Reflection.MethodInfo,System.Linq.Expressions.Expression[]) [0x0A0000D3]
+  IL_00C9: stloc.s 10
+  IL_00CB: ldloc.s 10
+  IL_00CD: ldarg.s 10
+  IL_00CF: call System.Linq.Expressions.Expression.Property(System.Linq.Expressions.Expression,System.Reflection.PropertyInfo) [0x0A0000D8]
+  IL_00D4: stloc.s 11
+  IL_00D6: ldloc.s 11
+  IL_00D8: ldtoken System.String [0x01000034]
+  IL_00DD: call System.Type.GetTypeFromHandle(System.RuntimeTypeHandle) [0x0A000025]
+  IL_00E2: call System.Linq.Expressions.Expression.Convert(System.Linq.Expressions.Expression,System.Type) [0x0A0000D2]
+  IL_00E7: ldc.i4.2
+  IL_00E8: newarr System.Linq.Expressions.ParameterExpression [0x01000063]
+  IL_00ED: stloc.s 14
+  IL_00EF: ldloc.s 14
+  IL_00F1: ldc.i4.0
+  IL_00F2: ldloc.0
+  IL_00F3: stelem.ref
+  IL_00F4: ldloc.s 14
+  IL_00F6: ldc.i4.1
+  IL_00F7: ldloc.1
+  IL_00F8: stelem.ref
+  IL_00F9: ldloc.s 14
+  IL_00FB: call System.Linq.Expressions.Expression.Lambda(System.Linq.Expressions.Expression,System.Linq.Expressions.ParameterExpression[]) [0x2B000001]
+  IL_0100: callvirt System.Linq.Expressions.Expression`1[[TiaStMonitor.V20.CommentReader+CommentGetter, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].Compile() [0x0A0000D5]
+  IL_0105: ret
+=== METHOD TiaStMonitor.V20.CommentReader.FindType(System.String) static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=0:System.Reflection.Assembly, 1:System.Type, 2:System.Type, 3:System.Reflection.Assembly[], 4:System.Int32
+  IL_0000: call System.AppDomain.get_CurrentDomain() [0x0A0000A0]
+  IL_0005: callvirt System.AppDomain.GetAssemblies() [0x0A0000A1]
+  IL_000A: stloc.3
+  IL_000B: ldc.i4.0
+  IL_000C: stloc.s 4
+  IL_000E: br.s IL_0031
+  IL_0010: ldloc.3
+  IL_0011: ldloc.s 4
+  IL_0013: ldelem.ref
+  IL_0014: stloc.0
+  IL_0015: ldloc.0
+  IL_0016: ldarg.0
+  IL_0017: ldc.i4.0
+  IL_0018: callvirt System.Reflection.Assembly.GetType(System.String,System.Boolean) [0x0A000064]
+  IL_001D: stloc.1
+  IL_001E: ldloc.1
+  IL_001F: ldnull
+  IL_0020: call System.Type.op_Inequality(System.Type,System.Type) [0x0A000041]
+  IL_0025: brfalse.s IL_002B
+  IL_0027: ldloc.1
+  IL_0028: stloc.2
+  IL_0029: leave.s IL_003F
+  IL_002B: ldloc.s 4
+  IL_002D: ldc.i4.1
+  IL_002E: add
+  IL_002F: stloc.s 4
+  IL_0031: ldloc.s 4
+  IL_0033: ldloc.3
+  IL_0034: ldlen
+  IL_0035: conv.i4
+  IL_0036: blt.s IL_0010
+  IL_0038: leave.s IL_003D
+  IL_003A: pop
+  IL_003B: leave.s IL_003D
+  IL_003D: ldnull
+  IL_003E: ret
+  IL_003F: ldloc.2
+  IL_0040: ret
+=== METHOD TiaStMonitor.V20.CommentReader+CommentGetter.Invoke(System.Object,System.Object) static=False attrs=PrivateScope, Public, Virtual, HideBySig, VtableLayoutMask
+  <no body>
+=== METHOD TiaStMonitor.V20.CommentReader+CommentGetter.BeginInvoke(System.Object,System.Object,System.AsyncCallback,System.Object) static=False attrs=PrivateScope, Public, Virtual, HideBySig, VtableLayoutMask
+  <no body>
+=== METHOD TiaStMonitor.V20.CommentReader+CommentGetter.EndInvoke(System.IAsyncResult) static=False attrs=PrivateScope, Public, Virtual, HideBySig, VtableLayoutMask
+  <no body>
+=== METHOD TiaStMonitor.V20.LayoutEngine.BuildSpans(TiaStMonitor.V20.VisualContext,System.Drawing.Graphics,System.Collections.IEnumerable,System.Collections.IEnumerable,TiaStMonitor.V20.ViewState) static=True attrs=PrivateScope, Public, Static, HideBySig
+  locals=0:System.Collections.Generic.List`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], 1:System.Int32, 2:System.Collections.Generic.List`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], 3:System.Int32, 4:System.Int64, 5:TiaStMonitor.V20.LayoutEngine+FrameGlyphs, 6:TiaStMonitor.V20.LayoutEngine+RowInfo, 7:System.Collections.Generic.List`1[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], 8:System.Object, 9:System.String, 10:System.Object, 11:System.String, 12:System.String, 13:System.Object, 14:System.Boolean, 15:System.Int32, 16:System.String, 17:System.String, 18:System.Boolean, 19:System.Int32, 20:TiaStMonitor.V20.ViewState+EdgeEntry, 21:System.Drawing.Point, 22:TiaStMonitor.V20.ViewState+EdgeEntry, 23:TiaStMonitor.V20.LayoutEngine+RowInfo, 24:System.Int32, 25:System.Int32, 26:TiaStMonitor.V20.LayoutEngine+GlyphInfo, 27:TiaStMonitor.V20.LayoutEngine+GlyphInfo, 28:System.Drawing.Point, 29:System.Drawing.Point, 30:System.Int32, 31:System.Int32, 32:System.Drawing.Point, 33:System.Boolean, 34:System.String, 35:System.Int32, 36:System.Int32, 37:System.String, 38:System.Int32, 39:System.Int32, 40:System.Int32, 41:System.Int32, 42:System.String, 43:System.String, 44:System.Int32, 45:System.Boolean, 46:System.String, 47:TiaStMonitor.V20.SpanInfo, 48:System.Exception, 49:System.Collections.Generic.List`1+Enumerator[[TiaStMonitor.V20.LayoutEngine+RowInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]], 50:System.Collections.Generic.List`1+Enumerator[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], 51:System.Object[], 52:System.Object[], 53:System.Object[], 54:System.Drawing.SizeF
+  IL_0000: ldarg.s 4
+  IL_0002: ldfld TiaStMonitor.V20.ViewState.BuildResult [0x0400007B]
+  IL_0007: stloc.0
+  IL_0008: ldloc.0
+  IL_0009: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].Clear() [0x0A0000FD]
+  IL_000E: ldc.i4.0
+  IL_000F: stloc.1
+  IL_0010: ldarg.s 4
+  IL_0012: ldfld TiaStMonitor.V20.ViewState.CurrentPool [0x0400007A]
+  IL_0017: brfalse.s IL_0022
+  IL_0019: ldarg.s 4
+  IL_001B: ldfld TiaStMonitor.V20.ViewState.SpanPool0 [0x04000077]
+  IL_0020: br.s IL_0029
+  IL_0022: ldarg.s 4
+  IL_0024: ldfld TiaStMonitor.V20.ViewState.SpanPool1 [0x04000078]
+  IL_0029: stloc.2
+  IL_002A: ldarg.s 4
+  IL_002C: ldarg.s 4
+  IL_002E: ldfld TiaStMonitor.V20.ViewState.CurrentPool [0x0400007A]
+  IL_0033: brfalse.s IL_0038
+  IL_0035: ldc.i4.0
+  IL_0036: br.s IL_0039
+  IL_0038: ldc.i4.1
+  IL_0039: stfld TiaStMonitor.V20.ViewState.BuildPool [0x04000079]
+  IL_003E: ldarg.s 4
+  IL_0040: ldc.i4.0
+  IL_0041: stfld TiaStMonitor.V20.ViewState.BuildFailures [0x0400006F]
+  IL_0046: ldarg.s 4
+  IL_0048: ldc.i4.0
+  IL_0049: stfld TiaStMonitor.V20.ViewState.BuildMonitorable [0x04000070]
+  IL_004E: ldarg.s 4
+  IL_0050: ldc.i4.0
+  IL_0051: stfld TiaStMonitor.V20.ViewState.BuildAnchorFailures [0x04000071]
+  IL_0056: ldarg.s 4
+  IL_0058: ldstr ""
+  IL_005D: stfld TiaStMonitor.V20.ViewState.FailureDetails [0x04000072]
+  IL_0062: ldarg.0
+  IL_0063: brfalse.s IL_0075
+  IL_0065: ldarg.0
+  IL_0066: ldfld TiaStMonitor.V20.VisualContext.DebugManager [0x0400001A]
+  IL_006B: brfalse.s IL_0075
+  IL_006D: ldarg.0
+  IL_006E: ldfld TiaStMonitor.V20.VisualContext.Handler [0x04000019]
+  IL_0073: brtrue.s IL_0077
+  IL_0075: ldloc.0
+  IL_0076: ret
+  IL_0077: ldarg.2
+  IL_0078: ldarg.3
+  IL_0079: ldloca.s 3
+  IL_007B: call TiaStMonitor.V20.LayoutEngine+FrameGlyphs.ComputeInputSignature(System.Object,System.Object,System.Int32&) [0x060000B7]
+  IL_0080: stloc.s 4
+  IL_0082: ldarg.s 4
+  IL_0084: ldfld TiaStMonitor.V20.ViewState.Glyphs [0x0400007E]
+  IL_0089: brfalse.s IL_00A1
+  IL_008B: ldarg.s 4
+  IL_008D: ldfld TiaStMonitor.V20.ViewState.GlyphInputSig [0x0400007F]
+  IL_0092: ldloc.s 4
+  IL_0094: bne.un.s IL_00A1
+  IL_0096: ldarg.s 4
+  IL_0098: ldfld TiaStMonitor.V20.ViewState.Glyphs [0x0400007E]
+  IL_009D: stloc.s 5
+  IL_009F: br.s IL_00BC
+  IL_00A1: ldarg.2
+  IL_00A2: ldarg.3
+  IL_00A3: call TiaStMonitor.V20.LayoutEngine+FrameGlyphs.Build(System.Object,System.Object) [0x060000B6]
+  IL_00A8: stloc.s 5
+  IL_00AA: ldarg.s 4
+  IL_00AC: ldloc.s 5
+  IL_00AE: stfld TiaStMonitor.V20.ViewState.Glyphs [0x0400007E]
+  IL_00B3: ldarg.s 4
+  IL_00B5: ldloc.s 4
+  IL_00B7: stfld TiaStMonitor.V20.ViewState.GlyphInputSig [0x0400007F]
+  IL_00BC: ldloc.s 5
+  IL_00BE: ldloc.3
+  IL_00BF: stfld TiaStMonitor.V20.LayoutEngine+FrameGlyphs.TokenCount [0x0400009E]
+  IL_00C4: ldloc.s 5
+  IL_00C6: ldfld TiaStMonitor.V20.LayoutEngine+FrameGlyphs.Rows [0x0400009C]
+  IL_00CB: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.LayoutEngine+RowInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].GetEnumerator() [0x0A00014D]
+  IL_00D0: stloc.s 49
+  IL_00D2: br.s IL_00E4
+  IL_00D4: ldloca.s 49
+  IL_00D6: call System.Collections.Generic.List`1+Enumerator[[TiaStMonitor.V20.LayoutEngine+RowInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Current() [0x0A00014E]
+  IL_00DB: stloc.s 6
+  IL_00DD: ldloc.s 6
+  IL_00DF: callvirt TiaStMonitor.V20.LayoutEngine+RowInfo.ResetUsed() [0x060000AF]
+  IL_00E4: ldloca.s 49
+  IL_00E6: call System.Collections.Generic.List`1+Enumerator[[TiaStMonitor.V20.LayoutEngine+RowInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].MoveNext() [0x0A00014F]
+  IL_00EB: brtrue.s IL_00D4
+  IL_00ED: leave.s IL_00FD
+  IL_00EF: ldloca.s 49
+  IL_00F1: constrained. System.Collections.Generic.List`1+Enumerator[[TiaStMonitor.V20.LayoutEngine+RowInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]] [0x1B00001F]
+  IL_00F7: callvirt System.IDisposable.Dispose() [0x0A000084]
+  IL_00FC: endfinally
+  IL_00FD: ldarg.s 4
+  IL_00FF: ldfld TiaStMonitor.V20.ViewState.EdgeSignature [0x04000082]
+  IL_0104: ldloc.s 5
+  IL_0106: ldfld TiaStMonitor.V20.LayoutEngine+FrameGlyphs.Signature [0x0400009D]
+  IL_010B: beq.s IL_0127
+  IL_010D: ldarg.s 4
+  IL_010F: ldloc.s 5
+  IL_0111: ldfld TiaStMonitor.V20.LayoutEngine+FrameGlyphs.Signature [0x0400009D]
+  IL_0116: stfld TiaStMonitor.V20.ViewState.EdgeSignature [0x04000082]
+  IL_011B: ldarg.s 4
+  IL_011D: ldfld TiaStMonitor.V20.ViewState.EdgeCache [0x04000076]
+  IL_0122: callvirt System.Collections.Generic.Dictionary`2[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[TiaStMonitor.V20.ViewState+EdgeEntry, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].Clear() [0x0A000150]
+  IL_0127: ldarg.0
+  IL_0128: ldarg.s 4
+  IL_012A: call TiaStMonitor.V20.LayoutEngine.CollectDetailItems(TiaStMonitor.V20.VisualContext,TiaStMonitor.V20.ViewState) [0x0600009A]
+  IL_012F: stloc.s 7
+  IL_0131: ldloc.s 7
+  IL_0133: callvirt System.Collections.Generic.List`1[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]].GetEnumerator() [0x0A000151]
+  IL_0138: stloc.s 50
+  IL_013A: br IL_077C
+  IL_013F: ldloca.s 50
+  IL_0141: call System.Collections.Generic.List`1+Enumerator[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]].get_Current() [0x0A000152]
+  IL_0146: stloc.s 8
+  IL_0148: ldloc.s 8
+  IL_014A: brtrue.s IL_0151
+  IL_014C: leave IL_077C
+  IL_0151: ldloc.s 8
+  IL_0153: callvirt System.Object.GetType() [0x0A00003C]
+  IL_0158: callvirt System.Reflection.MemberInfo.get_Name() [0x0A00001B]
+  IL_015D: stloc.s 9
+  IL_015F: ldloc.s 8
+  IL_0161: ldstr "Node"
+  IL_0166: call TiaStMonitor.V20.NativeReflection.Prop(System.Object,System.String) [0x06000034]
+  IL_016B: stloc.s 10
+  IL_016D: ldloc.s 10
+  IL_016F: brtrue.s IL_0176
+  IL_0171: leave IL_077C
+  IL_0176: ldloc.s 10
+  IL_0178: ldstr "Text"
+  IL_017D: ldloca.s 11
+  IL_017F: call TiaStMonitor.V20.NativeReflection.PropString(System.Object,System.String,System.String&) [0x06000036]
+  IL_0184: brtrue.s IL_0199
+  IL_0186: ldloc.s 10
+  IL_0188: ldstr "Text"
+  IL_018D: call TiaStMonitor.V20.NativeReflection.Prop(System.Object,System.String) [0x06000034]
+  IL_0192: isinst System.String [0x01000034]
+  IL_0197: stloc.s 11
+  IL_0199: ldloc.s 11
+  IL_019B: call System.String.IsNullOrEmpty(System.String) [0x0A000007]
+  IL_01A0: brfalse.s IL_01A7
+  IL_01A2: leave IL_077C
+  IL_01A7: ldnull
+  IL_01A8: stloc.s 12
+  IL_01AA: ldarg.s 4
+  IL_01AC: ldfld TiaStMonitor.V20.ViewState.IdentByItem [0x04000087]
+  IL_01B1: ldloc.s 8
+  IL_01B3: ldloca.s 13
+  IL_01B5: callvirt System.Collections.Generic.Dictionary`2[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]].TryGetValue(System.Object,System.Object&) [0x0A000153]
+  IL_01BA: brfalse.s IL_01CF
+  IL_01BC: ldloc.s 13
+  IL_01BE: brfalse.s IL_01CF
+  IL_01C0: ldarg.0
+  IL_01C1: ldfld TiaStMonitor.V20.VisualContext.View [0x04000017]
+  IL_01C6: ldloc.s 13
+  IL_01C8: call TiaStMonitor.V20.CommentReader.Read(System.Object,System.Object) [0x06000074]
+  IL_01CD: stloc.s 12
+  IL_01CF: ldloc.s 8
+  IL_01D1: ldstr "IsDebugValueValid"
+  IL_01D6: ldloca.s 14
+  IL_01D8: call TiaStMonitor.V20.NativeReflection.PropBool(System.Object,System.String,System.Boolean&) [0x06000037]
+  IL_01DD: brtrue.s IL_01E2
+  IL_01DF: ldc.i4.0
+  IL_01E0: stloc.s 14
+  IL_01E2: ldc.i4.m1
+  IL_01E3: stloc.s 15
+  IL_01E5: ldloc.s 8
+  IL_01E7: ldstr "DebugInfoUId"
+  IL_01EC: ldloca.s 15
+  IL_01EE: call TiaStMonitor.V20.NativeReflection.PropInt(System.Object,System.String,System.Int32&) [0x06000038]
+  IL_01F3: brtrue.s IL_01F8
+  IL_01F5: ldc.i4.m1
+  IL_01F6: stloc.s 15
+  IL_01F8: ldarg.0
+  IL_01F9: ldarg.s 4
+  IL_01FB: ldloc.s 8
+  IL_01FD: ldloc.s 15
+  IL_01FF: ldloc.s 14
+  IL_0201: ldloca.s 16
+  IL_0203: ldloca.s 17
+  IL_0205: call TiaStMonitor.V20.LayoutEngine.ResolveDisplayValue(TiaStMonitor.V20.VisualContext,TiaStMonitor.V20.ViewState,System.Object,System.Int32,System.Boolean,System.String&,System.String&) [0x0600009C]
+  IL_020A: stloc.s 18
+  IL_020C: ldloc.s 18
+  IL_020E: brtrue.s IL_0215
+  IL_0210: leave IL_077C
+  IL_0215: ldloc.s 10
+  IL_0217: ldstr "TextLength"
+  IL_021C: ldloca.s 19
+  IL_021E: call TiaStMonitor.V20.NativeReflection.PropInt(System.Object,System.String,System.Int32&) [0x06000038]
+  IL_0223: brtrue.s IL_0228
+  IL_0225: ldc.i4.0
+  IL_0226: stloc.s 19
+  IL_0228: ldarg.s 4
+  IL_022A: ldfld TiaStMonitor.V20.ViewState.EdgeCache [0x04000076]
+  IL_022F: ldloc.s 10
+  IL_0231: ldloca.s 20
+  IL_0233: callvirt System.Collections.Generic.Dictionary`2[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[TiaStMonitor.V20.ViewState+EdgeEntry, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].TryGetValue(System.Object,TiaStMonitor.V20.ViewState+EdgeEntry&) [0x0A000154]
+  IL_0238: brfalse.s IL_0261
+  IL_023A: ldloc.s 20
+  IL_023C: ldfld TiaStMonitor.V20.ViewState+EdgeEntry.Length [0x04000088]
+  IL_0241: ldloc.s 19
+  IL_0243: bne.un.s IL_0261
+  IL_0245: ldloc.s 20
+  IL_0247: ldfld TiaStMonitor.V20.ViewState+EdgeEntry.Text [0x04000089]
+  IL_024C: ldloc.s 11
+  IL_024E: ldc.i4.4
+  IL_024F: call System.String.Equals(System.String,System.String,System.StringComparison) [0x0A0000F2]
+  IL_0254: brfalse.s IL_0261
+  IL_0256: ldloc.s 20
+  IL_0258: ldfld TiaStMonitor.V20.ViewState+EdgeEntry.Edge [0x0400008A]
+  IL_025D: stloc.s 21
+  IL_025F: br.s IL_02CA
+  IL_0261: ldarg.0
+  IL_0262: ldloc.s 10
+  IL_0264: ldloc.s 19
+  IL_0266: ldstr "Right"
+  IL_026B: ldstr "Visible"
+  IL_0270: callvirt TiaStMonitor.V20.VisualContext.Edge(System.Object,System.Int32,System.String,System.String) [0x06000043]
+  IL_0275: stloc.s 21
+  IL_0277: ldloc.s 21
+  IL_0279: ldsfld System.Drawing.Point.Empty [0x0A000068]
+  IL_027E: call System.Drawing.Point.op_Inequality(System.Drawing.Point,System.Drawing.Point) [0x0A000155]
+  IL_0283: brfalse.s IL_02CA
+  IL_0285: ldarg.s 4
+  IL_0287: ldfld TiaStMonitor.V20.ViewState.EdgeCache [0x04000076]
+  IL_028C: callvirt System.Collections.Generic.Dictionary`2[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[TiaStMonitor.V20.ViewState+EdgeEntry, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Count() [0x0A000156]
+  IL_0291: ldc.i4 4096
+  IL_0296: bge.s IL_02CA
+  IL_0298: newobj TiaStMonitor.V20.ViewState+EdgeEntry..ctor() [0x06000095]
+  IL_029D: stloc.s 22
+  IL_029F: ldloc.s 22
+  IL_02A1: ldloc.s 19
+  IL_02A3: stfld TiaStMonitor.V20.ViewState+EdgeEntry.Length [0x04000088]
+  IL_02A8: ldloc.s 22
+  IL_02AA: ldloc.s 11
+  IL_02AC: stfld TiaStMonitor.V20.ViewState+EdgeEntry.Text [0x04000089]
+  IL_02B1: ldloc.s 22
+  IL_02B3: ldloc.s 21
+  IL_02B5: stfld TiaStMonitor.V20.ViewState+EdgeEntry.Edge [0x0400008A]
+  IL_02BA: ldarg.s 4
+  IL_02BC: ldfld TiaStMonitor.V20.ViewState.EdgeCache [0x04000076]
+  IL_02C1: ldloc.s 10
+  IL_02C3: ldloc.s 22
+  IL_02C5: callvirt System.Collections.Generic.Dictionary`2[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[TiaStMonitor.V20.ViewState+EdgeEntry, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].set_Item(System.Object,TiaStMonitor.V20.ViewState+EdgeEntry) [0x0A000157]
+  IL_02CA: ldloc.s 21
+  IL_02CC: ldsfld System.Drawing.Point.Empty [0x0A000068]
+  IL_02D1: call System.Drawing.Point.op_Equality(System.Drawing.Point,System.Drawing.Point) [0x0A000158]
+  IL_02D6: brfalse.s IL_0325
+  IL_02D8: ldarg.s 4
+  IL_02DA: dup
+  IL_02DB: ldfld TiaStMonitor.V20.ViewState.BuildFailures [0x0400006F]
+  IL_02E0: ldc.i4.1
+  IL_02E1: add
+  IL_02E2: stfld TiaStMonitor.V20.ViewState.BuildFailures [0x0400006F]
+  IL_02E7: ldarg.s 4
+  IL_02E9: ldc.i4.4
+  IL_02EA: newarr System.Object [0x01000001]
+  IL_02EF: stloc.s 51
+  IL_02F1: ldloc.s 51
+  IL_02F3: ldc.i4.0
+  IL_02F4: ldstr "native-edge uid="
+  IL_02F9: stelem.ref
+  IL_02FA: ldloc.s 51
+  IL_02FC: ldc.i4.1
+  IL_02FD: ldloc.s 15
+  IL_02FF: box System.Int32 [0x0100003C]
+  IL_0304: stelem.ref
+  IL_0305: ldloc.s 51
+  IL_0307: ldc.i4.2
+  IL_0308: ldstr " type="
+  IL_030D: stelem.ref
+  IL_030E: ldloc.s 51
+  IL_0310: ldc.i4.3
+  IL_0311: ldloc.s 9
+  IL_0313: stelem.ref
+  IL_0314: ldloc.s 51
+  IL_0316: call System.String.Concat(System.Object[]) [0x0A00001D]
+  IL_031B: call TiaStMonitor.V20.LayoutEngine.AddFailure(TiaStMonitor.V20.ViewState,System.String) [0x060000A6]
+  IL_0320: leave IL_077C
+  IL_0325: ldarg.s 4
+  IL_0327: dup
+  IL_0328: ldfld TiaStMonitor.V20.ViewState.BuildMonitorable [0x04000070]
+  IL_032D: ldc.i4.1
+  IL_032E: add
+  IL_032F: stfld TiaStMonitor.V20.ViewState.BuildMonitorable [0x04000070]
+  IL_0334: ldloc.s 5
+  IL_0336: ldloca.s 21
+  IL_0338: call System.Drawing.Point.get_Y() [0x0A000080]
+  IL_033D: callvirt TiaStMonitor.V20.LayoutEngine+FrameGlyphs.FindRow(System.Int32) [0x060000B5]
+  IL_0342: stloc.s 23
+  IL_0344: ldloc.s 23
+  IL_0346: brtrue.s IL_034D
+  IL_0348: leave IL_077C
+  IL_034D: ldloc.s 23
+  IL_034F: ldloc.s 11
+  IL_0351: ldloca.s 24
+  IL_0353: ldloca.s 25
+  IL_0355: callvirt TiaStMonitor.V20.LayoutEngine+RowInfo.TryMatch(System.String,System.Int32&,System.Int32&) [0x060000B2]
+  IL_035A: brtrue IL_047D
+  IL_035F: ldarg.s 4
+  IL_0361: dup
+  IL_0362: ldfld TiaStMonitor.V20.ViewState.BuildAnchorFailures [0x04000071]
+  IL_0367: ldc.i4.1
+  IL_0368: add
+  IL_0369: stfld TiaStMonitor.V20.ViewState.BuildAnchorFailures [0x04000071]
+  IL_036E: ldarg.s 4
+  IL_0370: dup
+  IL_0371: ldfld TiaStMonitor.V20.ViewState.BuildFailures [0x0400006F]
+  IL_0376: ldc.i4.1
+  IL_0377: add
+  IL_0378: stfld TiaStMonitor.V20.ViewState.BuildFailures [0x0400006F]
+  IL_037D: ldarg.s 4
+  IL_037F: ldfld TiaStMonitor.V20.ViewState.BuildAnchorFailures [0x04000071]
+  IL_0384: ldc.i4.8
+  IL_0385: bgt IL_0417
+  IL_038A: ldarg.s 4
+  IL_038C: ldfld TiaStMonitor.V20.ViewState.Spans [0x0400006C]
+  IL_0391: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Count() [0x0A00008A]
+  IL_0396: brtrue.s IL_0417
+  IL_0398: ldc.i4.s 10
+  IL_039A: newarr System.Object [0x01000001]
+  IL_039F: stloc.s 52
+  IL_03A1: ldloc.s 52
+  IL_03A3: ldc.i4.0
+  IL_03A4: ldstr "NO_ANCHOR uid="
+  IL_03A9: stelem.ref
+  IL_03AA: ldloc.s 52
+  IL_03AC: ldc.i4.1
+  IL_03AD: ldloc.s 15
+  IL_03AF: box System.Int32 [0x0100003C]
+  IL_03B4: stelem.ref
+  IL_03B5: ldloc.s 52
+  IL_03B7: ldc.i4.2
+  IL_03B8: ldstr " type="
+  IL_03BD: stelem.ref
+  IL_03BE: ldloc.s 52
+  IL_03C0: ldc.i4.3
+  IL_03C1: ldloc.s 9
+  IL_03C3: stelem.ref
+  IL_03C4: ldloc.s 52
+  IL_03C6: ldc.i4.4
+  IL_03C7: ldstr " text="
+  IL_03CC: stelem.ref
+  IL_03CD: ldloc.s 52
+  IL_03CF: ldc.i4.5
+  IL_03D0: ldloc.s 11
+  IL_03D2: stelem.ref
+  IL_03D3: ldloc.s 52
+  IL_03D5: ldc.i4.6
+  IL_03D6: ldstr " row="
+  IL_03DB: stelem.ref
+  IL_03DC: ldloc.s 52
+  IL_03DE: ldc.i4.7
+  IL_03DF: ldloca.s 21
+  IL_03E1: call System.Drawing.Point.get_Y() [0x0A000080]
+  IL_03E6: box System.Int32 [0x0100003C]
+  IL_03EB: stelem.ref
+  IL_03EC: ldloc.s 52
+  IL_03EE: ldc.i4.8
+  IL_03EF: ldstr " glyphs="
+  IL_03F4: stelem.ref
+  IL_03F5: ldloc.s 52
+  IL_03F7: ldc.i4.s 9
+  IL_03F9: ldloc.s 23
+  IL_03FB: ldfld TiaStMonitor.V20.LayoutEngine+RowInfo.Glyphs [0x04000097]
+  IL_0400: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.LayoutEngine+GlyphInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Count() [0x0A000149]
+  IL_0405: box System.Int32 [0x0100003C]
+  IL_040A: stelem.ref
+  IL_040B: ldloc.s 52
+  IL_040D: call System.String.Concat(System.Object[]) [0x0A00001D]
+  IL_0412: call TiaStMonitor.V20.Log.Write(System.String) [0x06000002]
+  IL_0417: ldarg.s 4
+  IL_0419: ldc.i4.8
+  IL_041A: newarr System.Object [0x01000001]
+  IL_041F: stloc.s 53
+  IL_0421: ldloc.s 53
+  IL_0423: ldc.i4.0
+  IL_0424: ldstr "anchor uid="
+  IL_0429: stelem.ref
+  IL_042A: ldloc.s 53
+  IL_042C: ldc.i4.1
+  IL_042D: ldloc.s 15
+  IL_042F: box System.Int32 [0x0100003C]
+  IL_0434: stelem.ref
+  IL_0435: ldloc.s 53
+  IL_0437: ldc.i4.2
+  IL_0438: ldstr " type="
+  IL_043D: stelem.ref
+  IL_043E: ldloc.s 53
+  IL_0440: ldc.i4.3
+  IL_0441: ldloc.s 9
+  IL_0443: stelem.ref
+  IL_0444: ldloc.s 53
+  IL_0446: ldc.i4.4
+  IL_0447: ldstr " text="
+  IL_044C: stelem.ref
+  IL_044D: ldloc.s 53
+  IL_044F: ldc.i4.5
+  IL_0450: ldloc.s 11
+  IL_0452: stelem.ref
+  IL_0453: ldloc.s 53
+  IL_0455: ldc.i4.6
+  IL_0456: ldstr " row="
+  IL_045B: stelem.ref
+  IL_045C: ldloc.s 53
+  IL_045E: ldc.i4.7
+  IL_045F: ldloca.s 21
+  IL_0461: call System.Drawing.Point.get_Y() [0x0A000080]
+  IL_0466: box System.Int32 [0x0100003C]
+  IL_046B: stelem.ref
+  IL_046C: ldloc.s 53
+  IL_046E: call System.String.Concat(System.Object[]) [0x0A00001D]
+  IL_0473: call TiaStMonitor.V20.LayoutEngine.AddFailure(TiaStMonitor.V20.ViewState,System.String) [0x060000A6]
+  IL_0478: leave IL_077C
+  IL_047D: ldloc.s 23
+  IL_047F: ldfld TiaStMonitor.V20.LayoutEngine+RowInfo.Glyphs [0x04000097]
+  IL_0484: ldloc.s 24
+  IL_0486: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.LayoutEngine+GlyphInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Item(System.Int32) [0x0A000148]
+  IL_048B: stloc.s 26
+  IL_048D: ldloc.s 23
+  IL_048F: ldfld TiaStMonitor.V20.LayoutEngine+RowInfo.Glyphs [0x04000097]
+  IL_0494: ldloc.s 25
+  IL_0496: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.LayoutEngine+GlyphInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Item(System.Int32) [0x0A000148]
+  IL_049B: stloc.s 27
+  IL_049D: ldloc.s 26
+  IL_049F: ldfld TiaStMonitor.V20.LayoutEngine+GlyphInfo.Pos [0x04000094]
+  IL_04A4: stloc.s 28
+  IL_04A6: ldloc.s 27
+  IL_04A8: ldfld TiaStMonitor.V20.LayoutEngine+GlyphInfo.Pos [0x04000094]
+  IL_04AD: stloc.s 29
+  IL_04AF: ldc.i4.m1
+  IL_04B0: stloc.s 30
+  IL_04B2: ldloc.s 25
+  IL_04B4: ldc.i4.1
+  IL_04B5: add
+  IL_04B6: stloc.s 31
+  IL_04B8: br.s IL_04F0
+  IL_04BA: ldloc.s 23
+  IL_04BC: ldfld TiaStMonitor.V20.LayoutEngine+RowInfo.Glyphs [0x04000097]
+  IL_04C1: ldloc.s 31
+  IL_04C3: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.LayoutEngine+GlyphInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Item(System.Int32) [0x0A000148]
+  IL_04C8: ldfld TiaStMonitor.V20.LayoutEngine+GlyphInfo.Pos [0x04000094]
+  IL_04CD: stloc.s 32
+  IL_04CF: ldloca.s 32
+  IL_04D1: call System.Drawing.Point.get_X() [0x0A000082]
+  IL_04D6: ldloca.s 29
+  IL_04D8: call System.Drawing.Point.get_X() [0x0A000082]
+  IL_04DD: ble.s IL_04EA
+  IL_04DF: ldloca.s 32
+  IL_04E1: call System.Drawing.Point.get_X() [0x0A000082]
+  IL_04E6: stloc.s 30
+  IL_04E8: br.s IL_0500
+  IL_04EA: ldloc.s 31
+  IL_04EC: ldc.i4.1
+  IL_04ED: add
+  IL_04EE: stloc.s 31
+  IL_04F0: ldloc.s 31
+  IL_04F2: ldloc.s 23
+  IL_04F4: ldfld TiaStMonitor.V20.LayoutEngine+RowInfo.Glyphs [0x04000097]
+  IL_04F9: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.LayoutEngine+GlyphInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Count() [0x0A000149]
+  IL_04FE: blt.s IL_04BA
+  IL_0500: ldloc.s 30
+  IL_0502: ldc.i4.0
+  IL_0503: bge.s IL_052E
+  IL_0505: ldloca.s 28
+  IL_0507: call System.Drawing.Point.get_X() [0x0A000082]
+  IL_050C: ldarg.1
+  IL_050D: ldloc.s 11
+  IL_050F: ldarg.s 4
+  IL_0511: ldfld TiaStMonitor.V20.ViewState.Font [0x04000067]
+  IL_0516: callvirt System.Drawing.Graphics.MeasureString(System.String,System.Drawing.Font) [0x0A000159]
+  IL_051B: stloc.s 54
+  IL_051D: ldloca.s 54
+  IL_051F: call System.Drawing.SizeF.get_Width() [0x0A000144]
+  IL_0524: conv.r8
+  IL_0525: call System.Math.Ceiling(System.Double) [0x0A000145]
+  IL_052A: conv.i4
+  IL_052B: add
+  IL_052C: stloc.s 30
+  IL_052E: ldloc.s 9
+  IL_0530: ldstr "SCLDebugItemStatement"
+  IL_0535: call System.String.op_Equality(System.String,System.String) [0x0A0000A7]
+  IL_053A: brtrue.s IL_0555
+  IL_053C: ldloc.s 10
+  IL_053E: callvirt System.Object.GetType() [0x0A00003C]
+  IL_0543: callvirt System.Reflection.MemberInfo.get_Name() [0x0A00001B]
+  IL_0548: ldstr "SCLStatement"
+  IL_054D: ldc.i4.4
+  IL_054E: callvirt System.String.StartsWith(System.String,System.StringComparison) [0x0A00015A]
+  IL_0553: br.s IL_0556
+  IL_0555: ldc.i4.1
+  IL_0556: stloc.s 33
+  IL_0558: ldloc.s 33
+  IL_055A: brfalse.s IL_05C5
+  IL_055C: ldloc.s 10
+  IL_055E: ldstr "Text"
+  IL_0563: call TiaStMonitor.V20.NativeReflection.Prop(System.Object,System.String) [0x06000034]
+  IL_0568: isinst System.String [0x01000034]
+  IL_056D: dup
+  IL_056E: brtrue.s IL_0576
+  IL_0570: pop
+  IL_0571: ldstr ""
+  IL_0576: callvirt System.String.Trim() [0x0A0000CF]
+  IL_057B: stloc.s 34
+  IL_057D: ldloc.s 34
+  IL_057F: ldstr "IF"
+  IL_0584: ldc.i4.5
+  IL_0585: call System.String.Equals(System.String,System.String,System.StringComparison) [0x0A0000F2]
+  IL_058A: brtrue.s IL_0591
+  IL_058C: leave IL_077C
+  IL_0591: ldloc.s 5
+  IL_0593: ldloca.s 28
+  IL_0595: call System.Drawing.Point.get_Y() [0x0A000080]
+  IL_059A: ldloca.s 28
+  IL_059C: call System.Drawing.Point.get_X() [0x0A000082]
+  IL_05A1: ldloca.s 35
+  IL_05A3: ldloca.s 36
+  IL_05A5: call TiaStMonitor.V20.LayoutEngine.FindThenTarget(TiaStMonitor.V20.LayoutEngine+FrameGlyphs,System.Int32,System.Int32,System.Int32&,System.Int32&) [0x060000A4]
+  IL_05AA: brtrue.s IL_05B1
+  IL_05AC: leave IL_077C
+  IL_05B1: ldloca.s 28
+  IL_05B3: ldloca.s 28
+  IL_05B5: call System.Drawing.Point.get_X() [0x0A000082]
+  IL_05BA: ldloc.s 35
+  IL_05BC: call System.Drawing.Point..ctor(System.Int32,System.Int32) [0x0A00008E]
+  IL_05C1: ldloc.s 36
+  IL_05C3: stloc.s 30
+  IL_05C5: ldloc.s 17
+  IL_05C7: ldloc.s 16
+  IL_05C9: call TiaStMonitor.V20.ValueFormat.WidthReference(System.String,System.String) [0x060000F4]
+  IL_05CE: stloc.s 37
+  IL_05D0: ldarg.1
+  IL_05D1: ldarg.s 4
+  IL_05D3: ldloc.s 16
+  IL_05D5: call TiaStMonitor.V20.LayoutEngine.MeasureInk(System.Drawing.Graphics,TiaStMonitor.V20.ViewState,System.String) [0x060000A3]
+  IL_05DA: ldarg.1
+  IL_05DB: ldarg.s 4
+  IL_05DD: ldloc.s 37
+  IL_05DF: call TiaStMonitor.V20.LayoutEngine.MeasureInk(System.Drawing.Graphics,TiaStMonitor.V20.ViewState,System.String) [0x060000A3]
+  IL_05E4: call System.Math.Max(System.Int32,System.Int32) [0x0A0000FF]
+  IL_05E9: stloc.s 38
+  IL_05EB: ldc.i4.2
+  IL_05EC: ldarg.s 4
+  IL_05EE: ldfld TiaStMonitor.V20.ViewState.LinePx [0x0400006B]
+  IL_05F3: conv.r4
+  IL_05F4: ldc.r4 0.15
+  IL_05F9: mul
+  IL_05FA: conv.r8
+  IL_05FB: call System.Math.Round(System.Double) [0x0A00015B]
+  IL_0600: conv.i4
+  IL_0601: call System.Math.Max(System.Int32,System.Int32) [0x0A0000FF]
+  IL_0606: stloc.s 39
+  IL_0608: ldloc.s 38
+  IL_060A: ldc.i4.2
+  IL_060B: ldloc.s 39
+  IL_060D: mul
+  IL_060E: add
+  IL_060F: ldc.i4.2
+  IL_0610: add
+  IL_0611: stloc.s 40
+  IL_0613: ldc.i4.3
+  IL_0614: ldarg.s 4
+  IL_0616: ldfld TiaStMonitor.V20.ViewState.LinePx [0x0400006B]
+  IL_061B: ldc.i4.5
+  IL_061C: div
+  IL_061D: call System.Math.Max(System.Int32,System.Int32) [0x0A0000FF]
+  IL_0622: stloc.s 41
+  IL_0624: ldnull
+  IL_0625: stloc.s 42
+  IL_0627: ldnull
+  IL_0628: stloc.s 43
+  IL_062A: ldc.i4.0
+  IL_062B: stloc.s 44
+  IL_062D: ldc.i4.0
+  IL_062E: stloc.s 45
+  IL_0630: ldloc.s 12
+  IL_0632: call System.String.IsNullOrEmpty(System.String) [0x0A000007]
+  IL_0637: brtrue.s IL_0682
+  IL_0639: ldloc.s 12
+  IL_063B: ldc.i4.s 26
+  IL_063D: call TiaStMonitor.V20.LayoutEngine.Shorten(System.String,System.Int32) [0x060000A7]
+  IL_0642: stloc.s 46
+  IL_0644: ldloc.s 46
+  IL_0646: ldloc.s 12
+  IL_0648: ldc.i4.4
+  IL_0649: call System.String.Equals(System.String,System.String,System.StringComparison) [0x0A0000F2]
+  IL_064E: ldc.i4.0
+  IL_064F: ceq
+  IL_0651: stloc.s 45
+  IL_0653: ldstr "变量信息: "
+  IL_0658: ldloc.s 46
+  IL_065A: call System.String.Concat(System.String,System.String) [0x0A00000D]
+  IL_065F: stloc.s 42
+  IL_0661: ldstr "变量信息: "
+  IL_0666: ldloc.s 12
+  IL_0668: call System.String.Concat(System.String,System.String) [0x0A00000D]
+  IL_066D: stloc.s 43
+  IL_066F: ldarg.1
+  IL_0670: ldarg.s 4
+  IL_0672: ldloc.s 42
+  IL_0674: call TiaStMonitor.V20.LayoutEngine.MeasureInk(System.Drawing.Graphics,TiaStMonitor.V20.ViewState,System.String) [0x060000A3]
+  IL_0679: ldc.i4.2
+  IL_067A: ldloc.s 39
+  IL_067C: mul
+  IL_067D: add
+  IL_067E: ldc.i4.2
+  IL_067F: add
+  IL_0680: stloc.s 44
+  IL_0682: ldloc.1
+  IL_0683: ldloc.2
+  IL_0684: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Count() [0x0A00008A]
+  IL_0689: bge.s IL_0696
+  IL_068B: ldloc.2
+  IL_068C: ldloc.1
+  IL_068D: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].get_Item(System.Int32) [0x0A000089]
+  IL_0692: stloc.s 47
+  IL_0694: br.s IL_06A5
+  IL_0696: newobj TiaStMonitor.V20.SpanInfo..ctor() [0x06000091]
+  IL_069B: stloc.s 47
+  IL_069D: ldloc.2
+  IL_069E: ldloc.s 47
+  IL_06A0: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].Add(TiaStMonitor.V20.SpanInfo) [0x0A000101]
+  IL_06A5: ldloc.1
+  IL_06A6: ldc.i4.1
+  IL_06A7: add
+  IL_06A8: stloc.1
+  IL_06A9: ldloc.s 47
+  IL_06AB: ldloc.s 30
+  IL_06AD: stfld TiaStMonitor.V20.SpanInfo.EndX [0x04000048]
+  IL_06B2: ldloc.s 47
+  IL_06B4: ldloca.s 28
+  IL_06B6: call System.Drawing.Point.get_Y() [0x0A000080]
+  IL_06BB: stfld TiaStMonitor.V20.SpanInfo.RowY [0x04000049]
+  IL_06C0: ldloc.s 47
+  IL_06C2: ldloc.s 15
+  IL_06C4: stfld TiaStMonitor.V20.SpanInfo.Uid [0x0400004D]
+  IL_06C9: ldloc.s 47
+  IL_06CB: ldloc.s 16
+  IL_06CD: stfld TiaStMonitor.V20.SpanInfo.Value [0x0400004F]
+  IL_06D2: ldloc.s 47
+  IL_06D4: ldloc.s 17
+  IL_06D6: stfld TiaStMonitor.V20.SpanInfo.Kind [0x04000050]
+  IL_06DB: ldloc.s 47
+  IL_06DD: ldloc.s 11
+  IL_06DF: stfld TiaStMonitor.V20.SpanInfo.Text [0x04000051]
+  IL_06E4: ldloc.s 47
+  IL_06E6: ldloc.s 16
+  IL_06E8: stfld TiaStMonitor.V20.SpanInfo.Raw [0x04000052]
+  IL_06ED: ldloc.s 47
+  IL_06EF: ldloc.s 8
+  IL_06F1: stfld TiaStMonitor.V20.SpanInfo.DebugItem [0x0400005A]
+  IL_06F6: ldloc.s 47
+  IL_06F8: ldarg.s 4
+  IL_06FA: ldfld TiaStMonitor.V20.ViewState.LinePx [0x0400006B]
+  IL_06FF: stfld TiaStMonitor.V20.SpanInfo.RowHeight [0x0400004E]
+  IL_0704: ldloc.s 47
+  IL_0706: ldloc.s 12
+  IL_0708: stfld TiaStMonitor.V20.SpanInfo.Comment [0x04000053]
+  IL_070D: ldloc.s 47
+  IL_070F: ldloc.s 42
+  IL_0711: stfld TiaStMonitor.V20.SpanInfo.CommentDisplay [0x04000054]
+  IL_0716: ldloc.s 47
+  IL_0718: ldloc.s 43
+  IL_071A: stfld TiaStMonitor.V20.SpanInfo.CommentTip [0x04000055]
+  IL_071F: ldloc.s 47
+  IL_0721: ldloc.s 44
+  IL_0723: stfld TiaStMonitor.V20.SpanInfo.CommentWidth [0x04000057]
+  IL_0728: ldloc.s 47
+  IL_072A: ldloc.s 44
+  IL_072C: ldc.i4.0
+  IL_072D: cgt
+  IL_072F: stfld TiaStMonitor.V20.SpanInfo.HasComment [0x04000058]
+  IL_0734: ldloc.s 47
+  IL_0736: ldloc.s 45
+  IL_0738: stfld TiaStMonitor.V20.SpanInfo.CommentTruncated [0x04000059]
+  IL_073D: ldloc.s 47
+  IL_073F: ldloc.s 40
+  IL_0741: stfld TiaStMonitor.V20.SpanInfo.Width [0x0400004B]
+  IL_0746: ldloc.s 47
+  IL_0748: ldloc.s 40
+  IL_074A: ldloc.s 44
+  IL_074C: ldc.i4.0
+  IL_074D: bgt.s IL_0752
+  IL_074F: ldc.i4.0
+  IL_0750: br.s IL_0757
+  IL_0752: ldloc.s 44
+  IL_0754: ldloc.s 41
+  IL_0756: add
+  IL_0757: add
+  IL_0758: ldc.i4.2
+  IL_0759: ldloc.s 41
+  IL_075B: mul
+  IL_075C: add
+  IL_075D: stfld TiaStMonitor.V20.SpanInfo.Advance [0x0400004C]
+  IL_0762: ldloc.0
+  IL_0763: ldloc.s 47
+  IL_0765: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].Add(TiaStMonitor.V20.SpanInfo) [0x0A000101]
+  IL_076A: leave.s IL_077C
+  IL_076C: stloc.s 48
+  IL_076E: ldstr "layout-item"
+  IL_0773: ldloc.s 48
+  IL_0775: call TiaStMonitor.V20.Log.Error(System.String,System.Exception) [0x06000003]
+  IL_077A: leave.s IL_077C
+  IL_077C: ldloca.s 50
+  IL_077E: call System.Collections.Generic.List`1+Enumerator[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]].MoveNext() [0x0A00015C]
+  IL_0783: brtrue IL_013F
+  IL_0788: leave.s IL_0798
+  IL_078A: ldloca.s 50
+  IL_078C: constrained. System.Collections.Generic.List`1+Enumerator[[System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]] [0x1B000020]
+  IL_0792: callvirt System.IDisposable.Dispose() [0x0A000084]
+  IL_0797: endfinally
+  IL_0798: ldloc.0
+  IL_0799: ldsfld TiaStMonitor.V20.LayoutEngine.CS$<>9__CachedAnonymousMethodDelegate3 [0x04000090]
+  IL_079E: brtrue.s IL_07B1
+  IL_07A0: ldnull
+  IL_07A1: ldftn TiaStMonitor.V20.LayoutEngine.<BuildSpans>b__2(TiaStMonitor.V20.SpanInfo,TiaStMonitor.V20.SpanInfo) [0x060000A8]
+  IL_07A7: newobj System.Comparison`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]..ctor(System.Object,System.IntPtr) [0x0A00015D]
+  IL_07AC: stsfld TiaStMonitor.V20.LayoutEngine.CS$<>9__CachedAnonymousMethodDelegate3 [0x04000090]
+  IL_07B1: ldsfld TiaStMonitor.V20.LayoutEngine.CS$<>9__CachedAnonymousMethodDelegate3 [0x04000090]
+  IL_07B6: callvirt System.Collections.Generic.List`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]].Sort(System.Comparison`1[[TiaStMonitor.V20.SpanInfo, TiaStMonitor.EditorPrototype.V20.Scl.v2, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]) [0x0A00015E]
+  IL_07BB: ldloc.0
+  IL_07BC: ret
+=== METHOD TiaStMonitor.V20.LayoutEngine.<BuildSpans>b__2(TiaStMonitor.V20.SpanInfo,TiaStMonitor.V20.SpanInfo) static=True attrs=PrivateScope, Private, Static, HideBySig
+  locals=0:System.Int32
+  IL_0000: ldarg.0
+  IL_0001: ldflda TiaStMonitor.V20.SpanInfo.RowY [0x04000049]
+  IL_0006: ldarg.1
+  IL_0007: ldfld TiaStMonitor.V20.SpanInfo.RowY [0x04000049]
+  IL_000C: call System.Int32.CompareTo(System.Int32) [0x0A00014C]
+  IL_0011: stloc.0
+  IL_0012: ldloc.0
+  IL_0013: brtrue.s IL_0027
+  IL_0015: ldarg.0
+  IL_0016: ldflda TiaStMonitor.V20.SpanInfo.EndX [0x04000048]
+  IL_001B: ldarg.1
+  IL_001C: ldfld TiaStMonitor.V20.SpanInfo.EndX [0x04000048]
+  IL_0021: call System.Int32.CompareTo(System.Int32) [0x0A00014C]
+  IL_0026: ret
+  IL_0027: ldloc.0
+  IL_0028: ret

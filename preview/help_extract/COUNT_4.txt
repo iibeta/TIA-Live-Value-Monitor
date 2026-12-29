@@ -1,0 +1,49 @@
+TITLE: CountOfElements：获取 ARRAY 元素数量 (S7-1200, S7-1500)
+SOURCE: ProgSCL2MzhCN.zip :: 15889037451/58929850123.htm
+
+﻿ 
+ CountOfElements：获取 ARRAY 元素数量 (S7-1200, S7-1500) 
+ CountOfElements：获取 ARRAY 元素数量
+ 说明
+ 使用“获取 ARRAY 元素的数量”指令，可查询“IN”参数指针所包含的 ARRAY 元素数量。
+ 如果是一维 ARRAY，则输出 ARRAY 元素的个数。（上限与下限 +1 的差值）。如果是多维 ARRAY，则输出所有维的数量。
+ 如果要查询 ARRAY DB 中的各个元素，则可使用指令“ReadFromArrayDB”或“WriteFromArrayDB”。这是因为，在此可对元素数目进行更为精准的错误评估。
+ 说明 
+ 实例 
+ “IN”参数处的指针无法指向实例，因此不能指向多重实例或多重实例的 ARRAY。
+ 说明 
+ 数据块中的 ARRAY。
+ 如果要查询数据块中 ARRAY 中元素的个数，则不能在该块中激活块属性“数据块在设备中写保护”(Data block write-protected in the device)。否则，参数 RET_VAL 将返回结果“0”，而与 ARRAY 包含的元素数无关。
+ 如果 VARIANT 或 ResolvedSymbol 变量不是 ARRAY，也将返回结果“0”。
+ 如果“IN”参数中的变量指向 ARRAY of BOOL，则填充元素包含在计数中。（例如，ARRAY[0..1] of BOOL 将返回 8）。
+ 参数
+ 下表列出了该指令的参数：
+ 参数
+ 声明
+ 数据类型
+ 存储区
+ 说明
+ <操作数>
+ Input
+ VARIANT, ResolvedSymbol
+ L（可在块接口的“Input”、“InOut”和“Temp”部分进行声明。）
+ 要查询的变量
+ 函数值
+ UDINT
+ I、Q、M、D、L
+ 指令的结果
+ 有关有效数据类型的更多信息，请参见“另请参见”。
+ 示例
+ 以下示例说明了该指令的工作原理：
+ SCL 
+ IF IS_ARRAY(#Tag_VARIANTToArray) THEN
+ "Tag_Result" := CountOfElements(#Tag_VARIANTToArray);
+ END_IF;
+ 如果“IN”参数指向的变量是 ARRAY，则输出 ARRAY 元素的数量。
+ 参见 
+ 有效数据类型概述 
+ 存储区 (S7-1500) 
+ SCL 的基础知识 
+ 存储区 (S7-1200) 
+ VARIANT (S7-1200, S7-1500) 
+ 系统数据类型 ResolvedSymbol (S7-1500)

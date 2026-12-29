@@ -1,0 +1,288 @@
+﻿TYPE Siemens.Automation.FrameApplication.WorkbenchFrame.WorkbenchFrameMeasurements base=System.Object
+  FIELD System.Int32 m_CurrentDpi
+  FIELD System.Int32 <HeightofApplicationHeader>k__BackingField
+  FIELD System.Int32 <s_ProjectTextItemHeight>k__BackingField
+  FIELD System.Int32 <s_ProjectTextItemLeftMargin>k__BackingField
+  FIELD System.Int32 <s_ProjectTextItemBottomMargin>k__BackingField
+  FIELD System.Int32 <s_ProjectTextItemRightMargin>k__BackingField
+  FIELD System.Int32 <s_MenuItemHeight>k__BackingField
+  FIELD System.Int32 <s_ToolbarItemHeight>k__BackingField
+  FIELD System.Int32 <s_CompactViewItemHeight>k__BackingField
+  FIELD System.Int32 <s_CompactViewItemWidth>k__BackingField
+  FIELD System.Int32 <s_CompactViewItemRightMargin>k__BackingField
+  FIELD System.Int32 <s_CompactViewItemTopMargin>k__BackingField
+  FIELD System.Int32 <s_MinimizeItemHeight>k__BackingField
+  FIELD System.Int32 <s_MinimizeItemWidth>k__BackingField
+  FIELD System.Int32 <s_MinimizeItemRightMargin>k__BackingField
+  FIELD System.Int32 <s_MinimizeItemTopMargin>k__BackingField
+  FIELD System.Int32 <s_MaximizeItemHeight>k__BackingField
+  FIELD System.Int32 <s_MaximizeItemWidth>k__BackingField
+  FIELD System.Int32 <s_MaximizeItemRightMargin>k__BackingField
+  FIELD System.Int32 <s_MaximizeItemTopMargin>k__BackingField
+  FIELD System.Int32 <s_CloseItemHeight>k__BackingField
+  FIELD System.Int32 <s_CloseItemWidth>k__BackingField
+  FIELD System.Int32 <s_CloseItemRightMargin>k__BackingField
+  FIELD System.Int32 <s_CloseItemTopMargin>k__BackingField
+  FIELD System.Int32 <s_LogoTextItemLeftMargin>k__BackingField
+  FIELD System.Int32 <s_LogoTextItemRightMargin>k__BackingField
+  FIELD System.Int32 <s_LogoTextItemTopMargin>k__BackingField
+  FIELD System.Int32 <s_ClaimTextItemHeight>k__BackingField
+  FIELD System.Int32 <s_ClaimTextItemLeftMargin>k__BackingField
+  FIELD System.Int32 <s_ClaimTextItemRightMargin>k__BackingField
+  FIELD System.Int32 <s_ClaimTextItemTopMargin>k__BackingField
+  FIELD System.Int32 <s_ProductTextItemHeight>k__BackingField
+  FIELD System.Int32 <s_ProductTextItemBottomMargin>k__BackingField
+  FIELD System.Int32 <s_YStartPoint>k__BackingField
+  FIELD System.Int32 <s_BargeSignLeftMargin>k__BackingField
+  FIELD System.Int32 <RightMenuBarGap>k__BackingField
+  FIELD System.Int32 <GapBetweenLogoAndMenu>k__BackingField
+  FIELD System.Int32 <GapBetweenClaimAndLogo>k__BackingField
+  FIELD System.Int32 <ToolBarRightSideGap>k__BackingField
+  FIELD System.Int32 <ProductNameRightMargin>k__BackingField
+  FIELD System.Int32 <ProductNameCustomizationOffset>k__BackingField
+  FIELD System.Int32 <ProductNameCustomization160Offset>k__BackingField
+  FIELD System.Int32 <LogoRightMariginOffset>k__BackingField
+  FIELD System.Int32 <ProductNameItemRightMargin>k__BackingField
+  FIELD System.Int32 <OnePixelOffset>k__BackingField
+  FIELD System.Int32 <HeaderLogoXOffset>k__BackingField
+  FIELD System.Int32 <HeaderLogoYOffset>k__BackingField
+  FIELD System.Int32 <ClaimNameLetMargin>k__BackingField
+  FIELD System.Int32 <MenuBarLeftMargin>k__BackingField
+  FIELD System.Int32 <MenuBarRightMargin>k__BackingField
+  FIELD System.Int32 <MenuBarBottomMargin>k__BackingField
+  FIELD System.Int32 <ToolBarLeftMargin>k__BackingField
+  FIELD System.Int32 <ToolBarRightMargin>k__BackingField
+  FIELD System.Int32 <ToolBarBottomMargin>k__BackingField
+  FIELD System.Int32 <OnePixel>k__BackingField
+  FIELD System.Int32 <TwoPixel>k__BackingField
+  FIELD System.Int32 <ThreePixel>k__BackingField
+  FIELD System.Int32 <FourPixel>k__BackingField
+  FIELD System.Int32 <FivePixel>k__BackingField
+  FIELD System.Int32 <ShapedFormBaseTopBorderWidth>k__BackingField
+  FIELD System.Int32 <ShapedFormBaseBottomBorderWidth>k__BackingField
+  FIELD System.Int32 <ShapedFormBaseLeftBorderWidth>k__BackingField
+  FIELD System.Int32 <ShapedFormBaseRightBorderWidth>k__BackingField
+  FIELD System.Int32 <ShapedFormBaseGripBorderWidth>k__BackingField
+  FIELD System.Int32 <IconWidthAndHeight>k__BackingField
+  PROP System.Int32 HeightofApplicationHeader
+  PROP System.Int32 s_ProjectTextItemHeight
+  PROP System.Int32 s_ProjectTextItemLeftMargin
+  PROP System.Int32 s_ProjectTextItemBottomMargin
+  PROP System.Int32 s_ProjectTextItemRightMargin
+  PROP System.Int32 s_MenuItemHeight
+  PROP System.Int32 s_MenuItemLeftMargin
+  PROP System.Int32 s_MenuItemRightMargin
+  PROP System.Int32 s_MenuItemTopMargin
+  PROP System.Int32 s_ToolbarItemHeight
+  PROP System.Int32 s_ToolbarItemLeftMargin
+  PROP System.Int32 s_ToolbarItemRightMargin
+  PROP System.Int32 s_ToolbarItemBottomMargin
+  PROP System.Int32 s_CompactViewItemHeight
+  PROP System.Int32 s_CompactViewItemWidth
+  PROP System.Int32 s_CompactViewItemRightMargin
+  PROP System.Int32 s_CompactViewItemTopMargin
+  PROP System.Int32 s_MinimizeItemHeight
+  PROP System.Int32 s_MinimizeItemWidth
+  PROP System.Int32 s_MinimizeItemRightMargin
+  PROP System.Int32 s_MinimizeItemTopMargin
+  PROP System.Int32 s_MaximizeItemHeight
+  PROP System.Int32 s_MaximizeItemWidth
+  PROP System.Int32 s_MaximizeItemRightMargin
+  PROP System.Int32 s_MaximizeItemTopMargin
+  PROP System.Int32 s_CloseItemHeight
+  PROP System.Int32 s_CloseItemWidth
+  PROP System.Int32 s_CloseItemRightMargin
+  PROP System.Int32 s_CloseItemTopMargin
+  PROP System.Int32 s_LogoTextItemLeftMargin
+  PROP System.Int32 s_LogoTextItemRightMargin
+  PROP System.Int32 s_LogoTextItemTopMargin
+  PROP System.Int32 s_ClaimTextItemHeight
+  PROP System.Int32 s_ClaimTextItemLeftMargin
+  PROP System.Int32 s_ClaimTextItemRightMargin
+  PROP System.Int32 s_ClaimTextItemTopMargin
+  PROP System.Int32 s_ProductTextItemHeight
+  PROP System.Int32 s_ProductTextItemLeftMargin
+  PROP System.Int32 s_ProductTextItemRightMargin
+  PROP System.Int32 s_ProductTextItemBottomMargin
+  PROP System.Int32 s_YStartPoint
+  PROP System.Int32 s_BargeSignLeftMargin
+  PROP System.Int32 RightMenuBarGap
+  PROP System.Int32 GapBetweenLogoAndMenu
+  PROP System.Int32 GapBetweenClaimAndLogo
+  PROP System.Int32 ToolBarRightSideGap
+  PROP System.Int32 ProductNameRightMargin
+  PROP System.Int32 ProductNameCustomizationOffset
+  PROP System.Int32 ProductNameCustomization160Offset
+  PROP System.Int32 LogoRightMariginOffset
+  PROP System.Int32 ProductNameItemRightMargin
+  PROP System.Int32 OnePixelOffset
+  PROP System.Int32 HeaderLogoXOffset
+  PROP System.Int32 HeaderLogoYOffset
+  PROP System.Int32 ClaimNameLetMargin
+  PROP System.Int32 MenuBarLeftMargin
+  PROP System.Int32 MenuBarRightMargin
+  PROP System.Int32 MenuBarBottomMargin
+  PROP System.Int32 ToolBarLeftMargin
+  PROP System.Int32 ToolBarRightMargin
+  PROP System.Int32 ToolBarBottomMargin
+  PROP System.Int32 OnePixel
+  PROP System.Int32 TwoPixel
+  PROP System.Int32 ThreePixel
+  PROP System.Int32 FourPixel
+  PROP System.Int32 FivePixel
+  PROP System.Int32 ShapedFormBaseTopBorderWidth
+  PROP System.Int32 ShapedFormBaseBottomBorderWidth
+  PROP System.Int32 ShapedFormBaseLeftBorderWidth
+  PROP System.Int32 ShapedFormBaseRightBorderWidth
+  PROP System.Int32 ShapedFormBaseGripBorderWidth
+  PROP System.Int32 IconWidthAndHeight
+  METHOD System.Int32 get_ShapedFormBaseLeftBorderWidth()
+  METHOD System.Void set_ShapedFormBaseLeftBorderWidth(System.Int32 value)
+  METHOD System.Int32 get_ShapedFormBaseRightBorderWidth()
+  METHOD System.Void set_ShapedFormBaseRightBorderWidth(System.Int32 value)
+  METHOD System.Int32 get_ShapedFormBaseGripBorderWidth()
+  METHOD System.Void set_ShapedFormBaseGripBorderWidth(System.Int32 value)
+  METHOD System.Int32 get_IconWidthAndHeight()
+  METHOD System.Void set_IconWidthAndHeight(System.Int32 value)
+  METHOD System.Void Scale(System.Int32 updatedDpi)
+  METHOD System.Int32 get_HeightofApplicationHeader()
+  METHOD System.Void set_HeightofApplicationHeader(System.Int32 value)
+  METHOD System.Int32 get_s_ProjectTextItemHeight()
+  METHOD System.Void set_s_ProjectTextItemHeight(System.Int32 value)
+  METHOD System.Int32 get_s_ProjectTextItemLeftMargin()
+  METHOD System.Void set_s_ProjectTextItemLeftMargin(System.Int32 value)
+  METHOD System.Int32 get_s_ProjectTextItemBottomMargin()
+  METHOD System.Void set_s_ProjectTextItemBottomMargin(System.Int32 value)
+  METHOD System.Int32 get_s_ProjectTextItemRightMargin()
+  METHOD System.Void set_s_ProjectTextItemRightMargin(System.Int32 value)
+  METHOD System.Int32 get_s_MenuItemHeight()
+  METHOD System.Void set_s_MenuItemHeight(System.Int32 value)
+  METHOD System.Int32 get_s_MenuItemLeftMargin()
+  METHOD System.Int32 get_s_MenuItemRightMargin()
+  METHOD System.Int32 get_s_MenuItemTopMargin()
+  METHOD System.Int32 get_s_ToolbarItemHeight()
+  METHOD System.Void set_s_ToolbarItemHeight(System.Int32 value)
+  METHOD System.Int32 get_s_ToolbarItemLeftMargin()
+  METHOD System.Int32 get_s_ToolbarItemRightMargin()
+  METHOD System.Int32 get_s_ToolbarItemBottomMargin()
+  METHOD System.Int32 get_s_CompactViewItemHeight()
+  METHOD System.Void set_s_CompactViewItemHeight(System.Int32 value)
+  METHOD System.Int32 get_s_CompactViewItemWidth()
+  METHOD System.Void set_s_CompactViewItemWidth(System.Int32 value)
+  METHOD System.Int32 get_s_CompactViewItemRightMargin()
+  METHOD System.Void set_s_CompactViewItemRightMargin(System.Int32 value)
+  METHOD System.Int32 get_s_CompactViewItemTopMargin()
+  METHOD System.Void set_s_CompactViewItemTopMargin(System.Int32 value)
+  METHOD System.Int32 get_s_MinimizeItemHeight()
+  METHOD System.Void set_s_MinimizeItemHeight(System.Int32 value)
+  METHOD System.Int32 get_s_MinimizeItemWidth()
+  METHOD System.Void set_s_MinimizeItemWidth(System.Int32 value)
+  METHOD System.Int32 get_s_MinimizeItemRightMargin()
+  METHOD System.Void set_s_MinimizeItemRightMargin(System.Int32 value)
+  METHOD System.Int32 get_s_MinimizeItemTopMargin()
+  METHOD System.Void set_s_MinimizeItemTopMargin(System.Int32 value)
+  METHOD System.Int32 get_s_MaximizeItemHeight()
+  METHOD System.Void set_s_MaximizeItemHeight(System.Int32 value)
+  METHOD System.Int32 get_s_MaximizeItemWidth()
+  METHOD System.Void set_s_MaximizeItemWidth(System.Int32 value)
+  METHOD System.Int32 get_s_MaximizeItemRightMargin()
+  METHOD System.Void set_s_MaximizeItemRightMargin(System.Int32 value)
+  METHOD System.Int32 get_s_MaximizeItemTopMargin()
+  METHOD System.Void set_s_MaximizeItemTopMargin(System.Int32 value)
+  METHOD System.Int32 get_s_CloseItemHeight()
+  METHOD System.Void set_s_CloseItemHeight(System.Int32 value)
+  METHOD System.Int32 get_s_CloseItemWidth()
+  METHOD System.Void set_s_CloseItemWidth(System.Int32 value)
+  METHOD System.Int32 get_s_CloseItemRightMargin()
+  METHOD System.Void set_s_CloseItemRightMargin(System.Int32 value)
+  METHOD System.Int32 get_s_CloseItemTopMargin()
+  METHOD System.Void set_s_CloseItemTopMargin(System.Int32 value)
+  METHOD System.Int32 get_s_LogoTextItemLeftMargin()
+  METHOD System.Void set_s_LogoTextItemLeftMargin(System.Int32 value)
+  METHOD System.Int32 get_s_LogoTextItemRightMargin()
+  METHOD System.Void set_s_LogoTextItemRightMargin(System.Int32 value)
+  METHOD System.Int32 get_s_LogoTextItemTopMargin()
+  METHOD System.Void set_s_LogoTextItemTopMargin(System.Int32 value)
+  METHOD System.Int32 get_s_ClaimTextItemHeight()
+  METHOD System.Void set_s_ClaimTextItemHeight(System.Int32 value)
+  METHOD System.Int32 get_s_ClaimTextItemLeftMargin()
+  METHOD System.Void set_s_ClaimTextItemLeftMargin(System.Int32 value)
+  METHOD System.Int32 get_s_ClaimTextItemRightMargin()
+  METHOD System.Void set_s_ClaimTextItemRightMargin(System.Int32 value)
+  METHOD System.Int32 get_s_ClaimTextItemTopMargin()
+  METHOD System.Void set_s_ClaimTextItemTopMargin(System.Int32 value)
+  METHOD System.Int32 get_s_ProductTextItemHeight()
+  METHOD System.Void set_s_ProductTextItemHeight(System.Int32 value)
+  METHOD System.Int32 get_s_ProductTextItemLeftMargin()
+  METHOD System.Int32 get_s_ProductTextItemRightMargin()
+  METHOD System.Int32 get_s_ProductTextItemBottomMargin()
+  METHOD System.Void set_s_ProductTextItemBottomMargin(System.Int32 value)
+  METHOD System.Int32 get_s_YStartPoint()
+  METHOD System.Void set_s_YStartPoint(System.Int32 value)
+  METHOD System.Int32 get_s_BargeSignLeftMargin()
+  METHOD System.Void set_s_BargeSignLeftMargin(System.Int32 value)
+  METHOD System.Int32 get_RightMenuBarGap()
+  METHOD System.Void set_RightMenuBarGap(System.Int32 value)
+  METHOD System.Int32 get_GapBetweenLogoAndMenu()
+  METHOD System.Void set_GapBetweenLogoAndMenu(System.Int32 value)
+  METHOD System.Int32 get_GapBetweenClaimAndLogo()
+  METHOD System.Void set_GapBetweenClaimAndLogo(System.Int32 value)
+  METHOD System.Int32 get_ToolBarRightSideGap()
+  METHOD System.Void set_ToolBarRightSideGap(System.Int32 value)
+  METHOD System.Int32 get_ProductNameRightMargin()
+  METHOD System.Void set_ProductNameRightMargin(System.Int32 value)
+  METHOD System.Int32 get_ProductNameCustomizationOffset()
+  METHOD System.Void set_ProductNameCustomizationOffset(System.Int32 value)
+  METHOD System.Int32 get_ProductNameCustomization160Offset()
+  METHOD System.Void set_ProductNameCustomization160Offset(System.Int32 value)
+  METHOD System.Int32 get_LogoRightMariginOffset()
+  METHOD System.Void set_LogoRightMariginOffset(System.Int32 value)
+  METHOD System.Int32 get_ProductNameItemRightMargin()
+  METHOD System.Void set_ProductNameItemRightMargin(System.Int32 value)
+  METHOD System.Int32 get_OnePixelOffset()
+  METHOD System.Void set_OnePixelOffset(System.Int32 value)
+  METHOD System.Int32 get_HeaderLogoXOffset()
+  METHOD System.Void set_HeaderLogoXOffset(System.Int32 value)
+  METHOD System.Int32 get_HeaderLogoYOffset()
+  METHOD System.Void set_HeaderLogoYOffset(System.Int32 value)
+  METHOD System.Int32 get_ClaimNameLetMargin()
+  METHOD System.Void set_ClaimNameLetMargin(System.Int32 value)
+  METHOD System.Int32 get_MenuBarLeftMargin()
+  METHOD System.Void set_MenuBarLeftMargin(System.Int32 value)
+  METHOD System.Int32 get_MenuBarRightMargin()
+  METHOD System.Void set_MenuBarRightMargin(System.Int32 value)
+  METHOD System.Int32 get_MenuBarBottomMargin()
+  METHOD System.Void set_MenuBarBottomMargin(System.Int32 value)
+  METHOD System.Int32 get_ToolBarLeftMargin()
+  METHOD System.Void set_ToolBarLeftMargin(System.Int32 value)
+  METHOD System.Int32 get_ToolBarRightMargin()
+  METHOD System.Void set_ToolBarRightMargin(System.Int32 value)
+  METHOD System.Int32 get_ToolBarBottomMargin()
+  METHOD System.Void set_ToolBarBottomMargin(System.Int32 value)
+  METHOD System.Int32 get_OnePixel()
+  METHOD System.Void set_OnePixel(System.Int32 value)
+  METHOD System.Int32 get_TwoPixel()
+  METHOD System.Void set_TwoPixel(System.Int32 value)
+  METHOD System.Int32 get_ThreePixel()
+  METHOD System.Void set_ThreePixel(System.Int32 value)
+  METHOD System.Int32 get_FourPixel()
+  METHOD System.Void set_FourPixel(System.Int32 value)
+  METHOD System.Int32 get_FivePixel()
+  METHOD System.Void set_FivePixel(System.Int32 value)
+  METHOD System.Int32 get_ShapedFormBaseTopBorderWidth()
+  METHOD System.Void set_ShapedFormBaseTopBorderWidth(System.Int32 value)
+  METHOD System.Int32 get_ShapedFormBaseBottomBorderWidth()
+  METHOD System.Void set_ShapedFormBaseBottomBorderWidth(System.Int32 value)
+TYPE Siemens.Automation.FrameApplication.WorkbenchFrame.Toolbar base=Siemens.Automation.UI.Controls.ToolBarControl
+  CTOR ()
+  FIELD Siemens.Automation.UI.Controls.IToolBar m_ToolBarInternal
+  FIELD Siemens.Automation.UI.Controls.SimpleRenderableObjectBuilder m_ObjectBuilder
+  FIELD System.String m_Id
+  FIELD System.Int32 deviceDpi
+  PROP Siemens.Automation.UI.Controls.IToolBar ToolBarInternal
+  PROP System.String Id
+  METHOD Siemens.Automation.UI.Controls.IToolBar get_ToolBarInternal()
+  METHOD System.String get_Id()
+  METHOD System.Void set_Id(System.String value)
+  METHOD System.Void Dispose(System.Boolean disposing)
+  METHOD System.Void InitializeComponent()

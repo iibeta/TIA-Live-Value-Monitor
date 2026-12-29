@@ -1,0 +1,122 @@
+TITLE: FILL_BLK：填充块 (S7-1200, S7-1500)
+SOURCE: ProgSCL2MzhCN.zip :: 15889037451/18633172235.htm
+
+﻿ 
+ FILL_BLK：填充块 (S7-1200, S7-1500) 
+ FILL_BLK：填充块
+ 说明
+ 可以使用“填充存储区”指令，用 IN 输入的值填充一个存储区域（目标范围）。从输出 OUT 指定的地址开始填充目标范围。可以使用参数 COUNT 指定复制操作的重复次数。执行该指令时，输入 IN 中的值将移动到目标范围，重复次数由参数 COUNT 的值指定。
+ 仅当源范围和目标范围的数据类型相同时，才能执行该指令。
+ 变更元素的最大值为 ARRAY 或结构中的元素个数。如果复制的数据超过 OUT 输出中的元素，则将返回一个意外结果。
+ 说明 
+ ARRAY 的使用
+ 该指令读取源范围中所选元素的内容，并从指定索引开始将该内容向目标范围复制 n 次（n = 取决于参数 COUNT 的值）。
+ 填充结构
+ 与 ARRAY 中的元素相同，也可为结构（STRUCT、PLC 数据类型）中多个元素填充相同的值。待填充元素的结构中包含元素的元素数据类型必须相同。而且，该结构也可嵌入到其它结构中。
+ 参数
+ 下表列出了该指令的参数：
+ 参数
+ 声明
+ 数据类型
+ 存储区
+ 说明
+ S7-1200
+ S7-1500
+ IN
+ Input
+ 二进制数、整数、浮点数、定时器、TOD、DATE、CHAR、WCHAR
+ 二进制数、整数、浮点数、定时器、DATE、CHAR、WCHAR、TOD、LTOD
+ I、Q、M、D、L、P
+ 用于填充目标范围的元素
+ COUNT
+ Input
+ USINT、UINT、UDINT
+ USINT、UINT、UDINT、ULINT
+ I、Q、M、D、L、P
+ 移动操作的重复次数
+ OUT
+ Output
+ 二进制数、整数、浮点数、定时器、TOD、DATE、CHAR、WCHAR
+ 二进制数、整数、浮点数、定时器、DATE、CHAR、WCHAR、TOD、LTOD
+ D、L
+ 目标范围中填充的起始地址
+ 有关有效数据类型的更多信息，请参见“另请参见”。
+ ARRAY 的使用示例
+ 以下示例说明了填充 ARRAY 时该指令的工作原理：
+ SCL 
+ FILL_BLK(IN := #FillValue,
+          COUNT := "Tag_Count",
+          OUT => #TargetArea[1]);
+ 下表将通过具体的操作数值对该指令的工作原理进行说明：
+ 参数
+ 操作数
+ 值
+ IN
+ FillValue
+ 该操作数的数据类型为 INT。
+ COUNT
+ Tag_Count
+ 3
+ OUT
+ TargetArea
+ 操作数 TargetArea 的数据类型为 ARRAY[1..5] of INT。它包含 5 个 INT 数据类型的元素。
+ 该指令从操作数从第一个元素开始，将 #FillValue 的值复制到 #TargetArea 输出变量中三次。
+ 该结构的使用示例
+ 以下示例说明了填充结构时该指令的工作原理：
+ 可使用以下元素创建一个全局数据块：
+ Data_block_1
+ 数据类型
+ MyStruct1
+ STRUCT
+ Member_1
+ INT
+ Member_2
+ INT
+ Member_3
+ INT
+ Member_4
+ INT
+ MyStruct2
+ STRUCT
+ SubArray
+ ARRAY[1..2] of STRUCT
+ SubArray[1]
+ STRUCT
+ NestedStruct
+ STRUCT
+ Member_1
+ INT
+ Member_2
+ INT
+ Member_3
+ INT
+ Member_4
+ INT
+ SubArray[2]
+ STRUCT
+ NestedStruct
+ STRUCT
+ Member_1
+ INT
+ Member_2
+ INT
+ Member_3
+ INT
+ Member_4
+ INT
+ 生成以下程序代码，寻址 MyStruct1 变量：
+ SCL 
+ FILL_BLK(IN := 10,
+          COUNT := 2,
+          OUT => "Data_block_1".MyStruct1.Member_2);
+ 生成以下程序代码，寻址 MyStruct2 变量：
+ SCL 
+ FILL_BLK(IN := 10,
+          COUNT := 2,
+          OUT => "Data_block_1".MyStruct2.SubArray[1].NestedStruct.Member_2);
+ 在这两个示例中，参数 IN 的值 10 将从 Member_2 开始复制 OUT 参数中两次。即，值 10 将复制到元素 Member_2 和 Member_3 中两次。另外两个元素 Member_1 和 Member_4 保持不变。
+ 参见 
+ 有效数据类型概述 
+ 存储区 (S7-1500) 
+ SCL 的基础知识 
+ 存储区 (S7-1200)

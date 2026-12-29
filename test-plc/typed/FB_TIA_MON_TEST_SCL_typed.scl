@@ -1,0 +1,1260 @@
+FUNCTION_BLOCK "FB_TIA_MON_TEST_SCL"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+// ============================================================================
+// FB_TIA_MON_TEST：TIA Portal SCL 指令覆盖测试块（仅测试用，不影响生产逻辑）
+// 目的：集中放置基础运算、UDT/结构体/数组、定时器、计数器、沿检测、字符串、
+//       类型转换、数学函数、位逻辑、移位/循环移位、循环控制、BCD、系统时间等示例，
+//       方便配合在线监控/调试工具逐项观察，也可导出给其他 TIA Portal 版本做测试样本。
+// 定时器、计数器、沿检测实例全部声明在本 FB 内部（多实例），
+// 不依赖任何全局单实例 DB，导出 FB 到其他项目/版本时可直接带走。
+// 注意：FOR/WHILE 循环在一次 PLC 扫描内执行完毕，循环内的 TON 不会暂停扫描等待；
+//       定时器时间由多次扫描累计，适合观察 ET/Q 随时间变化。
+// ============================================================================
+VAR_OUTPUT
+    Heartbeat_Bool : Bool; // 心跳输出：跟随 #bClk 变化，用于观察真实刷新
+    // ===== 第十一批：复杂算法、状态机与多重官方指令组合 =====
+    aRing_ArrayInt : Array[1..8] of Int; // 滑动平均环形缓冲区
+    iRingPos_Int : Int; // 环形缓冲写入位置
+    iRingFill_Int : Int; // 环形缓冲已填充个数
+    iRingSum_Int : Int; // 环形缓冲元素总和
+    iRingAvg_Int : Int; // 滑动平均整数结果
+    iRingMin_Int : Int; // 环形缓冲最小元素
+    iRingMax_Int : Int; // 环形缓冲最大元素
+    aSort_ArrayInt : Array[1..6] of Int; // 冒泡排序工作表
+    iSortI_Int : Int; // 冒泡排序外层索引
+    iSortJ_Int : Int; // 冒泡排序内层索引
+    iSortTmp_Int : Int; // 冒泡排序交换暂存
+    iSortSwaps_Int : Int; // 冒泡排序交换次数
+    wCrc_Word : Word; // 逐位CRC计算结果
+    byCrcByte_Byte : Byte; // CRC输入字节
+    iCrcBit_Int : Int; // CRC位循环计数
+    bCrcXor_Bool : Bool; // CRC异或反馈标志
+    aMatA_ArrayInt : Array[1..3,1..3] of Int; // 矩阵乘法左操作数
+    aMatB_ArrayInt : Array[1..3,1..3] of Int; // 矩阵乘法右操作数
+    aMatC_ArrayInt : Array[1..3,1..3] of Int; // 矩阵乘法结果
+    iMatI_Int : Int; // 矩阵行索引
+    iMatJ_Int : Int; // 矩阵列索引
+    iMatK_Int : Int; // 矩阵内积索引
+    iMatSum_Int : Int; // 矩阵单元累加值
+    sParse_String64 : String[64]; // 逐字符解析的输入串
+    iParseLen_Int : Int; // 输入串总长度
+    iParsePos_Int : Int; // 当前解析字符位置
+    cParseChar_Char : Char; // 当前解析字符
+    iParseCode_Int : Int; // 当前字符代码
+    iParseDigit_Int : Int; // 数字字符统计个数
+    iParseAlpha_Int : Int; // 字母字符统计个数
+    iParseOther_Int : Int; // 其他字符统计个数
+    iState_Int : Int; // 顺序状态机当前状态
+    iStateTick_Int : Int; // 状态机扫描节拍
+    iStateNext_Int : Int; // 状态机下一状态暂存
+    bStateDone_Bool : Bool; // 状态机一轮完成标志
+    tonState_TON_TIME : TON_TIME; // 状态机接通延时实例
+    tofState_TOF_TIME : TOF_TIME; // 状态机断开延时实例
+    tpState_TP_TIME : TP_TIME; // 状态机脉冲实例
+    bStateOnQ_Bool : Bool; // 状态机接通延时输出
+    tStateOnET_Time : Time; // 状态机接通延时已过时间
+    bStateOffQ_Bool : Bool; // 状态机断开延时输出
+    tStateOffET_Time : Time; // 状态机断开延时已过时间
+    bStatePulseQ_Bool : Bool; // 状态机脉冲输出
+    ctuState_CTU_INT : CTU_INT; // 状态机加计数实例
+    ctuStateQ_Bool : Bool; // 状态机加计数到点
+    ctuStateCV_Int : Int; // 状态机加计数当前值
+    ctudState_CTUD_INT : CTUD_INT; // 状态机双向计数实例
+    ctudStateQU_Bool : Bool; // 状态机双向加计数到点
+    ctudStateQD_Bool : Bool; // 状态机双向减计数到点
+    ctudStateCV_Int : Int; // 状态机双向计数当前值
+    rDsp_Real : Real; // 离散滤波中间值
+    rDspNorm_Real : Real; // 滤波归一化值
+    rDspOut_Real : Real; // 滤波输出值
+    diDspOut_DInt : DInt; // 滤波输出整数化结果
+    wXorChk_Word : Word; // 校验字异或累计
+    dwMix_DWord : DWord; // 混合位运算结果
+    liMix_LInt : LInt; // 长整数混合运算结果
+    lrMix_LReal : LReal; // 长实数混合运算结果
+    dtState_DTL : DTL; // 状态机触发时的系统时刻
+    iStateRet_Int : Int; // 状态机系统时间读取返回码
+    aWords_ArrayWord : Array[0..3] of Word; // 校验字数组
+    wCheckSum_Word : Word; // 校验字累加和
+    iWordIdx_Int : Int; // 校验字索引
+END_VAR
+VAR
+    // ===== 人工双击修改测试（程序只读，不写这些变量）=====
+    mBool_Bool : Bool; // 人工修改测试布尔量
+    mInt_Int : Int; // 人工修改测试整数
+    mDInt_DInt : DInt; // 人工修改测试双整数
+    mReal_Real : Real; // 人工修改测试实数
+    mWord_Word : Word; // 人工修改测试字
+    mString_String32 : String[32]; // 人工修改测试字符串
+    mTime_Time : Time; // 人工修改测试时间
+    mDate_Date : Date; // 人工修改测试日期
+    mTod_TOD : TOD; // 人工修改测试时刻
+    mSeen_Bool : Bool; // 人工修改标记一旦非零即置位
+
+    // ===== 基础计数 / 时钟 =====
+    iCycles_Int : Int;       // 扫描周期计数，用来产生周期变化
+    iCounter_Int : Int;      // 0..999 循环计数
+    rRamp_Real : Real;        // 0.0..100.0 斜坡值
+    bClk_Bool : Bool;         // 每 10 个周期翻转一次的时钟位
+    bReset_Bool : Bool;       // TONR 复位脉冲，每 100 个周期触发一次
+
+    // ===== Struct / UDT / 数组：测试结构化变量与叶子字段 =====
+    stRuntime_Struct : Struct
+        iValue_Int : Int; // 数值字段
+        rValue_Real : Real; // 实数字段
+        bFlag_Bool : Bool; // 标志字段
+    END_STRUCT;
+    uRuntime_UDT_TIA_MON_TEST : "UDT_TIA_MON_TEST"; // UDT 类型，含 Int/Real/Bool/String[16]
+    aValues_ArrayInt : Array[1..3] of Int;  // Int 数组，测试数组成员
+    stI_Int : Int; // 结构数值读出
+    stR_Real : Real; // 结构实数读出
+    stB_Bool : Bool; // 结构标志读出
+    uI_Int : Int; // UDT数值读出
+    uR_Real : Real; // UDT实数读出
+    uB_Bool : Bool; // UDT标志读出
+    uS_String16 : String[16]; // UDT文本读出
+    uCopy_UDT_TIA_MON_TEST : "UDT_TIA_MON_TEST"; // 整体复制 UDT，验证 TIA 是否给整体 DebugItem
+    a1_Int : Int; // 数组首元素
+    a2_Int : Int; // 数组次元素
+    a3_Int : Int; // 数组第三元素
+
+    // ===== 定时器：全部使用官方单实例 IEC DB 调用 =====
+    tOnQ_Bool : Bool;    // TON 输出 Q
+    tOnET_Time : Time;   // TON 已经过时间 ET
+    tOffQ_Bool : Bool;   // TOF 输出 Q
+    tOffET_Time : Time;  // TOF 已经过时间 ET
+    tPulseQ_Bool : Bool; // TP 输出 Q
+    tPulseET_Time : Time;// TP 已经过时间 ET
+    tOnrQ_Bool : Bool;   // TONR 保持型接通延时输出 Q
+    tOnrET_Time : Time;  // TONR 保持型接通延时 ET
+    tonOn_TON_TIME : TON_TIME; // 接通延时定时器实例
+    tonOff_TOF_TIME : TOF_TIME; // 断开延时定时器实例
+    tonPulse_TP_TIME : TP_TIME; // 脉冲定时器实例
+    tonRetain_TONR_TIME : TONR_TIME; // 保持型接通延时定时器实例
+    tonFor_TON_TIME : TON_TIME; // 循环内接通延时定时器实例
+
+    // ===== 沿检测：R_TRIG / F_TRIG =====
+    trigRise_R_TRIG : R_TRIG; // 上升沿实例
+    trigFall_F_TRIG : F_TRIG; // 下降沿实例
+    eRise_Bool : Bool;      // 上升沿结果
+    eFall_Bool : Bool;      // 下降沿结果
+    iRiseCount_Int : Int;  // 上升沿累计次数（便于肉眼观察沿检测）
+    iFallCount_Int : Int;  // 下降沿累计次数（便于肉眼观察沿检测）
+
+    // ===== 算术 / 比较 / 逻辑表达式 =====
+    iA_Int : Int;        // 算术输入 A
+    iB_Int : Int;        // 算术输入 B
+    iC_Int : Int;        // 算术输入 C
+    iD_Int : Int;        // 算术输入 D
+    iCalc_Int : Int;     // 含括号乘加减的整型表达式结果
+    iDiv_Int : Int;      // 整型除法结果
+    iMax_Int : Int;      // MAX 指令结果
+    iMin_Int : Int;      // MIN 指令结果
+    rA_Real : Real;       // 实数输入 A
+    rB_Real : Real;       // 实数输入 B
+    rCalc_Real : Real;    // 含括号加减乘除的实数表达式结果
+    rAbs_Real : Real;     // ABS 绝对值结果
+    rSqrt_Real : Real;    // SQRT 平方根结果
+    bA_Bool : Bool;       // 逻辑输入 A
+    bB_Bool : Bool;       // 逻辑输入 B
+    bCalc_Bool : Bool;    // AND/OR/NOT 与比较表达式结果
+    bStrEq_Bool : Bool;   // 字符串相等比较结果
+
+    // ===== 字符串指令 =====
+    sA_String32 : String[32];      // 字符串输入 A
+    sB_String32 : String[32];      // 字符串输入 B
+    sConcat_String32 : String[32]; // CONCAT 拼接结果
+    sLeft_String32 : String[32];   // LEFT 左取结果
+    sRight_String32 : String[32];  // RIGHT 右取结果
+    sMid_String32 : String[32];    // MID 中间截取结果
+    sReplace_String32 : String[32];// REPLACE 替换结果
+    sInsert_String32 : String[32]; // INSERT 插入结果
+    sDelete_String32 : String[32]; // DELETE 删除结果
+    sLen_Int : Int;           // LEN 字符串长度
+    sFind_Int : Int;          // FIND 查找位置
+
+    // ===== 类型转换 =====
+    rFromInt_Real : Real;      // INT_TO_REAL 结果
+    iFromReal_Int : Int;      // REAL_TO_INT 结果
+    sFromInt_String32 : String[32];// INT_TO_STRING 结果
+
+    // ===== 长字符串 / 宽字符串显示测试 =====
+    sLong_String128 : String[128]; // 长字符串内容
+    sLong2_String128 : String[128]; // 长字符串拼接结果
+    sLongLeft_String128 : String[128]; // 长串左截取
+    sLongRight_String128 : String[128]; // 长串右截取
+    sLongMid_String128 : String[128]; // 长串中间截取
+    sWide_WString64 : WString[64]; // 宽字符串内容
+
+    // ===== 控制流 / 字逻辑 / 移位 / 转换测试 =====
+    iIdx_Int : Int; // 循环索引
+    iForSum_Int : Int; // FOR累加结果
+    iWhileSum_Int : Int; // WHILE累加结果
+    iRepeatSum_Int : Int; // REPEAT累加结果
+    iCaseResult_Int : Int; // 多路分支计算结果
+    iShiftL_Int : Int; // 整数左移结果
+    iShiftR_Int : Int; // 整数右移结果
+    iRot_Int : Int; // 整数循环左移结果
+    wBits_Word : Word; // 测试位模式字
+    dwBits_DWord : DWord; // 测试位模式双字
+    sFromReal_String32 : String[32]; // 实数转字符串结果
+    rFromString_Real : Real; // 字符串转实数结果
+    iFromString_Int : Int; // 字符串转整数结果
+
+    // ===== 多层 Struct / UDT / 结构数组测试 =====
+    stOuter_Struct : Struct
+        id_Int : Int; // 结构标识号
+        inner_Struct : Struct
+            flag_Bool : Bool; // 内层标志
+            value_Real : Real; // 内层实数值字段
+        END_STRUCT;
+        arr_ArrayInt : Array[1..2] of Int; // 结构内数组
+    END_STRUCT;
+    uWrap_Struct : Struct
+        tag_Int : Int; // 包装标签
+        innerUdt_UDT_TIA_MON_TEST : "UDT_TIA_MON_TEST"; // 内嵌UDT成员
+        pair_ArrayInt : Array[1..2] of Int; // 配对数组
+    END_STRUCT;
+    aUdt_ArrayUDT_TIA_MON_TEST : Array[1..2] of "UDT_TIA_MON_TEST"; // UDT数组用于测试结构数组成员
+    iNestedRead_Int : Int; // 嵌套数值读出
+    rNestedRead_Real : Real; // 嵌套实数读出
+    bNestedRead_Bool : Bool; // 嵌套标志读出
+    sNestedRead_String16 : String[16]; // 嵌套文本读出
+
+    // ===== 更多官方指令测试 =====
+    iLimit_Int : Int; // 限幅输出
+    iSel_Int : Int; // 二选一输出
+    rNorm_Real : Real; // 归一化结果
+    rScaled_Real : Real; // 量程缩放结果
+    wSwap_Word : Word; // 字节序交换结果
+    diRound_DInt : DInt; // 四舍五入取整
+    diCeil_DInt : DInt; // 向上取整
+    diFloor_DInt : DInt; // 向下取整
+    diTrunc_DInt : DInt; // 截断取整
+
+    // ===== 第二批：数学 / 位运算 / 转换 / 数组边界 / 循环控制 =====
+    rExp_Real : Real; // 指数函数结果
+    rLn_Real : Real; // 自然对数结果
+    rLog_Real : Real; // 常用对数结果
+    rSin_Real : Real; // 正弦结果
+    rCos_Real : Real; // 余弦结果
+    rTan_Real : Real; // 正切结果
+    rAsin_Real : Real; // 反正弦结果
+    rAcos_Real : Real; // 反余弦结果
+    rAtan_Real : Real; // 反正切结果
+    rSquare_Real : Real; // 平方结果
+    iRotR_Int : Int; // 整数循环右移结果
+    diA_DInt : DInt; // 双整数输入A
+    diB_DInt : DInt; // 双整数输入B
+    rFromDInt_Real : Real; // 双整数转实数结果
+    diFromReal_DInt : DInt; // 实数转双整数结果
+    sFromDInt_String32 : String[32]; // 双整数转字符串结果
+    diFromString_DInt : DInt; // 字符串转双整数结果
+    tCycle_Time : Time; // 固定周期时间
+    tFromDInt_Time : Time; // 毫秒值转时间
+    diFromTime_DInt : DInt; // 时间转毫秒值
+    iLoop_Int : Int; // 通用循环变量
+    iLoopSum_Int : Int; // 循环累加结果
+    iContinueHit_Int : Int; // 跳过累计次数
+
+    // ===== 第三批：计数器 / 位逻辑 / 宽类型 / 系统时钟 / 嵌套循环 =====
+    ctuQ_Bool : Bool; // 加计数到点输出
+    ctuCV_Int : Int; // 加计数当前值
+    ctdQ_Bool : Bool; // 减计数到点输出
+    ctdCV_Int : Int; // 减计数当前值
+    ctudQU_Bool : Bool; // 双向加计数到点
+    ctudQD_Bool : Bool; // 双向减计数到点
+    ctudCV_Int : Int; // 双向计数当前值
+    ctuInst_CTU_INT : CTU_INT; // 加计数器实例
+    ctdInst_CTD_INT : CTD_INT; // 减计数器实例
+    ctudInst_CTUD_INT : CTUD_INT; // 双向计数器实例
+    wAnd_Word : Word; // 字按位与结果
+    wOr_Word : Word; // 字按位或结果
+    wXor_Word : Word; // 字按位异或结果
+    wNot_Word : Word; // 字按位取反结果
+    dwAnd_DWord : DWord; // 双字按位与结果
+    dwOr_DWord : DWord; // 双字按位或结果
+    dwXor_DWord : DWord; // 双字按位异或结果
+    dwNot_DWord : DWord; // 双字按位取反结果
+    wShiftL_Word : Word; // 字左移结果
+    wShiftR_Word : Word; // 字右移结果
+    wRotL_Word : Word; // 字循环左移结果
+    wRotR_Word : Word; // 字循环右移结果
+    dwShiftL_DWord : DWord; // 双字左移结果
+    dwShiftR_DWord : DWord; // 双字右移结果
+    dwRotL_DWord : DWord; // 双字循环左移结果
+    dwRotR_DWord : DWord; // 双字循环右移结果
+    byA_Byte : Byte; // 字节输入A
+    byB_Byte : Byte; // 字节输入B
+    byNot_Byte : Byte; // 字节取反结果
+    lrA_LReal : LReal; // 长实数输入A
+    lrB_LReal : LReal; // 长实数输入B
+    lrFromReal_LReal : LReal; // 实数转长实数结果
+    rFromLReal_Real : Real; // 长实数转实数结果
+    iFromDInt_Int : Int; // 双整数转整数结果
+    diFromInt_DInt : DInt; // 整数转双整数结果
+    wFromInt_Word : Word; // 整数转字结果
+    iFromWord_Int : Int; // 字转整数结果
+    dwFromWord_DWord : DWord; // 字转双字结果
+    wFromDw_Word : Word; // 双字转字结果
+    byFromWord_Byte : Byte; // 字转字节结果
+    wFromByte_Word : Word; // 字节转字结果
+    dwFromDInt_DWord : DWord; // 双整数转双字结果
+    diFromDWord_DInt : DInt; // 双字转双整数结果
+    iFromByte_Int : Int; // 字节转整数结果
+    byFromInt_Byte : Byte; // 整数转字节结果
+    dtNow_DTL : DTL; // 系统日期时间
+    iForBackSum_Int : Int; // 反向循环累加
+    iWhileExit_Int : Int; // 提前退出累加
+    iNestSum_Int : Int; // 嵌套循环累加
+
+    // ===== 第四批：FOR 循环内运行定时器 / BCD 转换 =====
+    diForTimerSum_DInt : DInt; // FOR 循环内用 TON 的 ET 累加，随真实时间自动变化
+    tForQ_Bool : Bool;         // FOR 内 TON 的输出 Q
+    tForET_Time : Time;        // FOR 内 TON 的已过时间 ET
+    iBcd_Int : Int;           // INT_TO_BCD 的结果
+    iFromBcd_Int : Int;       // BCD_TO_INT 的结果
+    diBcd_DInt : DInt;         // DINT_TO_BCD 的结果
+    diFromBcd_DInt : DInt;     // BCD_TO_DINT 的结果
+    iRetVal_Int : Int;        // RD_SYS_T 的返回状态（错误码）
+    iForVisIdx_Int : Int;     // FOR 可见进度：1..8 循环，每 250 次扫描前进一步
+    iForVisSum_Int : Int;     // 当前进度对应的累加结果：1、3、6、10...36
+    iForVisTick_Int : Int;    // 扫描节拍计数，控制 FOR 进度前进速度
+    iForVisLoop_Int : Int;    // 可见进度 FOR 循环的循环变量
+    iForVisResult_Int : Int;  // FOR 结束后复制的稳定结果，在线看这个值即可
+    iForBackEnd_Int : Int;    // 反向 FOR 的动态终点，跟随可见进度变化
+    iWhileExitLimit_Int : Int;// WHILE EXIT 的动态退出点，跟随可见进度变化
+    iNestOuter_Int : Int;     // 嵌套 FOR 的动态外层次数，跟随可见进度变化
+    diForTimerResult_DInt : DInt; // FOR 内 TON 累加后的稳定结果
+    iForBackResult_Int : Int; // 反向 FOR 结束后复制的稳定结果
+    iWhileExitResult_Int : Int; // WHILE EXIT 结束后复制的稳定结果
+    iNestResult_Int : Int;    // 嵌套 FOR 结束后复制的稳定结果
+
+    // ===== 第五批：所有循环自动变化 / 更多指令 =====
+    iForLimit_Int : Int; // FOR动态上限
+    iWhileLimit_Int : Int; // WHILE动态上限
+    iRepeatLimit_Int : Int; // REPEAT动态上限
+    iForAutoResult_Int : Int; // 自动FOR结果
+    iWhileAutoResult_Int : Int; // 自动WHILE结果
+    iRepeatAutoResult_Int : Int; // 自动REPEAT结果
+    iContinueLimit_Int : Int; // 跳转测试循环上限
+    iContinueAt_Int : Int; // 跳过条件命中点
+    iExitAt_Int : Int; // 退出条件命中点
+    iLoopAutoResult_Int : Int; // 跳转测试累加结果
+    iContinueAutoResult_Int : Int; // 跳过命中次数
+
+    // 数组块操作 FILL_BLK / COPY_BLK
+    aBlkSrc_ArrayInt : Array[1..4] of Int; // 块操作源数组
+    aBlkDst_ArrayInt : Array[1..4] of Int; // 块操作目标数组
+    iBlkFill_Int : Int; // 块填充数值
+    iBlkCount_Int : Int; // 块操作元素个数
+    iBlkFirst_Int : Int; // 块首元素读出
+    iBlkLast_Int : Int; // 块末元素读出
+
+    // 60 位整数 LInt 转换与宽字符串转换
+    liA_LInt : LInt; // 长整数输入A
+    liB_LInt : LInt; // 长整数输入B
+    liSum_LInt : LInt; // 长整数求和结果
+    rFromLInt_Real : Real; // 长整数转实数结果
+    iFromLInt_Int : Int; // 长整数转整数结果
+    sFromLInt_String32 : String[32]; // 长整数转字符串结果
+    sWideToStr_String128 : String[128]; // 宽字符串转窄字符串结果
+    sStrToWide_WString128 : WString[128]; // 窄字符串转宽字符串结果
+
+    // ===== 第六批：无符号整数 / 本地时间 / 64 位运算 =====
+    usVal_USInt : USInt; // 无符号短整数值
+    uiVal_UInt : UInt; // 无符号整数值
+    udiVal_UDInt : UDInt; // 无符号双整数值
+    iFromUSInt_Int : Int; // 无符号短整数转整数
+    iFromUInt_Int : Int; // 无符号整数转整数
+    diFromUDInt_DInt : DInt; // 无符号双整数转双整数
+    dtLocal_DTL : DTL; // 本地日期时间
+    iLocalRet_Int : Int; // 本地时间读取返回码
+    diTick_DInt : DInt; // 系统运行毫秒计数
+    liMul_LInt : LInt; // 长整数乘法结果
+    liDiv_LInt : LInt; // 长整数除法结果
+
+    // ===== 第七批：FRAC / MUX / DINT 计数器 / DATE/TOD 转换 =====
+    rFrac_Real : Real; // 实数小数部分
+    iMux_Int : Int; // 多路选择输出
+    diMuxK_DInt : DInt; // 多路选择索引
+    ctuDintQ_Bool : Bool; // 双整数加计数到点
+    ctuDintCV_DInt : DInt; // 双整数加计数当前值
+    ctdDintQ_Bool : Bool; // 双整数减计数到点
+    ctdDintCV_DInt : DInt; // 双整数减计数当前值
+    ctudDintQU_Bool : Bool; // 双整数双向加计数到点
+    ctudDintQD_Bool : Bool; // 双整数双向减计数到点
+    ctudDintCV_DInt : DInt; // 双整数双向计数当前值
+    ctuDintInst_CTU_DINT : CTU_DINT; // 双整数加计数器实例
+    ctdDintInst_CTD_DINT : CTD_DINT; // 双整数减计数器实例
+    ctudDintInst_CTUD_DINT : CTUD_DINT; // 双整数双向计数器实例
+    diFromDate_DInt : DInt; // 日期转毫秒值
+    dateFromDInt_Date : Date; // 毫秒值转日期
+    diFromTod_DInt : DInt; // 时刻转毫秒值
+    todFromDInt_TOD : TOD; // 毫秒值转时刻
+
+    // ===== 第八批：数组边界/块搬移/位操作/运行时 =====
+    iEncPos_Int : Int; // 最高置位位置
+    uiDecPos_UInt : UInt; // 解码位位置
+    dwDecBits_DWord : DWord; // 解码位模式
+    iDemuxK_DInt : DInt; // 数据分配索引
+    bDemuxIn_Bool : Bool; // 数据分配输入
+    bDemux0_Bool : Bool; // 数据分配输出零
+    bDemux1_Bool : Bool; // 数据分配输出一
+    bDemux2_Bool : Bool; // 数据分配输出二
+    bDemuxElse_Bool : Bool; // 数据分配默认输出
+    iBitSum_Int : Int; // 位中置位个数
+    dwBcdCpl_DWord : DWord; // BCD逐位取反结果
+    aGatherBits_ArrayBool : Array[0..15] of Bool; // 待聚合位数组
+    wGatherOut_Word : Word; // 位聚合结果
+    wScatterIn_Word : Word; // 待散开位模式
+    aScatterBits_ArrayBool : Array[0..15] of Bool; // 位散开结果数组
+    aMoveSrc_ArrayInt : Array[1..4] of Int; // 块搬移源数组
+    aMoveDst_ArrayInt : Array[1..4] of Int; // 块搬移目标数组
+    aUfill_ArrayInt : Array[1..4] of Int; // 无符号填充数组
+    aUmoveDst_ArrayInt : Array[1..4] of Int; // 无符号搬移目标数组
+    lrRuntimeMemo_LReal : LReal; // 运行时耗时记忆
+    lrRuntimeVal_LReal : LReal; // 本次运行时耗时
+
+    // ===== 第九批：跳转/返回/定时器预置复位/字节序读写/类型查询 =====
+    iGotoPath_Int : Int; // 跳转执行路径
+    bNeverReturn_Bool : Bool; // 提前返回触发条件
+    tonPresetMaint_TON_TIME : TON_TIME; // 预置与复位测试定时器实例
+    aWriteBig_ArrayByte : Array[0..10] of Byte; // 大端字节缓冲区
+    aWriteLittle_ArrayByte : Array[0..10] of Byte; // 小端字节缓冲区
+    diBigWrite_DInt : DInt; // 大端写入数值
+    diBigRead_DInt : DInt; // 大端读回数值
+    diLittleWrite_DInt : DInt; // 小端写入数值
+    diLittleRead_DInt : DInt; // 小端读回数值
+    diWritePos_DInt : DInt; // 字节写入起始位置
+    diReadPos_DInt : DInt; // 字节读取起始位置
+    iWriteRet_Int : Int; // 字节写入返回状态
+    iReadRet_Int : Int; // 字节读取返回状态
+    wErrId_Word : Word; // 最近错误标识
+    bTypeIsInt_Bool : Bool; // 类型匹配判断结果
+
+    // ===== 第十批：CHAR / WCHAR / STRING / WSTRING 与数值/位串显式转换 =====
+    sBatch10A_String32 : String[32];      // 第十批独立字符串输入 A，避免覆盖前批 #sA_String32
+    sBatch10B_String32 : String[32];      // 第十批独立字符串输入 B，避免覆盖前批 #sB_String32
+    sBatch10Num_String32 : String[32];    // 第十批独立数字字符串输入
+    cFromStr_Char : Char; // 字符串取首字符结果
+    cFromStr2_Char : Char; // 字符串二取首字符结果
+    sFromChar_String32 : String[32]; // 字符转字符串结果
+    sFromChar2_String32 : String[32]; // 字符二转字符串结果
+    cA_Char : Char; // 字符输入A
+    cB_Char : Char; // 字符输入B
+    wcFromWStr_WChar : WChar; // 宽字符串取首字符结果
+    wcFromWStr2_WChar : WChar; // 宽字符串二取首字符结果
+    wsFromWChar_WString32 : WString[32]; // 宽字符转宽字符串结果
+    wsFromWChar2_WString32 : WString[32]; // 宽字符二转宽字符串结果
+    wcA_WChar : WChar; // 宽字符输入A
+    wcB_WChar : WChar; // 宽字符输入B
+    wsFromStr_WString64 : WString[64]; // 窄字符串转宽字符串结果
+    sFromWStr_String64 : String[64]; // 宽字符串转窄字符串结果
+    cFromWChar_Char : Char; // 宽字符转窄字符结果
+    wcFromChar_WChar : WChar; // 窄字符转宽字符结果
+    byFromChar_Byte : Byte; // 字符转字节结果
+    cFromByte_Char : Char; // 字节转字符结果
+    wFromChar_Word : Word; // 字符转字结果
+    cFromWord_Char : Char; // 字转字符结果
+    dwFromChar_DWord : DWord; // 字符转双字结果
+    cFromDWord_Char : Char; // 双字转字符结果
+    wcFromByte_WChar : WChar; // 字节转宽字符结果
+    byFromWChar_Byte : Byte; // 宽字符转字节结果
+    wcFromWord_WChar : WChar; // 字转宽字符结果
+    wFromWChar_Word : Word; // 宽字符转字结果
+    wcFromDWord_WChar : WChar; // 双字转宽字符结果
+    dwFromWChar_DWord : DWord; // 宽字符转双字结果
+    cFromInt_Char : Char; // 整数转字符结果
+    cFromDInt_Char : Char; // 双整数转字符结果
+    wcFromInt_WChar : WChar; // 整数转宽字符结果
+    wcFromDInt_WChar : WChar; // 双整数转宽字符结果
+    iFromChar_Int : Int; // 字符转整数结果
+    diFromChar_DInt : DInt; // 字符转双整数结果
+    iFromWChar_Int : Int; // 宽字符转整数结果
+    diFromWChar_DInt : DInt; // 宽字符转双整数结果
+    sFromLReal_String64 : String[64]; // 长实数转字符串结果
+    lrFromString_LReal : LReal; // 字符串转长实数结果
+    wsFromInt_WString32 : WString[32]; // 整数转宽字符串结果
+    wsFromDInt_WString32 : WString[32]; // 双整数转宽字符串结果
+    wsFromReal_WString32 : WString[32]; // 实数转宽字符串结果
+    wsFromLReal_WString64 : WString[64]; // 长实数转宽字符串结果
+    iFromWString_Int : Int; // 宽字符串转整数结果
+    diFromWString_DInt : DInt; // 宽字符串转双整数结果
+    rFromWString_Real : Real; // 宽字符串转实数结果
+    lrFromWString_LReal : LReal; // 宽字符串转长实数结果
+    sFromUInt_String32 : String[32]; // 无符号整数转字符串结果
+    uiFromString_UInt : UInt; // 字符串转无符号整数结果
+    sFromSconv_String32 : String[32]; // 通用转换字符串结果
+    wsFromSconv_WString32 : WString[32]; // 通用转换宽字符串结果
+    diFromSconv_DInt : DInt; // 通用转换双整数结果
+    rFromSconv_Real : Real; // 通用转换实数结果
+    diFromStrgVal_DInt : DInt; // 字符串解析双整数结果
+    rFromStrgVal_Real : Real; // 字符串解析实数结果
+    uiP_ValStrg_UInt : UInt; // 格式化起始字符位置
+    sFromValStrg_String32 : String[32]; // 数值格式化字符串结果
+    iBcd16Val_Int : Int; // BCD16源数值
+    diBcd32Val_DInt : DInt; // BCD32源数值
+    wBcd16FromInt_Word : Word; // 整数转BCD16字结果
+    iFromBcd16Word_Int : Int; // BCD16字解码结果
+    dwBcd32FromDInt_DWord : DWord; // 双整数转BCD32双字结果
+    diFromBcd32DWord_DInt : DInt; // BCD32双字解码结果
+END_VAR
+BEGIN
+    // ===== 人工双击修改测试变量（程序只读取，不自动赋值）=====
+    #mSeen_Bool := FALSE; // 写入人工修改标记一旦非零即置位
+    IF #mBool_Bool THEN #mSeen_Bool := TRUE; END_IF; // 计算结果赋值
+    IF #mInt_Int <> 0 THEN #mSeen_Bool := TRUE; END_IF; // 计算结果赋值
+    IF #mDInt_DInt <> 0 THEN #mSeen_Bool := TRUE; END_IF; // 计算结果赋值
+    IF #mReal_Real <> 0.0 THEN #mSeen_Bool := TRUE; END_IF; // 计算结果赋值
+    IF #mWord_Word <> 16#0000 THEN #mSeen_Bool := TRUE; END_IF; // 计算结果赋值
+    IF LEN(#mString_String32) > 0 THEN #mSeen_Bool := TRUE; END_IF; // 计算结果赋值
+    IF #mTime_Time <> T#0MS THEN #mSeen_Bool := TRUE; END_IF; // 计算结果赋值
+    IF #mDate_Date <> D#1990-01-01 THEN #mSeen_Bool := TRUE; END_IF; // 计算结果赋值
+    IF #mTod_TOD <> TOD#00:00:00.000 THEN #mSeen_Bool := TRUE; END_IF; // 计算结果赋值
+
+    // ===== 基础计数产生测试数据 =====
+    #iCycles_Int := #iCycles_Int + 1; // 写入扫描周期累计
+    #iCounter_Int := (#iCounter_Int + 7) MOD 1000; // 写入循环计数
+    #rRamp_Real := #rRamp_Real + 0.25; // 写入斜坡变化值
+    IF #rRamp_Real > 100.0 THEN // 条件判断：#rRamp_Real > 100.0
+        #rRamp_Real := 0.0; // 写入斜坡变化值
+    END_IF; // 结束条件分支
+    // 约 3 秒高电平 / 3 秒低电平（按 1ms 扫描估算），便于观察定时器与沿
+    #bClk_Bool := ((#iCycles_Int MOD 6000) < 3000); // 写入周期翻转时钟位
+    // 约 12 秒复位一次 TONR，保证 TONR 能累计到 3 秒预设值
+    #bReset_Bool := ((#iCycles_Int MOD 12000) = 0); // 写入周期复位脉冲
+
+    // ===== Struct / UDT / 数组写值 =====
+    #stRuntime_Struct.iValue_Int := #iCounter_Int; // 写入运行数据结构
+    #stRuntime_Struct.rValue_Real := #rRamp_Real; // 写入运行数据结构
+    #stRuntime_Struct.bFlag_Bool := #bClk_Bool; // 写入运行数据结构
+
+    #uRuntime_UDT_TIA_MON_TEST.iValue := #iCounter_Int + 100; // 计算结果赋值
+    #uRuntime_UDT_TIA_MON_TEST.rValue := #rRamp_Real + 1.5; // 计算结果赋值
+    #uRuntime_UDT_TIA_MON_TEST.bFlag := NOT #bClk_Bool; // 计算结果赋值
+    #uRuntime_UDT_TIA_MON_TEST.sText := 'TIA-TEST'; // 计算结果赋值
+
+    #aValues_ArrayInt[1] := #iCounter_Int; // 计算结果赋值
+    #aValues_ArrayInt[2] := #iCounter_Int * 2; // 计算结果赋值
+    #aValues_ArrayInt[3] := #iCounter_Int * 3; // 计算结果赋值
+
+    // ===== 定时器：全部使用 FB 内部多实例 =====
+    #tonOn_TON_TIME.TON(IN := #bClk_Bool, // 计算结果赋值
+               PT := T#2S, // 计算结果赋值
+               Q => #tOnQ_Bool, // 调用参数续行
+               ET => #tOnET_Time); // 调用参数续行
+    #tonOff_TOF_TIME.TOF(IN := #bClk_Bool, // 计算结果赋值
+                PT := T#2S, // 计算结果赋值
+                Q => #tOffQ_Bool, // 调用参数续行
+                ET => #tOffET_Time); // 调用参数续行
+    #tonPulse_TP_TIME.TP(IN := #bClk_Bool, // 计算结果赋值
+                 PT := T#1S, // 计算结果赋值
+                 Q => #tPulseQ_Bool, // 调用参数续行
+                 ET => #tPulseET_Time); // 调用参数续行
+    #tonRetain_TONR_TIME.TONR(IN := #bClk_Bool, // 计算结果赋值
+                    R := #bReset_Bool, // 计算结果赋值
+                    PT := T#3S, // 计算结果赋值
+                    Q => #tOnrQ_Bool, // 调用参数续行
+                    ET => #tOnrET_Time); // 调用参数续行
+
+    // ===== 沿检测 =====
+    #trigRise_R_TRIG(CLK := #bClk_Bool); // 计算结果赋值
+    #trigFall_F_TRIG(CLK := #bClk_Bool); // 计算结果赋值
+
+    // ===== Struct / UDT / 数组读出到标量，确认叶子值正确 =====
+    #stI_Int := #stRuntime_Struct.iValue_Int; // 写入结构数值读出
+    #stR_Real := #stRuntime_Struct.rValue_Real; // 写入结构实数读出
+    #stB_Bool := #stRuntime_Struct.bFlag_Bool; // 写入结构标志读出
+    #uI_Int := #uRuntime_UDT_TIA_MON_TEST.iValue; // 写入UDT数值读出
+    #uR_Real := #uRuntime_UDT_TIA_MON_TEST.rValue; // 写入UDT实数读出
+    #uB_Bool := #uRuntime_UDT_TIA_MON_TEST.bFlag; // 写入UDT标志读出
+    #uS_String16 := #uRuntime_UDT_TIA_MON_TEST.sText; // 写入UDT文本读出
+    #uCopy_UDT_TIA_MON_TEST := #uRuntime_UDT_TIA_MON_TEST; // 计算结果赋值
+    #a1_Int := #aValues_ArrayInt[1]; // 写入数组首元素
+    #a2_Int := #aValues_ArrayInt[2]; // 写入数组次元素
+    #a3_Int := #aValues_ArrayInt[3]; // 写入数组第三元素
+    #eRise_Bool := #trigRise_R_TRIG.Q; // 写入上升沿脉冲结果
+    #eFall_Bool := #trigFall_F_TRIG.Q; // 写入下降沿脉冲结果
+    IF #eRise_Bool THEN // 条件判断：#eRise_Bool
+        #iRiseCount_Int := #iRiseCount_Int + 1; // 写入上升沿累计次数
+    END_IF; // 结束条件分支
+    IF #eFall_Bool THEN // 条件判断：#eFall_Bool
+        #iFallCount_Int := #iFallCount_Int + 1; // 写入下降沿累计次数
+    END_IF; // 结束条件分支
+
+    // ===== 算术 / 比较 / 逻辑表达式：测试括号和加减乘除显示 =====
+    #iA_Int := (#iCounter_Int MOD 17) + 1; // 写入算术输入A
+    #iB_Int := (#iCounter_Int MOD 7) + 2; // 写入算术输入B
+    #iC_Int := (#iCounter_Int MOD 5) + 3; // 写入算术输入C
+    #iD_Int := (#iCounter_Int MOD 3) + 1; // 写入算术输入D
+    #iCalc_Int := ((#iA_Int + #iB_Int) * (#iC_Int - #iD_Int)) / 2; // 写入括号整数表达式结果
+    #iDiv_Int := (#iA_Int + #iB_Int) / 3; // 写入整数除法结果
+    #iMax_Int := MAX(IN1 := #iA_Int, IN2 := #iC_Int); // 取较大值并写入两数较大值
+    #iMin_Int := MIN(IN1 := #iB_Int, IN2 := #iD_Int); // 取较小值并写入两数较小值
+
+    #rA_Real := #rRamp_Real + 2.0; // 写入实数输入A
+    #rB_Real := (#rRamp_Real / 2.0) + 1.0; // 写入实数输入B
+    #rCalc_Real := ((#rA_Real + #rB_Real) * 2.0 - #rA_Real) / 3.0; // 写入实数表达式结果
+    #rAbs_Real := ABS(#rA_Real - #rB_Real); // 取绝对值并写入绝对值结果
+    #rSqrt_Real := SQRT(#rAbs_Real); // 求平方根并写入平方根结果
+
+    #bA_Bool := #bClk_Bool; // 写入逻辑输入A
+    #bB_Bool := NOT #bClk_Bool; // 写入逻辑输入B
+    #bCalc_Bool := ((#iA_Int > #iB_Int) AND (#iC_Int >= #iD_Int)) OR (NOT #bA_Bool); // 写入逻辑与比较组合结果
+
+    // ===== 字符串指令：拼接 / 截取 / 长度 / 查找 / 替换 / 插入 / 删除 =====
+    #sA_String32 := 'HELLO TIA PLC'; // 写入字符串输入A
+    #sB_String32 := 'SCL STRING TEST'; // 写入字符串输入B
+    #sConcat_String32 := CONCAT(IN1 := #sA_String32, IN2 := #sB_String32); // 字符串拼接并写入字符串拼接结果
+    #sLeft_String32 := LEFT(IN := #sA_String32, L := 5); // 左截取并写入左截取结果
+    #sRight_String32 := RIGHT(IN := #sA_String32, L := 3); // 右截取并写入右截取结果
+    #sMid_String32 := MID(IN := #sA_String32, L := 4, P := 7); // 中间截取并写入中间截取结果
+    #sLen_Int := LEN(IN := #sA_String32); // 取长度并写入字符串长度
+    #sFind_Int := FIND(IN1 := #sA_String32, IN2 := 'TIA'); // 查找子串并写入子串查找位置
+    #bStrEq_Bool := (#sA_String32 = #sB_String32); // 写入字符串相等比较结果
+    #sReplace_String32 := REPLACE(IN1 := #sA_String32, IN2 := 'PLC', L := 3, P := 7); // 字符串替换并写入替换结果
+    #sInsert_String32 := INSERT(IN1 := #sA_String32, IN2 := 'XYZ', P := 6); // 字符串插入并写入插入结果
+    #sDelete_String32 := DELETE(IN := #sA_String32, L := 4, P := 7); // 字符串删除并写入删除结果
+
+    // ===== 类型转换 =====
+    #rFromInt_Real := INT_TO_REAL(#iA_Int); // 写入整数转实数结果
+    #iFromReal_Int := REAL_TO_INT(#rA_Real); // 写入实数转整数结果
+    #sFromInt_String32 := INT_TO_STRING(#iA_Int); // 写入整数转字符串结果
+
+    // ===== 长字符串：观察最小 10 字符宽度与自动增长 =====
+    #sLong_String128 := 'ABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789_LONG_STRING_VALUE_ABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789'; // 写入长字符串内容
+    #sLong2_String128 := CONCAT(IN1 := #sLong_String128, IN2 := '_TAIL_9876543210_END'); // 字符串拼接并写入长字符串拼接结果
+    #sLongLeft_String128 := LEFT(IN := #sLong_String128, L := 80); // 左截取并写入长串左截取
+    #sLongRight_String128 := RIGHT(IN := #sLong_String128, L := 40); // 右截取并写入长串右截取
+    #sLongMid_String128 := MID(IN := #sLong_String128, L := 30, P := 20); // 中间截取并写入长串中间截取
+    #sWide_WString64 := WSTRING#'WIDE_STRING_0123456789_ABCDEFGHIJKLMNOPQRSTUVWXYZ_END'; // 写入宽字符串内容
+
+    // ===== 控制流：IF / ELSIF / ELSE、CASE、FOR、WHILE、REPEAT =====
+    #iForSum_Int := 0; // 写入FOR累加结果
+    #iForLimit_Int := (#iForVisIdx_Int MOD 5) + 1; // 写入FOR动态上限
+    FOR #iIdx_Int := 1 TO #iForLimit_Int DO // 计数循环：#iIdx_Int := 1 TO #iForLimit_Int
+        #iForSum_Int := #iForSum_Int + #iIdx_Int; // 写入FOR累加结果
+    END_FOR; // 结束计数循环
+    #iForAutoResult_Int := #iForSum_Int; // 写入自动FOR结果
+
+    #iWhileSum_Int := 0; // 写入WHILE累加结果
+    #iWhileLimit_Int := (#iForVisIdx_Int MOD 7) + 1; // 写入WHILE动态上限
+    #iIdx_Int := 0; // 写入循环索引
+    WHILE #iIdx_Int < #iWhileLimit_Int DO // 条件循环：#iIdx_Int < #iWhileLimit_Int
+        #iIdx_Int := #iIdx_Int + 1; // 写入循环索引
+        #iWhileSum_Int := #iWhileSum_Int + #iIdx_Int; // 写入WHILE累加结果
+    END_WHILE; // 结束条件循环
+    #iWhileAutoResult_Int := #iWhileSum_Int; // 写入自动WHILE结果
+
+    #iRepeatSum_Int := 0; // 写入REPEAT累加结果
+    #iRepeatLimit_Int := (#iForVisIdx_Int MOD 6) + 1; // 写入REPEAT动态上限
+    #iIdx_Int := 0; // 写入循环索引
+    REPEAT // 开始重复循环
+        #iIdx_Int := #iIdx_Int + 1; // 写入循环索引
+        #iRepeatSum_Int := #iRepeatSum_Int + #iIdx_Int; // 写入REPEAT累加结果
+    UNTIL #iIdx_Int >= #iRepeatLimit_Int // 重复循环退出条件：#iIdx_Int >= #iRepeatLimit_Int
+    END_REPEAT; // 结束重复循环
+    #iRepeatAutoResult_Int := #iRepeatSum_Int; // 写入自动REPEAT结果
+
+    IF (#iCycles_Int MOD 3) = 0 THEN // 条件判断：(#iCycles_Int MOD 3) = 0
+        #iCaseResult_Int := 1; // 写入多路分支计算结果
+    ELSIF (#iCycles_Int MOD 3) = 1 THEN // 备选条件：(#iCycles_Int MOD 3) = 1
+        #iCaseResult_Int := 2; // 写入多路分支计算结果
+    ELSE // 其余分支
+        #iCaseResult_Int := 3; // 写入多路分支计算结果
+    END_IF; // 结束条件分支
+
+    CASE (#iCycles_Int MOD 4) OF // 多路分支：(#iCycles_Int MOD 4)
+        0: #iCaseResult_Int := #iCaseResult_Int + 10; // 计算结果赋值
+        1: #iCaseResult_Int := #iCaseResult_Int + 20; // 计算结果赋值
+        2: #iCaseResult_Int := #iCaseResult_Int + 30; // 计算结果赋值
+        ELSE // 其余分支
+            #iCaseResult_Int := #iCaseResult_Int + 40; // 写入多路分支计算结果
+    END_CASE; // 结束多路分支
+
+    // ===== 字逻辑 / 移位 / 循环移位 =====
+    #wBits_Word := 16#00F0; // 写入测试位模式字
+    #dwBits_DWord := 16#0000_00F5; // 写入测试位模式双字
+    #iShiftL_Int := SHL(IN := #iA_Int, N := 2); // 左移位并写入整数左移结果
+    #iShiftR_Int := SHR(IN := #iA_Int, N := 1); // 右移位并写入整数右移结果
+    #iRot_Int := ROL(IN := #iA_Int, N := 1); // 循环左移并写入整数循环左移结果
+
+    // ===== 更多字符串/数值类型转换 =====
+    #sFromReal_String32 := REAL_TO_STRING(#rCalc_Real); // 写入实数转字符串结果
+    #rFromString_Real := STRING_TO_REAL(#sFromInt_String32); // 写入字符串转实数结果
+    #iFromString_Int := STRING_TO_INT(#sFromInt_String32); // 写入字符串转整数结果
+
+    // ===== 多层 Struct / UDT / 结构数组写值与读出 =====
+    #stOuter_Struct.id_Int := #iCounter_Int; // 写入外层嵌套结构
+    #stOuter_Struct.inner_Struct.flag_Bool := #bClk_Bool; // 写入外层嵌套结构
+    #stOuter_Struct.inner_Struct.value_Real := #rRamp_Real; // 写入外层嵌套结构
+    #stOuter_Struct.arr_ArrayInt[1] := #iA_Int; // 写入外层嵌套结构
+    #stOuter_Struct.arr_ArrayInt[2] := #iB_Int; // 写入外层嵌套结构
+    #uWrap_Struct.tag_Int := #iCycles_Int; // 写入UDT包装结构
+    #uWrap_Struct.innerUdt_UDT_TIA_MON_TEST.iValue := #iCounter_Int + 1; // 写入UDT包装结构
+    #uWrap_Struct.innerUdt_UDT_TIA_MON_TEST.rValue := #rRamp_Real + 2.0; // 写入UDT包装结构
+    #uWrap_Struct.innerUdt_UDT_TIA_MON_TEST.bFlag := NOT #bClk_Bool; // 写入UDT包装结构
+    #uWrap_Struct.innerUdt_UDT_TIA_MON_TEST.sText := 'WRAP'; // 写入UDT包装结构
+    #uWrap_Struct.pair_ArrayInt[1] := #iA_Int; // 写入UDT包装结构
+    #uWrap_Struct.pair_ArrayInt[2] := #iB_Int; // 写入UDT包装结构
+    #aUdt_ArrayUDT_TIA_MON_TEST[1].iValue := #iCounter_Int; // 计算结果赋值
+    #aUdt_ArrayUDT_TIA_MON_TEST[1].rValue := #rRamp_Real; // 计算结果赋值
+    #aUdt_ArrayUDT_TIA_MON_TEST[1].bFlag := #bClk_Bool; // 计算结果赋值
+    #aUdt_ArrayUDT_TIA_MON_TEST[1].sText := 'ARRAY1'; // 计算结果赋值
+    #aUdt_ArrayUDT_TIA_MON_TEST[2].iValue := #iCounter_Int + 10; // 计算结果赋值
+    #aUdt_ArrayUDT_TIA_MON_TEST[2].rValue := #rRamp_Real + 1.0; // 计算结果赋值
+    #aUdt_ArrayUDT_TIA_MON_TEST[2].bFlag := NOT #bClk_Bool; // 计算结果赋值
+    #aUdt_ArrayUDT_TIA_MON_TEST[2].sText := 'ARRAY2'; // 计算结果赋值
+    #iNestedRead_Int := #stOuter_Struct.id_Int; // 写入嵌套数值读出
+    #rNestedRead_Real := #stOuter_Struct.inner_Struct.value_Real; // 写入嵌套实数读出
+    #bNestedRead_Bool := #stOuter_Struct.inner_Struct.flag_Bool; // 写入嵌套标志读出
+    #sNestedRead_String16 := #uWrap_Struct.innerUdt_UDT_TIA_MON_TEST.sText; // 写入嵌套文本读出
+
+    // ===== 更多官方指令：LIMIT / SEL / NORM_X / SCALE_X / SWAP / 取整 =====
+    #iLimit_Int := LIMIT(MN := 0, IN := #iCounter_Int, MX := 100); // 限幅并写入限幅输出
+    #iSel_Int := SEL(G := #bClk_Bool, IN0 := #iA_Int, IN1 := #iB_Int); // 二选一并写入二选一输出
+    #rNorm_Real := NORM_X(MIN := 0.0, VALUE := #rRamp_Real, MAX := 100.0); // 归一化并写入归一化结果
+    #rScaled_Real := SCALE_X(MIN := 0.0, VALUE := #rNorm_Real, MAX := 1000.0); // 量程缩放并写入量程缩放结果
+    #wSwap_Word := SWAP(IN := #wBits_Word); // 字节交换并写入字节序交换结果
+    #diRound_DInt := ROUND(#rA_Real); // 四舍五入并写入四舍五入取整
+    #diCeil_DInt := CEIL(#rA_Real); // 向上取整并写入向上取整
+    #diFloor_DInt := FLOOR(#rA_Real); // 向下取整并写入向下取整
+    #diTrunc_DInt := TRUNC(#rA_Real); // 截断取整并写入截断取整
+
+    // ===== 第二批：数学函数 =====
+    #rExp_Real := EXP(#rNorm_Real * 0.5); // 求指数并写入指数函数结果
+    #rLn_Real := LN(#rNorm_Real + 0.5); // 求自然对数并写入自然对数结果
+    #rLog_Real := LN(#rNorm_Real + 0.5) / LN(10.0); // 求自然对数并写入常用对数结果
+    #rSin_Real := SIN(#rNorm_Real); // 求正弦并写入正弦结果
+    #rCos_Real := COS(#rNorm_Real); // 求余弦并写入余弦结果
+    #rTan_Real := TAN(#rNorm_Real * 0.5); // 求正切并写入正切结果
+    #rAsin_Real := ASIN(#rNorm_Real); // 求反正弦并写入反正弦结果
+    #rAcos_Real := ACOS(#rNorm_Real); // 求反余弦并写入反余弦结果
+    #rAtan_Real := ATAN(#rNorm_Real); // 求反正切并写入反正切结果
+    #rSquare_Real := SQR(#rNorm_Real); // 求平方并写入平方结果
+
+    // ===== 第二批：位/循环移位/自增自减 =====
+    #iRotR_Int := ROR(IN := #iA_Int, N := 1); // 循环右移并写入整数循环右移结果
+
+    // ===== 第二批：DInt / Time / String 转换 =====
+    #diA_DInt := 1000; // 写入双整数输入A
+    #diB_DInt := #diA_DInt + #iA_Int; // 写入双整数输入B
+    #rFromDInt_Real := DINT_TO_REAL(#diB_DInt); // 写入双整数转实数结果
+    #diFromReal_DInt := REAL_TO_DINT(#rA_Real); // 写入实数转双整数结果
+    #sFromDInt_String32 := DINT_TO_STRING(#diB_DInt); // 写入双整数转字符串结果
+    #diFromString_DInt := STRING_TO_DINT(#sFromDInt_String32); // 写入字符串转双整数结果
+    #tCycle_Time := T#2S; // 写入固定周期时间
+    #tFromDInt_Time := DINT_TO_TIME(2000); // 写入毫秒值转时间
+    #diFromTime_DInt := TIME_TO_DINT(#tCycle_Time); // 写入时间转毫秒值
+
+    // ===== 第二批：CONTINUE / EXIT =====
+    #iLoopSum_Int := 0; // 写入循环累加结果
+    #iContinueHit_Int := 0; // 写入跳过累计次数
+    #iContinueLimit_Int := (#iForVisIdx_Int MOD 7) + 4; // 写入跳转测试循环上限
+    #iContinueAt_Int := (#iForVisIdx_Int MOD 2) + 2; // 写入跳过条件命中点
+    #iExitAt_Int := (#iForVisIdx_Int MOD 3) + 5; // 写入退出条件命中点
+    FOR #iLoop_Int := 1 TO #iContinueLimit_Int DO // 计数循环：#iLoop_Int := 1 TO #iContinueLimit_Int
+        IF #iLoop_Int = #iContinueAt_Int THEN // 条件判断：#iLoop_Int = #iContinueAt_Int
+            #iContinueHit_Int := #iContinueHit_Int + 1; // 写入跳过累计次数
+            CONTINUE; // 跳过本次循环余下语句
+        END_IF; // 结束条件分支
+        #iLoopSum_Int := #iLoopSum_Int + #iLoop_Int; // 写入循环累加结果
+        IF #iLoop_Int = #iExitAt_Int THEN // 条件判断：#iLoop_Int = #iExitAt_Int
+            EXIT; // 立即退出当前循环
+        END_IF; // 结束条件分支
+    END_FOR; // 结束计数循环
+    #iLoopAutoResult_Int := #iLoopSum_Int; // 写入跳转测试累加结果
+    #iContinueAutoResult_Int := #iContinueHit_Int; // 写入跳过命中次数
+
+    // ===== 第三批：FB 内部多实例计数器 CTU / CTD / CTUD =====
+    #ctuInst_CTU_INT.CTU(CU := #bClk_Bool, // 计算结果赋值
+                 R := #bReset_Bool, // 计算结果赋值
+                 PV := 10, // 计算结果赋值
+                 Q => #ctuQ_Bool, // 调用参数续行
+                 CV => #ctuCV_Int); // 调用参数续行
+    #ctdInst_CTD_INT.CTD(CD := #bClk_Bool, // 计算结果赋值
+                 LD := #bReset_Bool, // 计算结果赋值
+                 PV := 5, // 计算结果赋值
+                 Q => #ctdQ_Bool, // 调用参数续行
+                 CV => #ctdCV_Int); // 调用参数续行
+    #ctudInst_CTUD_INT.CTUD(CU := #bClk_Bool, // 计算结果赋值
+                   CD := NOT #bClk_Bool, // 计算结果赋值
+                   R := #bReset_Bool, // 计算结果赋值
+                   LD := #bReset_Bool, // 计算结果赋值
+                   PV := 8, // 计算结果赋值
+                   QU => #ctudQU_Bool, // 调用参数续行
+                   QD => #ctudQD_Bool, // 调用参数续行
+                   CV => #ctudCV_Int); // 调用参数续行
+
+    // ===== 第三批：Word/DWord/Byte 位逻辑与移位 =====
+    #wAnd_Word := #wBits_Word AND 16#0FF0; // 写入字按位与结果
+    #wOr_Word := #wBits_Word OR 16#000F; // 写入字按位或结果
+    #wXor_Word := #wBits_Word XOR 16#FFFF; // 写入字按位异或结果
+    #wNot_Word := NOT #wBits_Word; // 写入字按位取反结果
+    #dwAnd_DWord := #dwBits_DWord AND 16#0000_00FF; // 写入双字按位与结果
+    #dwOr_DWord := #dwBits_DWord OR 16#0000_0F00; // 写入双字按位或结果
+    #dwXor_DWord := #dwBits_DWord XOR 16#FFFF_FFFF; // 写入双字按位异或结果
+    #dwNot_DWord := NOT #dwBits_DWord; // 写入双字按位取反结果
+    #wShiftL_Word := SHL(IN := #wBits_Word, N := 4); // 左移位并写入字左移结果
+    #wShiftR_Word := SHR(IN := #wBits_Word, N := 4); // 右移位并写入字右移结果
+    #wRotL_Word := ROL(IN := #wBits_Word, N := 3); // 循环左移并写入字循环左移结果
+    #wRotR_Word := ROR(IN := #wBits_Word, N := 3); // 循环右移并写入字循环右移结果
+    #dwShiftL_DWord := SHL(IN := #dwBits_DWord, N := 8); // 左移位并写入双字左移结果
+    #dwShiftR_DWord := SHR(IN := #dwBits_DWord, N := 8); // 右移位并写入双字右移结果
+    #dwRotL_DWord := ROL(IN := #dwBits_DWord, N := 5); // 循环左移并写入双字循环左移结果
+    #dwRotR_DWord := ROR(IN := #dwBits_DWord, N := 5); // 循环右移并写入双字循环右移结果
+    #byA_Byte := 16#F0; // 写入字节输入A
+    #byB_Byte := 16#0F; // 写入字节输入B
+    #byNot_Byte := NOT #byA_Byte; // 写入字节取反结果
+
+    // ===== 第三批：LReal / DInt / Word / Byte 转换 =====
+    #lrA_LReal := REAL_TO_LREAL(#rA_Real); // 写入长实数输入A
+    #lrB_LReal := #lrA_LReal + 1.0; // 写入长实数输入B
+    #lrFromReal_LReal := LREAL#1.25; // 写入实数转长实数结果
+    #rFromLReal_Real := #lrB_LReal; // 长实转实按S7-1500隐式转换写入结果
+    #iFromDInt_Int := DINT_TO_INT(#diB_DInt); // 写入双整数转整数结果
+    #diFromInt_DInt := INT_TO_DINT(#iA_Int); // 写入整数转双整数结果
+    #wFromInt_Word := INT_TO_WORD(#iA_Int); // 写入整数转字结果
+    #iFromWord_Int := WORD_TO_INT(#wBits_Word); // 写入字转整数结果
+    #dwFromWord_DWord := WORD_TO_DWORD(#wBits_Word); // 写入字转双字结果
+    #wFromDw_Word := DWORD_TO_WORD(#dwBits_DWord); // 写入双字转字结果
+    #byFromWord_Byte := WORD_TO_BYTE(#wBits_Word); // 写入字转字节结果
+    #wFromByte_Word := BYTE_TO_WORD(#byA_Byte); // 写入字节转字结果
+    #dwFromDInt_DWord := DINT_TO_DWORD(#diB_DInt); // 写入双整数转双字结果
+    #diFromDWord_DInt := DWORD_TO_DINT(#dwBits_DWord); // 写入双字转双整数结果
+    #iFromByte_Int := BYTE_TO_INT(#byA_Byte); // 写入字节转整数结果
+    #byFromInt_Byte := INT_TO_BYTE(#iA_Int); // 写入整数转字节结果
+    #iRetVal_Int := RD_SYS_T(OUT := #dtNow_DTL); // 读取系统时间并写入系统时间读取返回码
+
+    // ===== 第三批：反向 FOR / WHILE EXIT / 嵌套循环 =====
+    #iForBackSum_Int := 0; // 写入反向循环累加
+    #iForBackEnd_Int := (#iForVisIdx_Int MOD 5) + 1; // 写入反向循环动态终点
+    FOR #iIdx_Int := 5 TO #iForBackEnd_Int BY -1 DO // 计数循环：#iIdx_Int := 5 TO #iForBackEnd_Int BY -1
+        #iForBackSum_Int := #iForBackSum_Int + #iIdx_Int; // 写入反向循环累加
+    END_FOR; // 结束计数循环
+    #iForBackResult_Int := #iForBackSum_Int; // 写入反向循环稳定结果
+
+    #iWhileExit_Int := 0; // 写入提前退出累加
+    #iWhileExitLimit_Int := (#iForVisIdx_Int MOD 8) + 1; // 写入条件退出动态触发点
+    #iIdx_Int := 0; // 写入循环索引
+    WHILE #iIdx_Int < (#iForVisIdx_Int + 8) DO // 条件循环：#iIdx_Int < (#iForVisIdx_Int + 8)
+        #iIdx_Int := #iIdx_Int + 1; // 写入循环索引
+        IF #iIdx_Int = #iWhileExitLimit_Int THEN // 条件判断：#iIdx_Int = #iWhileExitLimit_Int
+            EXIT; // 立即退出当前循环
+        END_IF; // 结束条件分支
+        #iWhileExit_Int := #iWhileExit_Int + #iIdx_Int; // 写入提前退出累加
+    END_WHILE; // 结束条件循环
+    #iWhileExitResult_Int := #iWhileExit_Int; // 写入条件退出稳定结果
+
+    #iNestSum_Int := 0; // 写入嵌套循环累加
+    #iNestOuter_Int := (#iForVisIdx_Int MOD 3) + 1; // 写入嵌套外层动态次数
+    FOR #iLoop_Int := 1 TO #iNestOuter_Int DO // 计数循环：#iLoop_Int := 1 TO #iNestOuter_Int
+        FOR #iIdx_Int := 1 TO ((#iForVisIdx_Int MOD 3) + 1) DO // 计数循环：#iIdx_Int := 1 TO ((#iForVisIdx_Int MOD 3) + 1)
+            #iNestSum_Int := #iNestSum_Int + #iLoop_Int * 10 + #iIdx_Int; // 写入嵌套循环累加
+        END_FOR; // 结束计数循环
+    END_FOR; // 结束计数循环
+    #iNestResult_Int := #iNestSum_Int; // 写入嵌套循环稳定结果
+
+    // ===== 第四批：FOR 循环里调用 TON，观察循环次数/ET 自动变化 =====
+    // 说明：FOR 在一次扫描内瞬间执行完，循环内的 TON 不会真正“等 1 秒”；
+    // 这里用 T#1S 的 ET 参与累加，使 #diForTimerSum_DInt 随多次扫描自动变化。
+    #diForTimerSum_DInt := 0; // 写入循环内定时器累计
+    FOR #iLoop_Int := 1 TO ((#iForVisIdx_Int MOD 4) + 1) DO // 计数循环：#iLoop_Int := 1 TO ((#iForVisIdx_Int MOD 4) + 1)
+        #tonFor_TON_TIME.TON(IN := #bClk_Bool, // 计算结果赋值
+                    PT := T#1S, // 计算结果赋值
+                    Q => #tForQ_Bool, // 调用参数续行
+                    ET => #tForET_Time); // 调用参数续行
+        #diForTimerSum_DInt := #diForTimerSum_DInt // 写入循环内定时器累计
+                          + INT_TO_DINT(#iLoop_Int * 10 + #iForVisIdx_Int) // 程序执行语句
+                          + (TIME_TO_DINT(#tForET_Time) MOD 100); // 程序执行语句
+    END_FOR; // 结束计数循环
+    #diForTimerResult_DInt := #diForTimerSum_DInt; // 循环结束后复制一次，在线显示这个稳定结果
+
+    // ===== 第四批补充：让 FOR 循环的进度“肉眼可见” =====
+    // 每个 PLC 扫描都会重新计算一次 FOR；每 250 次扫描把可见进度 #iForVisIdx_Int
+    // 从 1 推进到 8，再回到 1。这样在线监控时 #iForVisIdx_Int 和 #iForVisSum_Int
+    // 会按 1/1、2/3、3/6 ... 8/36 的节奏变化，而不是在一瞬间跑完看不到过程。
+    #iForVisTick_Int := #iForVisTick_Int + 1; // 写入可见进度节拍计数
+    IF #iForVisTick_Int >= 250 THEN // 条件判断：#iForVisTick_Int >= 250
+        #iForVisTick_Int := 0; // 写入可见进度节拍计数
+        #iForVisIdx_Int := (#iForVisIdx_Int MOD 8) + 1; // 写入可见循环进度
+    END_IF; // 结束条件分支
+    #iForVisSum_Int := 0; // 写入可见进度累加和
+    FOR #iForVisLoop_Int := 1 TO #iForVisIdx_Int DO // 计数循环：#iForVisLoop_Int := 1 TO #iForVisIdx_Int
+        #iForVisSum_Int := #iForVisSum_Int + #iForVisLoop_Int; // 写入可见进度累加和
+    END_FOR; // 结束计数循环
+    #iForVisResult_Int := #iForVisSum_Int; // 循环结束后复制，TIA 在线看这个值会按 1/3/6...36 变化
+
+    // ===== 第四批：BCD 编码/解码转换 =====
+    #iBcd_Int := INT_TO_BCD(1234); // 写入整数BCD编码结果
+    #diBcd_DInt := DINT_TO_BCD(12345678); // 写入双整数BCD编码结果
+    // 说明：本 CPU/TIA V20 编译环境不接受 BCD_TO_INT / DWORD_BCD_TO_DINT
+    // 这两个反向转换函数，故只保留能通过编译的 INT_TO_BCD / DINT_TO_BCD。
+    // iFromBcd / diFromBcd 变量保留用于后续版本验证，不影响本块运行。
+
+    // ===== 第五批：数组手动填充 + FOR 循环拷贝 =====
+    // 本版本 SCL 不接受 FILL_BLK/COPY_BLK 的调用形式，改用动态 FOR 完成填充和拷贝。
+    #iBlkFill_Int := #iForVisIdx_Int + 10; // 写入块填充数值
+    #iBlkCount_Int := (#iForVisIdx_Int MOD 4) + 1; // 写入块操作元素个数
+    FOR #iLoop_Int := 1 TO #iBlkCount_Int DO // 计数循环：#iLoop_Int := 1 TO #iBlkCount_Int
+        #aBlkSrc_ArrayInt[#iLoop_Int] := #iBlkFill_Int; // 计算结果赋值
+        #aBlkDst_ArrayInt[#iLoop_Int] := #aBlkSrc_ArrayInt[#iLoop_Int]; // 计算结果赋值
+    END_FOR; // 结束计数循环
+    #iBlkFirst_Int := #aBlkDst_ArrayInt[1]; // 写入块首元素读出
+    #iBlkLast_Int := #aBlkDst_ArrayInt[#iBlkCount_Int]; // 写入块末元素读出
+
+    // ===== 第五批：LInt 60 位整数转换 =====
+    #liA_LInt := INT_TO_LINT(#iCycles_Int); // 写入长整数输入A
+    #liB_LInt := INT_TO_LINT(#iA_Int); // 写入长整数输入B
+    #liSum_LInt := #liA_LInt + #liB_LInt + 5000000000; // 写入长整数求和结果
+    #rFromLInt_Real := LINT_TO_REAL(#liSum_LInt); // 写入长整数转实数结果
+    #iFromLInt_Int := LINT_TO_INT(#liSum_LInt); // 写入长整数转整数结果
+    #sFromLInt_String32 := LINT_TO_STRING(#liSum_LInt); // 写入长整数转字符串结果
+
+    // ===== 第五批：STRING / WSTRING 转换 =====
+    #sStrToWide_WString128 := STRING_TO_WSTRING(#sA_String32); // 窄串转宽串并写入窄字符串转宽字符串结果
+    #sWideToStr_String128 := WSTRING_TO_STRING(#sWide_WString64); // 宽串转窄串并写入宽字符串转窄字符串结果
+
+    // ===== 第六批：无符号整数 / 本地时间 / 64 位运算 =====
+    #usVal_USInt := INT_TO_USINT(#iCounter_Int); // 写入无符号短整数值
+    #uiVal_UInt := INT_TO_UINT(#iCounter_Int); // 写入无符号整数值
+    #udiVal_UDInt := DINT_TO_UDINT(#diB_DInt); // 写入无符号双整数值
+    #iFromUSInt_Int := USINT_TO_INT(#usVal_USInt); // 写入无符号短整数转整数
+    #iFromUInt_Int := UINT_TO_INT(#uiVal_UInt); // 写入无符号整数转整数
+    #diFromUDInt_DInt := UDINT_TO_DINT(#udiVal_UDInt); // 写入无符号双整数转双整数
+    #iLocalRet_Int := RD_LOC_T(OUT := #dtLocal_DTL); // 读取本地时间并写入本地时间读取返回码
+    #diTick_DInt := TIME_TCK(); // 读取系统毫秒计数并写入系统运行毫秒计数
+    #liMul_LInt := #liSum_LInt * 3; // 写入长整数乘法结果
+    #liDiv_LInt := #liSum_LInt / 7; // 写入长整数除法结果
+
+    // ===== 第七批：FRAC / MUX / DINT 计数器 / DATE/TOD 转换 =====
+    #rFrac_Real := FRAC(#rA_Real); // 取小数部分并写入实数小数部分
+    #diMuxK_DInt := INT_TO_DINT(#iCounter_Int MOD 3); // 写入多路选择索引
+    #iMux_Int := MUX(K := #diMuxK_DInt, IN0 := 11, IN1 := 22, IN2 := 33); // 多路选择并写入多路选择输出
+
+    #ctuDintInst_CTU_DINT.CTU(CU := #bClk_Bool, // 计算结果赋值
+                     R := #bReset_Bool, // 计算结果赋值
+                     PV := 100000, // 计算结果赋值
+                     Q => #ctuDintQ_Bool, // 调用参数续行
+                     CV => #ctuDintCV_DInt); // 调用参数续行
+    #ctdDintInst_CTD_DINT.CTD(CD := #bClk_Bool, // 计算结果赋值
+                     LD := #bReset_Bool, // 计算结果赋值
+                     PV := 5, // 计算结果赋值
+                     Q => #ctdDintQ_Bool, // 调用参数续行
+                     CV => #ctdDintCV_DInt); // 调用参数续行
+    #ctudDintInst_CTUD_DINT.CTUD(CU := #bClk_Bool, // 计算结果赋值
+                       CD := NOT #bClk_Bool, // 计算结果赋值
+                       R := #bReset_Bool, // 计算结果赋值
+                       LD := #bReset_Bool, // 计算结果赋值
+                       PV := 8, // 计算结果赋值
+                       QU => #ctudDintQU_Bool, // 调用参数续行
+                       QD => #ctudDintQD_Bool, // 调用参数续行
+                       CV => #ctudDintCV_DInt); // 调用参数续行
+
+    #diFromDate_DInt := DATE_TO_DINT(#mDate_Date); // 写入日期转毫秒值
+    #dateFromDInt_Date := DINT_TO_DATE(INT_TO_DINT(#iCounter_Int) + 1000); // 写入毫秒值转日期
+    #diFromTod_DInt := TOD_TO_DINT(#mTod_TOD); // 写入时刻转毫秒值
+    #todFromDInt_TOD := DINT_TO_TOD((INT_TO_DINT(#iCounter_Int) * 1000) MOD 86400000); // 写入毫秒值转时刻
+
+    // ===== 第八批：数组边界/块搬移/位操作/运行时 =====
+    #iEncPos_Int := ENCO(IN := #dwBits_DWord); // 最高置位编码并写入最高置位位置
+    #uiDecPos_UInt := UINT#5; // 写入解码位位置
+    #dwDecBits_DWord := DECO(IN := #uiDecPos_UInt); // 位解码并写入解码位模式
+    #iDemuxK_DInt := INT_TO_DINT(#iCounter_Int MOD 4); // 写入数据分配索引
+    #bDemuxIn_Bool := #bClk_Bool; // 写入数据分配输入
+    DEMUX(K := #iDemuxK_DInt, // 按索引把输入分配到指定输出
+          IN := #bDemuxIn_Bool, // 计算结果赋值
+          OUT0 => #bDemux0_Bool, // 调用参数续行
+          OUT1 => #bDemux1_Bool, // 调用参数续行
+          OUT2 => #bDemux2_Bool, // 调用参数续行
+          OUTELSE => #bDemuxElse_Bool); // 调用参数续行
+    #iBitSum_Int := BITSUM(#dwBits_DWord); // 统计置位个数并写入位中置位个数
+    #dwBcdCpl_DWord := BCDCPL(DW#16#01234567); // BCD逐位取反并写入BCD逐位取反结果
+    FOR #iLoop_Int := 0 TO 15 DO // 计数循环：#iLoop_Int := 0 TO 15
+        #aGatherBits_ArrayBool[#iLoop_Int] := (#iLoop_Int MOD 2) = 1; // 计算结果赋值
+    END_FOR; // 结束计数循环
+    GATHER(IN := #aGatherBits_ArrayBool, OUT => #wGatherOut_Word); // 把布尔数组聚合为位模式
+    #wScatterIn_Word := WORD#16#A5C3; // 写入待散开位模式
+    SCATTER(IN := #wScatterIn_Word, OUT => #aScatterBits_ArrayBool); // 把位模式散开到布尔数组
+    FILL_BLK(IN := #iBlkFill_Int, COUNT := UDINT#4, OUT => #aMoveSrc_ArrayInt[1]); // 填充数组元素
+    MOVE_BLK(IN := #aMoveSrc_ArrayInt[1], COUNT := UDINT#4, OUT => #aMoveDst_ArrayInt[1]); // 搬移数组元素
+    UFILL_BLK(IN := #iBlkFill_Int, COUNT := UDINT#4, OUT => #aUfill_ArrayInt[1]); // 无符号填充数组元素
+    UMOVE_BLK(IN := #aUfill_ArrayInt[1], COUNT := UDINT#4, OUT => #aUmoveDst_ArrayInt[1]); // 无符号搬移数组元素
+    #lrRuntimeVal_LReal := RUNTIME(#lrRuntimeMemo_LReal); // 读取运行耗时并写入本次运行时耗时
+
+    // ===== 第九批：跳转/返回/定时器预置复位/字节序读写/类型查询 =====
+    #iGotoPath_Int := 1; // 写入跳转执行路径
+    IF #bReset_Bool THEN // 条件判断：#bReset_Bool
+        GOTO SkipBatch9; // 跳转到标签 SkipBatch9
+    END_IF; // 结束条件分支
+    #iGotoPath_Int := 2; // 写入跳转执行路径
+SkipBatch9: ; // 跳转目标标签
+
+    #tonPresetMaint_TON_TIME.TON(IN := #bClk_Bool, PT := T#5s); // 计算结果赋值
+    PRESET_TIMER(PT := T#8s, TIMER := #tonPresetMaint_TON_TIME); // 预置定时器当前时间
+    RESET_TIMER(TIMER := #tonPresetMaint_TON_TIME); // 复位定时器并清除计时
+
+    FOR #iLoop_Int := 0 TO 10 DO // 计数循环：#iLoop_Int := 0 TO 10
+        #aWriteBig_ArrayByte[#iLoop_Int] := 0; // 计算结果赋值
+        #aWriteLittle_ArrayByte[#iLoop_Int] := 0; // 计算结果赋值
+    END_FOR; // 结束计数循环
+    #diBigWrite_DInt := DINT#16#1A2B3C4D; // 写入大端写入数值
+    #diLittleWrite_DInt := DINT#16#11223344; // 写入小端写入数值
+    #diWritePos_DInt := 0; // 写入字节写入起始位置
+    #iWriteRet_Int := WRITE_BIG(SRC_VARIABLE := #diBigWrite_DInt, // 大端写入字节数组并写入字节写入返回状态
+                            DEST_ARRAY := #aWriteBig_ArrayByte, // 计算结果赋值
+                            POS := #diWritePos_DInt); // 计算结果赋值
+    #diWritePos_DInt := 0; // 写入字节写入起始位置
+    #iWriteRet_Int := WRITE_LITTLE(SRC_VARIABLE := #diLittleWrite_DInt, // 小端写入字节数组并写入字节写入返回状态
+                               DEST_ARRAY := #aWriteLittle_ArrayByte, // 计算结果赋值
+                               POS := #diWritePos_DInt); // 计算结果赋值
+    #diReadPos_DInt := 0; // 写入字节读取起始位置
+    #iReadRet_Int := READ_BIG(SRC_ARRAY := #aWriteBig_ArrayByte, // 大端读取字节数组并写入字节读取返回状态
+                          DEST_VARIABLE => #diBigRead_DInt, // 调用参数续行
+                          POS := #diReadPos_DInt); // 计算结果赋值
+    #diReadPos_DInt := 0; // 写入字节读取起始位置
+    #iReadRet_Int := READ_LITTLE(SRC_ARRAY := #aWriteLittle_ArrayByte, // 小端读取字节数组并写入字节读取返回状态
+                             DEST_VARIABLE => #diLittleRead_DInt, // 调用参数续行
+                             POS := #diReadPos_DInt); // 计算结果赋值
+
+    #wErrId_Word := GET_ERR_ID(); // 读取错误标识并写入最近错误标识
+    #bTypeIsInt_Bool := (TypeOf(#iCounter_Int) = INT); // 运行时类型查询并写入类型匹配判断结果
+    IF #bNeverReturn_Bool THEN // 条件判断：#bNeverReturn_Bool
+        RETURN; // 从当前函数块提前返回
+    END_IF; // 结束条件分支
+
+    // ===== 第十批：CHAR / WCHAR / STRING / WSTRING 与数值/位串显式转换 =====
+    // 官方依据：TIA Portal V20 帮助 ProgDatentypenzhCN.zip（S7-1500 各数据类型显式转换表）
+    // 与 ProgExtInstr2MzhCN.zip（S_CONV / STRG_VAL / VAL_STRG）。
+    // 全部方向均为 S7-1500 官方允许；STRING<->WCHAR、CHAR<->WSTRING、WSTRING->CHAR
+    // 在官方表中标记为不可显式转换，本批未使用。
+
+    // 1) STRING <-> CHAR / WSTRING：STRING_TO_CHAR、CHAR_TO_STRING、STRING_TO_WSTRING、
+    //    WSTRING_TO_STRING（39462941835.htm / 39463869707.htm / 58493612811.htm）
+    #sBatch10A_String32 := 'AB12'; // 写入第十批独立字符串输入A
+    #sBatch10B_String32 := 'CD34'; // 写入第十批独立字符串输入B
+    #sBatch10Num_String32 := '1234'; // 写入第十批独立数字字符串
+    #cA_Char := STRING_TO_CHAR('Alpha');                  // 字符串首字符 -> CHAR
+    #cB_Char := STRING_TO_CHAR('Beta'); // 字符串取首字符并写入字符输入B
+    #wcA_WChar := WSTRING_TO_WCHAR(WSTRING#'Xi');         // 宽字符串首字符 -> WCHAR
+    #wcB_WChar := WSTRING_TO_WCHAR(WSTRING#'Yan'); // 宽串取首字符并写入宽字符输入B
+    #cFromStr_Char := STRING_TO_CHAR(#sBatch10A_String32); // 字符串取首字符并写入字符串取首字符结果
+    #cFromStr2_Char := STRING_TO_CHAR(#sBatch10B_String32); // 字符串取首字符并写入字符串二取首字符结果
+    #sFromChar_String32 := CHAR_TO_STRING(#cA_Char);      // CHAR -> STRING 首字符
+    #sFromChar2_String32 := CHAR_TO_STRING(#cB_Char); // 字符转字符串并写入字符二转字符串结果
+    #wsFromStr_WString64 := STRING_TO_WSTRING(#sBatch10A_String32); // 窄串转宽串并写入窄字符串转宽字符串结果
+    #sFromWStr_String64 := WSTRING_TO_STRING(#sWide_WString64); // 宽串转窄串并写入宽字符串转窄字符串结果
+
+    // 2) WSTRING <-> WCHAR / CHAR：WSTRING_TO_WCHAR、WCHAR_TO_WSTRING、
+    //    WCHAR_TO_CHAR、CHAR_TO_WCHAR（58493612811.htm / 58495557771.htm / 39463869707.htm）
+    #wcFromWStr_WChar := WSTRING_TO_WCHAR(#sStrToWide_WString128); // 宽串取首字符并写入宽字符串取首字符结果
+    #wcFromWStr2_WChar := WSTRING_TO_WCHAR(#wsFromStr_WString64); // 宽串取首字符并写入宽字符串二取首字符结果
+    #wsFromWChar_WString32 := WCHAR_TO_WSTRING(#wcA_WChar); // 宽字符转宽串并写入宽字符转宽字符串结果
+    #wsFromWChar2_WString32 := WCHAR_TO_WSTRING(#wcB_WChar); // 宽字符转宽串并写入宽字符二转宽字符串结果
+    #cFromWChar_Char := WCHAR_TO_CHAR(#wcA_WChar); // 宽字符转窄字符并写入宽字符转窄字符结果
+    #wcFromChar_WChar := CHAR_TO_WCHAR(#cA_Char); // 窄字符转宽字符并写入窄字符转宽字符结果
+
+    // 3) CHAR / WCHAR <-> BYTE / WORD / DWORD：位模式右对齐原样传递
+    //    （39463869707.htm / 58495557771.htm / 39446725515.htm /
+    //      39447441163.htm / 39447446667.htm）
+    #byFromChar_Byte := CHAR_TO_BYTE(#cA_Char); // 写入字符转字节结果
+    #cFromByte_Char := BYTE_TO_CHAR(#byA_Byte); // 写入字节转字符结果
+    #wFromChar_Word := CHAR_TO_WORD(#cA_Char); // 写入字符转字结果
+    #cFromWord_Char := WORD_TO_CHAR(#wScatterIn_Word); // 写入字转字符结果
+    #dwFromChar_DWord := CHAR_TO_DWORD(#cA_Char); // 写入字符转双字结果
+    #cFromDWord_Char := DWORD_TO_CHAR(#dwDecBits_DWord); // 写入双字转字符结果
+    #wcFromByte_WChar := BYTE_TO_WCHAR(#byA_Byte); // 写入字节转宽字符结果
+    #byFromWChar_Byte := WCHAR_TO_BYTE(#wcA_WChar); // 写入宽字符转字节结果
+    #wcFromWord_WChar := WORD_TO_WCHAR(#wScatterIn_Word); // 写入字转宽字符结果
+    #wFromWChar_Word := WCHAR_TO_WORD(#wcA_WChar); // 写入宽字符转字结果
+    #wcFromDWord_WChar := DWORD_TO_WCHAR(#dwDecBits_DWord); // 写入双字转宽字符结果
+    #dwFromWChar_DWord := WCHAR_TO_DWORD(#wcA_WChar); // 写入宽字符转双字结果
+
+    // 4) CHAR / WCHAR <-> INT / DINT：字符代码数值显式转换
+    //    （39463869707.htm / 58495557771.htm / 39450581131.htm / 39450787723.htm）
+    #iFromChar_Int := CHAR_TO_INT(#cA_Char); // 写入字符转整数结果
+    #diFromChar_DInt := CHAR_TO_DINT(#cA_Char); // 写入字符转双整数结果
+    #iFromWChar_Int := WCHAR_TO_INT(#wcA_WChar); // 写入宽字符转整数结果
+    #diFromWChar_DInt := WCHAR_TO_DINT(#wcA_WChar); // 写入宽字符转双整数结果
+    #cFromInt_Char := INT_TO_CHAR(#iCounter_Int); // 写入整数转字符结果
+    #cFromDInt_Char := DINT_TO_CHAR(#diA_DInt); // 写入双整数转字符结果
+    #wcFromInt_WChar := INT_TO_WCHAR(#iCounter_Int); // 写入整数转宽字符结果
+    #wcFromDInt_WChar := DINT_TO_WCHAR(#diA_DInt); // 写入双整数转宽字符结果
+
+    // 5) 数值 <-> STRING / WSTRING 显式转换
+    //    （39454987531.htm / 39462941835.htm / 39450581131.htm / 39450787723.htm /
+    //      39453505547.htm / 58493612811.htm / 39451838731.htm）
+    #sFromLReal_String64 := LREAL_TO_STRING(#lrA_LReal); // 写入长实数转字符串结果
+    #lrFromString_LReal := STRING_TO_LREAL(#sFromLReal_String64); // 写入字符串转长实数结果
+    #wsFromInt_WString32 := INT_TO_WSTRING(#iCounter_Int); // 写入整数转宽字符串结果
+    #wsFromDInt_WString32 := DINT_TO_WSTRING(#diA_DInt); // 写入双整数转宽字符串结果
+    #wsFromReal_WString32 := REAL_TO_WSTRING(#rA_Real); // 写入实数转宽字符串结果
+    #wsFromLReal_WString64 := LREAL_TO_WSTRING(#lrA_LReal); // 写入长实数转宽字符串结果
+    #iFromWString_Int := WSTRING_TO_INT(#wsFromInt_WString32); // 写入宽字符串转整数结果
+    #diFromWString_DInt := WSTRING_TO_DINT(#wsFromDInt_WString32); // 写入宽字符串转双整数结果
+    #rFromWString_Real := WSTRING_TO_REAL(#wsFromReal_WString32); // 写入宽字符串转实数结果
+    #lrFromWString_LReal := WSTRING_TO_LREAL(#wsFromLReal_WString64); // 写入宽字符串转长实数结果
+    #sFromUInt_String32 := UINT_TO_STRING(#uiVal_UInt); // 写入无符号整数转字符串结果
+    #uiFromString_UInt := STRING_TO_UINT(#sBatch10Num_String32); // 写入字符串转无符号整数结果
+
+    // 6) S_CONV / STRG_VAL / VAL_STRG（ProgExtInstr2MzhCN.zip :: 15889165323）
+    //    S_CONV 由 OUT 变量数据类型决定输出格式；SCL 下数字转字符串不带前置空格。
+    //    STRG_VAL：FORMAT 用 WORD 常量（WORD#16#0000 = 小数点"."），P 为起始字符(1起)。
+    //    VAL_STRG：P 为 InOut 必须传变量；FORMAT WORD#16#0004 = 带"+/-"符号的小数。
+    //    注意：S7-1500 中 WORD 常量应写 WORD#16#xxxx，不能沿用 S7-300/400 的 W#16#xxxx。
+    S_CONV(IN := #diA_DInt, OUT => #sFromSconv_String32); // 按输出目标类型通用转换
+    S_CONV(IN := #cA_Char, OUT => #wsFromSconv_WString32); // 按输出目标类型通用转换
+    S_CONV(IN := #sBatch10Num_String32, OUT => #diFromSconv_DInt); // 按输出目标类型通用转换
+    S_CONV(IN := #sBatch10Num_String32, OUT => #rFromSconv_Real); // 按输出目标类型通用转换
+    STRG_VAL(IN := #sBatch10Num_String32, FORMAT := WORD#16#0000, P := UINT#1, OUT => #diFromStrgVal_DInt); // 按指定格式从字符串解析数值
+    STRG_VAL(IN := #sBatch10Num_String32, FORMAT := WORD#16#0000, P := UINT#1, OUT => #rFromStrgVal_Real); // 按指定格式从字符串解析数值
+    #uiP_ValStrg_UInt := UINT#1; // 写入格式化起始字符位置
+    VAL_STRG(IN := #diA_DInt, SIZE := USINT#12, PREC := USINT#0, // 按指定格式把数值写入字符串
+             FORMAT := WORD#16#0004, P := #uiP_ValStrg_UInt, OUT => #sFromValStrg_String32); // 计算结果赋值
+
+    // 7) S7-1500 BCD16 / BCD32 显式转换：由 WORD / DWORD 承载（旧的 BCD_TO_INT 等仅 S7-300/400）
+    //    （39450581131.htm / 39447441163.htm / 39450787723.htm / 39447446667.htm）
+    #iBcd16Val_Int := (#iCounter_Int MOD 900) + 100; // 写入BCD16源数值
+    #wBcd16FromInt_Word := INT_TO_BCD16_WORD(#iBcd16Val_Int); // 整数转BCD16并写入整数转BCD16字结果
+    #iFromBcd16Word_Int := WORD_BCD16_TO_INT(#wBcd16FromInt_Word); // BCD16解码并写入BCD16字解码结果
+    #diBcd32Val_DInt := DINT#123456; // 写入BCD32源数值
+    #dwBcd32FromDInt_DWord := DINT_TO_BCD32_DWORD(#diBcd32Val_DInt); // 双整数转BCD32并写入双整数转BCD32双字结果
+    #diFromBcd32DWord_DInt := DWORD_BCD32_TO_DINT(#dwBcd32FromDInt_DWord); // BCD32解码并写入BCD32双字解码结果
+
+    // ===== 第十一批：环形缓冲滑动平均（数组 + FOR + MIN/MAX/LIMIT）=====
+    #iRingPos_Int := (#iRingPos_Int MOD 8) + 1; // 环形写入位置在1到8之间循环
+    #iRingFill_Int := LIMIT(MN := 1, IN := #iRingFill_Int + 1, MX := 8); // 已填充个数限幅在1到8
+    #aRing_ArrayInt[#iRingPos_Int] := #iCounter_Int + #iRingPos_Int * 3; // 把新样本写入当前环形槽位
+    #iRingSum_Int := 0; // 清空环形缓冲求和累加器
+    #iRingMin_Int := 32000; // 最小值先置于最大整数上界附近
+    #iRingMax_Int := -32000; // 最大值先置于最小整数下界附近
+    FOR #iLoop_Int := 1 TO #iRingFill_Int DO // 遍历已填充的全部槽位
+        #iRingSum_Int := #iRingSum_Int + #aRing_ArrayInt[#iLoop_Int]; // 累加当前槽位样本
+        #iRingMin_Int := MIN(IN1 := #iRingMin_Int, IN2 := #aRing_ArrayInt[#iLoop_Int]); // 更新滑动最小值
+        #iRingMax_Int := MAX(IN1 := #iRingMax_Int, IN2 := #aRing_ArrayInt[#iLoop_Int]); // 更新滑动最大值
+    END_FOR; // 结束环形缓冲遍历
+    #iRingAvg_Int := #iRingSum_Int / #iRingFill_Int; // 计算滑动平均整数值
+
+    // ===== 第十一批：冒泡排序（双层FOR + 条件交换 + CONTINUE/EXIT）=====
+    FOR #iSortI_Int := 1 TO 5 DO // 外层控制排序趟数
+        #iSortSwaps_Int := 0; // 每趟开始清空交换计数
+        FOR #iSortJ_Int := 1 TO (6 - #iSortI_Int) DO // 内层逐对比较相邻元素
+            IF #aSort_ArrayInt[#iSortJ_Int] <= #aSort_ArrayInt[#iSortJ_Int + 1] THEN // 顺序正确时跳过
+                CONTINUE; // 直接进入下一对比较
+            END_IF; // 结束顺序正确判断
+            #iSortTmp_Int := #aSort_ArrayInt[#iSortJ_Int]; // 暂存较大元素
+            #aSort_ArrayInt[#iSortJ_Int] := #aSort_ArrayInt[#iSortJ_Int + 1]; // 前移较小元素
+            #aSort_ArrayInt[#iSortJ_Int + 1] := #iSortTmp_Int; // 后移暂存元素完成交换
+            #iSortSwaps_Int := #iSortSwaps_Int + 1; // 累计本趟交换次数
+        END_FOR; // 结束内层比较
+        IF #iSortSwaps_Int = 0 THEN // 本趟无交换说明已经有序
+            EXIT; // 提前结束外层排序
+        END_IF; // 结束有序判断
+    END_FOR; // 结束冒泡排序
+    #aSort_ArrayInt[1] := #aSort_ArrayInt[1]; // 保持首元素以便观察排序结果
+    #aSort_ArrayInt[6] := #iSortSwaps_Int + #iRingAvg_Int MOD 17; // 注入新待排数据形成持续变化
+
+    // ===== 第十一批：逐位CRC16计算（位循环 + XOR + SHR + 条件分支）=====
+    #byCrcByte_Byte := INT_TO_BYTE(#iCounter_Int MOD 256); // 取计数低字节作为CRC输入
+    #wCrc_Word := 16#FFFF; // CRC初值全一
+    FOR #iCrcBit_Int := 0 TO 7 DO // 逐位处理一个字节的八位
+        #bCrcXor_Bool := ((#wCrc_Word XOR BYTE_TO_WORD(#byCrcByte_Byte)) AND 16#0001) <> 0; // 取最低位异或反馈
+        #wCrc_Word := SHR(IN := #wCrc_Word, N := 1); // CRC寄存器右移一位
+        IF #bCrcXor_Bool THEN // 反馈位为1时异或生成多项式
+            #wCrc_Word := #wCrc_Word XOR 16#A001; // 应用CRC16多项式
+        END_IF; // 结束多项式条件判断
+    END_FOR; // 结束八位循环
+
+    // ===== 第十一批：三阶矩阵乘法（二维数组 + 三重嵌套FOR）=====
+    FOR #iMatI_Int := 1 TO 3 DO // 遍历结果矩阵行
+        FOR #iMatJ_Int := 1 TO 3 DO // 遍历结果矩阵列
+            #iMatSum_Int := 0; // 清空当前单元内积
+            FOR #iMatK_Int := 1 TO 3 DO // 遍历内积累加维
+                #aMatA_ArrayInt[#iMatI_Int,#iMatK_Int] := (#iCounter_Int + #iMatI_Int * 3 + #iMatK_Int) MOD 10; // 生成左矩阵元素
+                #aMatB_ArrayInt[#iMatK_Int,#iMatJ_Int] := (#iRingAvg_Int + #iMatK_Int * 2 + #iMatJ_Int) MOD 7; // 生成右矩阵元素
+                #iMatSum_Int := #iMatSum_Int + #aMatA_ArrayInt[#iMatI_Int,#iMatK_Int] * #aMatB_ArrayInt[#iMatK_Int,#iMatJ_Int]; // 累加乘积项
+            END_FOR; // 结束内积循环
+            #aMatC_ArrayInt[#iMatI_Int,#iMatJ_Int] := #iMatSum_Int; // 写入结果矩阵单元
+        END_FOR; // 结束列循环
+    END_FOR; // 结束行循环
+
+    // ===== 第十一批：字符串逐字符词法统计（LEN/MID/STRING_TO_CHAR/CHAR_TO_INT/CASE）=====
+    #sParse_String64 := 'TIA_V20-SCL@2026#Parser:OK'; // 固定测试串用于逐字符统计
+    #iParseLen_Int := LEN(IN := #sParse_String64); // 获取待解析串长度
+    #iParseDigit_Int := 0; // 清空数字计数
+    #iParseAlpha_Int := 0; // 清空字母计数
+    #iParseOther_Int := 0; // 清空符号计数
+    FOR #iParsePos_Int := 1 TO #iParseLen_Int DO // 从头到尾扫描每个字符
+        #cParseChar_Char := STRING_TO_CHAR(MID(IN := #sParse_String64, L := 1, P := #iParsePos_Int)); // 取出当前单字符
+        #iParseCode_Int := CHAR_TO_INT(#cParseChar_Char); // 取当前字符编码
+        CASE #iParseCode_Int OF // 按字符编码分类
+            48..57: #iParseDigit_Int := #iParseDigit_Int + 1; // 数字字符计数递增
+            65..90, 97..122: #iParseAlpha_Int := #iParseAlpha_Int + 1; // 大小写字母计数递增
+            ELSE #iParseOther_Int := #iParseOther_Int + 1; // 其余符号计数递增
+        END_CASE; // 结束字符分类
+    END_FOR; // 结束逐字符扫描
+
+    // ===== 第十一批：多状态顺序机（CASE + IEC定时器 + 计数器 + 联动输出）=====
+    #iStateTick_Int := #iStateTick_Int + 1; // 状态机节拍计数递增
+    #tonState_TON_TIME.TON(IN := #bClk_Bool, PT := T#1500MS, Q => #bStateOnQ_Bool, ET => #tStateOnET_Time); // 状态机接通延时计时
+    #tofState_TOF_TIME.TOF(IN := #bClk_Bool, PT := T#700MS, Q => #bStateOffQ_Bool, ET => #tStateOffET_Time); // 状态机断开延时计时
+    #tpState_TP_TIME.TP(IN := #bStateOnQ_Bool, PT := T#500MS, Q => #bStatePulseQ_Bool); // 接通延时到点触发脉冲
+    #ctuState_CTU_INT.CTU(CU := #bStatePulseQ_Bool, R := #bReset_Bool, PV := 6, Q => #ctuStateQ_Bool, CV => #ctuStateCV_Int); // 脉冲驱动加计数
+    #ctudState_CTUD_INT.CTUD(CU := #bStateOnQ_Bool, CD := #bStateOffQ_Bool, R := #bReset_Bool, LD := #bReset_Bool, PV := 5, QU => #ctudStateQU_Bool, QD => #ctudStateQD_Bool, CV => #ctudStateCV_Int); // 双向计数跟随输出
+    CASE #iState_Int OF // 依据当前状态执行对应分支
+        0: // 初始等待状态
+            #bStateDone_Bool := FALSE; // 清除一轮完成标志
+            IF #bStateOnQ_Bool THEN // 接通延时到点后进入下一状态
+                #iState_Int := 1; // 切换到状态一
+            END_IF; // 结束状态零判断
+        1: // 斜坡采样状态
+            #rDsp_Real := #rRamp_Real * 0.6 + #rDsp_Real * 0.4; // 一阶低通滤波更新
+            IF #ctuStateCV_Int >= 2 THEN // 加计数达到两步后切换
+                #iState_Int := 2; // 切换到状态二
+            END_IF; // 结束状态一判断
+        2: // 数值归一化状态
+            #rDspNorm_Real := NORM_X(MIN := 0.0, VALUE := #rDsp_Real, MAX := 100.0); // 滤波值归一化
+            #rDspOut_Real := SCALE_X(MIN := -50.0, VALUE := #rDspNorm_Real, MAX := 50.0); // 归一化值重映射
+            #iState_Int := 3; // 切换到状态三
+        3: // 时刻与位运算状态
+            IF #iStateRet_Int = 0 THEN // 上一次系统时间读取无错误
+                #iStateRet_Int := RD_SYS_T(OUT := #dtState_DTL); // 读取系统日期时间
+            END_IF; // 结束返回码判断
+            #wXorChk_Word := #wCrc_Word XOR #wBits_Word XOR 16#5A5A; // 组合CRC与位模式做异或校验
+            #iState_Int := 4; // 切换到状态四
+        4: // 长整数与长实数混合运算状态
+            #liMix_LInt := INT_TO_LINT(#iRingSum_Int) * 7 - INT_TO_LINT(#iMatSum_Int); // 长整数线性组合
+            #lrMix_LReal := LREAL#0.5 * SQRT(ABS(REAL_TO_LREAL(#rDspOut_Real))) + EXP(REAL_TO_LREAL(#rDspNorm_Real * 0.2)); // 长实数混合函数
+            #diDspOut_DInt := ROUND(#rDspOut_Real) + INT_TO_DINT(0); // 滤波输出四舍五入为双整数
+            #iState_Int := 5; // 切换到状态五
+        5: // 完成与自复位状态
+            #bStateDone_Bool := TRUE; // 置位一轮完成标志
+            IF #ctuStateQ_Bool OR (#iStateTick_Int MOD 2000 = 0) THEN // 计数到点或超时兜底
+                #iStateNext_Int := 0; // 记录下一状态为初始态
+                RESET_TIMER(TIMER := #tonState_TON_TIME); // 复位状态机定时器
+                PRESET_TIMER(TIMER := #tofState_TOF_TIME, PT := T#300MS); // 预置断开延时定时器
+                #iState_Int := #iStateNext_Int; // 回到初始状态形成循环
+            END_IF; // 结束状态五判断
+        ELSE #iState_Int := 0; // 非法状态自动回到初始态
+    END_CASE; // 结束状态机分支
+
+    // ===== 第十一批：校验字数组与位运算组合（FOR + XOR + SHL/ROL + GOTO）=====
+    #wCheckSum_Word := 0; // 清空校验累加器
+    FOR #iWordIdx_Int := 0 TO 3 DO // 遍历四个校验字
+        #aWords_ArrayWord[#iWordIdx_Int] := ROL(IN := #wXorChk_Word, N := #iWordIdx_Int * 3) XOR SHL(IN := #wCrc_Word, N := #iWordIdx_Int); // 生成旋转移位校验字
+        #wCheckSum_Word := #wCheckSum_Word XOR #aWords_ArrayWord[#iWordIdx_Int]; // 异或累计全部校验字
+    END_FOR; // 结束校验字循环
+    #dwMix_DWord := DWord#16#0000_0000; // 清空混合双字
+    #dwMix_DWord := SHL(IN := DWORD#16#0000_00FF, N := #iRingPos_Int) XOR #wCheckSum_Word; // 双字左移与校验字异或
+    #dwMix_DWord := ROR(IN := #dwMix_DWord, N := 3); // 双字循环右移
+    IF #bStateDone_Bool THEN // 状态机完成后跳过调试分支
+        GOTO Batch11Done; // 跳转到本批汇合标签
+    END_IF; // 结束跳过条件
+    #iSortSwaps_Int := #iSortSwaps_Int + 1; // 未完成状态下追加调试计数
+Batch11Done: ; // 第十一批汇合标签
+
+
+    // ===== 心跳输出 =====
+    #Heartbeat_Bool := #bClk_Bool; // 写入心跳输出跟随时钟位
+END_FUNCTION_BLOCK

@@ -1,0 +1,9 @@
+TITLE: VARIANT (S7-1200, S7-1500)
+SOURCE: ProgSCL2MzhCN.zip :: 15889037451/58929839371.htm
+
+﻿ 
+ VARIANT (S7-1200, S7-1500) 
+ VARIANT
+该章节包括以下主题的信息: VariantGet：读取 VARIANT 变量值 (S7-1200, S7-1500) 
+ VariantPut：写入 VARIANT 变量值 (S7-1200, S7-1500) 
+ CountOfElements：获取 ARRAY 元素数量 (S7-1200, S7-1500)

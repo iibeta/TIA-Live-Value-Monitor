@@ -1,0 +1,767 @@
+﻿=== METHOD Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.CreateTisDataAddress(Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand) static=False attrs=PrivateScope, Private, HideBySig
+  locals=0:Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorage, 1:Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess, 2:Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IGlobalAccess, 3:Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IInterfaceAccess, 4:Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.INativeRegister, 5:Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress, 6:Siemens.Simatic.Lang.Model.Idents.OperandRange, 7:Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass, 8:Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress, 9:Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IDBBlock, 10:Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.TisCapabilities, 11:System.UInt32, 12:Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress, 13:Siemens.Simatic.PlcLanguages.TisServer.Range, 14:System.UInt32
+  IL_0000: ldarg.1
+  IL_0001: isinst Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorage [0x01000274]
+  IL_0006: stloc.0
+  IL_0007: ldarg.1
+  IL_0008: isinst Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess [0x010002D4]
+  IL_000D: stloc.1
+  IL_000E: ldarg.1
+  IL_000F: isinst Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IGlobalAccess [0x010002D5]
+  IL_0014: stloc.2
+  IL_0015: ldarg.1
+  IL_0016: isinst Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IInterfaceAccess [0x010002E2]
+  IL_001B: stloc.3
+  IL_001C: ldarg.1
+  IL_001D: isinst Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.INativeRegister [0x0100030D]
+  IL_0022: stloc.s 4
+  IL_0024: ldarg.0
+  IL_0025: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_Device() [0x06000AB1]
+  IL_002A: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_IsPlusDevice() [0x06000AFB]
+  IL_002F: brfalse.s IL_0072
+  IL_0031: ldarg.1
+  IL_0032: isinst Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorage [0x01000274]
+  IL_0037: brfalse.s IL_0072
+  IL_0039: ldarg.0
+  IL_003A: ldarg.1
+  IL_003B: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.CreateMC7PlusBinary(Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IIdent) [0x06000AD9]
+  IL_0040: ldarg.0
+  IL_0041: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0046: isinst Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress [0x01000282]
+  IL_004B: stloc.s 5
+  IL_004D: ldloc.s 5
+  IL_004F: ldarg.1
+  IL_0050: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IIdent.Display() [0x0A000C9F]
+  IL_0055: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress.set_Name(System.String) [0x0A000CA0]
+  IL_005A: ldloc.s 5
+  IL_005C: ldarg.1
+  IL_005D: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_Type() [0x0A000A8F]
+  IL_0062: callvirt Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.ISplSwType.get_TypeClass() [0x0A000A90]
+  IL_0067: ldc.i4.0
+  IL_0068: call Siemens.Simatic.Lang.Types.DOLInternal.TypeSystem.TypeSystemUtilities.GetRId(Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass,System.Boolean) [0x0A000CA1]
+  IL_006D: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress.set_TypeRid(System.UInt32) [0x0A000CA2]
+  IL_0072: ldarg.0
+  IL_0073: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0078: ldc.i4.1
+  IL_0079: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_007E: ldarg.0
+  IL_007F: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0084: ldc.i4.0
+  IL_0085: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_PartNumberRegister(System.UInt32) [0x0A000BB1]
+  IL_008A: ldloc.1
+  IL_008B: brfalse IL_0130
+  IL_0090: ldloc.1
+  IL_0091: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess.get_SimAccModifier() [0x0A000CA3]
+  IL_0096: brfalse IL_0130
+  IL_009B: ldarg.0
+  IL_009C: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_00A1: ldloc.1
+  IL_00A2: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AbsOffset() [0x0A000BAD]
+  IL_00A7: ldc.i4.8
+  IL_00A8: rem.un
+  IL_00A9: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Bit(System.UInt32) [0x0A000BAE]
+  IL_00AE: ldarg.0
+  IL_00AF: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_00B4: ldloc.1
+  IL_00B5: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AbsOffset() [0x0A000BAD]
+  IL_00BA: ldc.i4.8
+  IL_00BB: div.un
+  IL_00BC: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Byte(System.UInt32) [0x0A000BAF]
+  IL_00C1: ldloc.1
+  IL_00C2: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess.get_SimAccModifier() [0x0A000CA3]
+  IL_00C7: ldc.i4.1
+  IL_00C8: bne.un.s IL_0103
+  IL_00CA: ldloc.1
+  IL_00CB: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess.get_Range() [0x0A000B52]
+  IL_00D0: stloc.s 6
+  IL_00D2: ldloc.1
+  IL_00D3: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess.get_Range() [0x0A000B52]
+  IL_00D8: ldc.i4.2
+  IL_00D9: bne.un.s IL_00E1
+  IL_00DB: ldc.i4.s 55
+  IL_00DD: stloc.s 6
+  IL_00DF: br.s IL_00EE
+  IL_00E1: ldloc.1
+  IL_00E2: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess.get_Range() [0x0A000B52]
+  IL_00E7: ldc.i4.3
+  IL_00E8: bne.un.s IL_00EE
+  IL_00EA: ldc.i4.s 56
+  IL_00EC: stloc.s 6
+  IL_00EE: ldarg.0
+  IL_00EF: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_00F4: ldsfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.OperandRangeToTisRange [0x040004BE]
+  IL_00F9: ldloc.s 6
+  IL_00FB: ldelem.i4
+  IL_00FC: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Range(Siemens.Simatic.PlcLanguages.TisServer.Range) [0x0A000BB2]
+  IL_0101: br.s IL_011A
+  IL_0103: ldarg.0
+  IL_0104: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0109: ldsfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.OperandRangeToTisRange [0x040004BE]
+  IL_010E: ldloc.1
+  IL_010F: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess.get_Range() [0x0A000B52]
+  IL_0114: ldelem.i4
+  IL_0115: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Range(Siemens.Simatic.PlcLanguages.TisServer.Range) [0x0A000BB2]
+  IL_011A: ldarg.0
+  IL_011B: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0120: ldloc.1
+  IL_0121: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_Width() [0x0A000C96]
+  IL_0126: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_012B: br IL_04D5
+  IL_0130: ldloc.1
+  IL_0131: brfalse IL_0231
+  IL_0136: ldloc.1
+  IL_0137: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_Type() [0x0A000A8F]
+  IL_013C: callvirt Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.ISplSwType.get_TypeClass() [0x0A000A90]
+  IL_0141: stloc.s 7
+  IL_0143: ldloc.s 7
+  IL_0145: ldc.i4.s 28
+  IL_0147: sub
+  IL_0148: ldc.i4.1
+  IL_0149: bgt.un.s IL_0192
+  IL_014B: ldarg.0
+  IL_014C: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0151: ldc.i4.0
+  IL_0152: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Bit(System.UInt32) [0x0A000BAE]
+  IL_0157: ldarg.0
+  IL_0158: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_015D: ldloc.1
+  IL_015E: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AbsOffset() [0x0A000BAD]
+  IL_0163: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Byte(System.UInt32) [0x0A000BAF]
+  IL_0168: ldarg.0
+  IL_0169: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_016E: ldsfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.OperandRangeToTisRange [0x040004BE]
+  IL_0173: ldloc.1
+  IL_0174: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess.get_Range() [0x0A000B52]
+  IL_0179: ldelem.i4
+  IL_017A: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Range(Siemens.Simatic.PlcLanguages.TisServer.Range) [0x0A000BB2]
+  IL_017F: ldarg.0
+  IL_0180: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0185: ldloc.1
+  IL_0186: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_Width() [0x0A000C96]
+  IL_018B: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_0190: br.s IL_01E0
+  IL_0192: ldarg.0
+  IL_0193: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0198: ldloc.1
+  IL_0199: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AbsOffset() [0x0A000BAD]
+  IL_019E: ldc.i4.8
+  IL_019F: rem.un
+  IL_01A0: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Bit(System.UInt32) [0x0A000BAE]
+  IL_01A5: ldarg.0
+  IL_01A6: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_01AB: ldloc.1
+  IL_01AC: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AbsOffset() [0x0A000BAD]
+  IL_01B1: ldc.i4.8
+  IL_01B2: div.un
+  IL_01B3: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Byte(System.UInt32) [0x0A000BAF]
+  IL_01B8: ldarg.0
+  IL_01B9: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_01BE: ldsfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.OperandRangeToTisRange [0x040004BE]
+  IL_01C3: ldloc.1
+  IL_01C4: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess.get_Range() [0x0A000B52]
+  IL_01C9: ldelem.i4
+  IL_01CA: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Range(Siemens.Simatic.PlcLanguages.TisServer.Range) [0x0A000BB2]
+  IL_01CF: ldarg.0
+  IL_01D0: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_01D5: ldloc.1
+  IL_01D6: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_Width() [0x0A000C96]
+  IL_01DB: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_01E0: ldloc.1
+  IL_01E1: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess.get_Range() [0x0A000B52]
+  IL_01E6: ldc.i4.5
+  IL_01E7: bne.un.s IL_0207
+  IL_01E9: ldarg.0
+  IL_01EA: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_01EF: ldc.i4.s 12
+  IL_01F1: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Range(Siemens.Simatic.PlcLanguages.TisServer.Range) [0x0A000BB2]
+  IL_01F6: ldarg.0
+  IL_01F7: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_01FC: ldc.i4.0
+  IL_01FD: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_PartNumberRegister(System.UInt32) [0x0A000BB1]
+  IL_0202: br IL_04D5
+  IL_0207: ldloc.1
+  IL_0208: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimpleAccess.get_Range() [0x0A000B52]
+  IL_020D: ldc.i4.6
+  IL_020E: bne.un IL_04D5
+  IL_0213: ldarg.0
+  IL_0214: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0219: ldc.i4.s 12
+  IL_021B: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Range(Siemens.Simatic.PlcLanguages.TisServer.Range) [0x0A000BB2]
+  IL_0220: ldarg.0
+  IL_0221: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0226: ldc.i4.1
+  IL_0227: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_PartNumberRegister(System.UInt32) [0x0A000BB1]
+  IL_022C: br IL_04D5
+  IL_0231: ldloc.2
+  IL_0232: brfalse IL_0390
+  IL_0237: ldarg.0
+  IL_0238: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_023D: ldloc.2
+  IL_023E: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AbsOffset() [0x0A000BAD]
+  IL_0243: ldc.i4.8
+  IL_0244: rem.un
+  IL_0245: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Bit(System.UInt32) [0x0A000BAE]
+  IL_024A: ldarg.0
+  IL_024B: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0250: ldloc.2
+  IL_0251: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AbsOffset() [0x0A000BAD]
+  IL_0256: ldc.i4.8
+  IL_0257: div.un
+  IL_0258: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Byte(System.UInt32) [0x0A000BAF]
+  IL_025D: ldarg.0
+  IL_025E: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0263: ldc.i4.8
+  IL_0264: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Range(Siemens.Simatic.PlcLanguages.TisServer.Range) [0x0A000BB2]
+  IL_0269: ldarg.0
+  IL_026A: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_026F: ldloc.2
+  IL_0270: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_Width() [0x0A000C96]
+  IL_0275: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_027A: ldarg.0
+  IL_027B: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0280: ldloc.2
+  IL_0281: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IGlobalAccess.get_DBNumber() [0x0A000C15]
+  IL_0286: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_PartNumberRegister(System.UInt32) [0x0A000BB1]
+  IL_028B: ldloc.2
+  IL_028C: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_Width() [0x0A000C96]
+  IL_0291: ldc.i4.5
+  IL_0292: bne.un.s IL_02A0
+  IL_0294: ldarg.0
+  IL_0295: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_029A: ldc.i4.3
+  IL_029B: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_02A0: ldarg.0
+  IL_02A1: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_02A6: isinst Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress [0x01000282]
+  IL_02AB: stloc.s 8
+  IL_02AD: ldloc.s 8
+  IL_02AF: brfalse IL_034C
+  IL_02B4: ldloc.s 8
+  IL_02B6: ldloc.2
+  IL_02B7: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AccessedArea() [0x0A000CA4]
+  IL_02BC: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress.set_ParameterArea(Siemens.Simatic.Lang.Model.Idents.ParameterArea) [0x0A000CA5]
+  IL_02C1: ldloc.2
+  IL_02C2: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AccessObjects() [0x0A000CA6]
+  IL_02C7: brfalse IL_034C
+  IL_02CC: ldloc.2
+  IL_02CD: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AccessObjects() [0x0A000CA6]
+  IL_02D2: ldlen
+  IL_02D3: brfalse.s IL_034C
+  IL_02D5: ldloc.2
+  IL_02D6: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IIdent.get_IdentManager() [0x0A000C13]
+  IL_02DB: ldloc.2
+  IL_02DC: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IGlobalAccess.get_DBRefID() [0x0A000C14]
+  IL_02E1: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Workflow.IBaseIdentManager.Get(System.Int32) [0x0A000BB9]
+  IL_02E6: isinst Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IDBBlock [0x0100030E]
+  IL_02EB: stloc.s 9
+  IL_02ED: ldloc.s 8
+  IL_02EF: ldarg.0
+  IL_02F0: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_Device() [0x06000AB1]
+  IL_02F5: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_DebugService() [0x06000AE7]
+  IL_02FA: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugService.get_TisPlusServer() [0x06000B6F]
+  IL_02FF: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisServer.CreateCodeAddress() [0x0A000BDE]
+  IL_0304: castclass Siemens.Simatic.PlcLanguages.TisServer.ITisPlusCodeAddress [0x010002EC]
+  IL_0309: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress.set_Signature(Siemens.Simatic.PlcLanguages.TisServer.ITisPlusCodeAddress) [0x0A000CA7]
+  IL_030E: ldloc.s 8
+  IL_0310: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress.get_Signature() [0x0A000CA8]
+  IL_0315: ldc.i4.s 10
+  IL_0317: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisCodeAddress.set_Block(Siemens.Simatic.PlcLanguages.TisServer.Block) [0x0A000BE2]
+  IL_031C: ldloc.s 8
+  IL_031E: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress.get_Signature() [0x0A000CA8]
+  IL_0323: ldloc.s 9
+  IL_0325: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ITypeOperand.get_Number() [0x0A000CA9]
+  IL_032A: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisCodeAddress.set_Number(System.Int32) [0x0A000BE0]
+  IL_032F: ldloc.s 8
+  IL_0331: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress.get_Signature() [0x0A000CA8]
+  IL_0336: ldsfld Siemens.Simatic.Lang.BlockInterface.DOL.Services.MemoryLayoutSignature.SignatureFacade.Instance [0x0A000C16]
+  IL_033B: ldloc.s 9
+  IL_033D: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ITypeOperand.GetBlockBL() [0x0A000C17]
+  IL_0342: callvirt Siemens.Simatic.Lang.BlockInterface.DOL.Services.MemoryLayoutSignature.ISignatureFacade.GetStructureSignature(Siemens.Automation.ObjectFrame.BusinessLogic.IBusinessLogicObject) [0x0A000C18]
+  IL_0347: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisPlusCodeAddress.set_Signature(System.UInt64) [0x0A000BEA]
+  IL_034C: ldarg.0
+  IL_034D: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_Device [0x040004C1]
+  IL_0352: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_IsPlusDevice() [0x06000AFB]
+  IL_0357: brfalse.s IL_0384
+  IL_0359: ldarg.0
+  IL_035A: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_Device() [0x06000AB1]
+  IL_035F: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_TisCapabilities() [0x06000AF9]
+  IL_0364: stloc.s 10
+  IL_0366: ldloca.s 10
+  IL_0368: call Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.TisCapabilities.get_LittleEndian() [0x0A000CAA]
+  IL_036D: brfalse.s IL_0384
+  IL_036F: ldloc.2
+  IL_0370: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AccessedArea() [0x0A000CA4]
+  IL_0375: ldc.i4.1
+  IL_0376: beq.s IL_0384
+  IL_0378: ldarg.0
+  IL_0379: ldc.i4.1
+  IL_037A: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_IsLittleEndian [0x040004C8]
+  IL_037F: br IL_04D5
+  IL_0384: ldarg.0
+  IL_0385: ldc.i4.0
+  IL_0386: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_IsLittleEndian [0x040004C8]
+  IL_038B: br IL_04D5
+  IL_0390: ldloc.s 4
+  IL_0392: brfalse.s IL_03EE
+  IL_0394: ldarg.0
+  IL_0395: ldnull
+  IL_0396: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_039B: ldarg.0
+  IL_039C: ldc.i4.1
+  IL_039D: ldloc.s 4
+  IL_039F: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.INativeRegister.get_RegisterName() [0x0A000CAB]
+  IL_03A4: ldc.i4.s 31
+  IL_03A6: and
+  IL_03A7: shl
+  IL_03A8: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_Register [0x040004C3]
+  IL_03AD: ldarg.0
+  IL_03AE: ldloc.s 4
+  IL_03B0: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_Type() [0x0A000A8F]
+  IL_03B5: callvirt Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.ISplSwType.get_TypeClass() [0x0A000A90]
+  IL_03BA: newobj System.Nullable`1[[Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass, Siemens.Simatic.Lang.Types.Interfaces, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]]..ctor(Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass) [0x0A000C8A]
+  IL_03BF: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_DataType [0x040004C5]
+  IL_03C4: ldarg.0
+  IL_03C5: ldflda Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_DataType [0x040004C5]
+  IL_03CA: call System.Nullable`1[[Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass, Siemens.Simatic.Lang.Types.Interfaces, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]].get_Value() [0x0A000C89]
+  IL_03CF: ldc.i4 255
+  IL_03D4: bne.un.s IL_03ED
+  IL_03D6: ldarg.0
+  IL_03D7: ldarg.0
+  IL_03D8: ldarg.0
+  IL_03D9: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_Register [0x040004C3]
+  IL_03DE: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.GetRegisterType(Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.RegisterMask) [0x06000AE0]
+  IL_03E3: newobj System.Nullable`1[[Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass, Siemens.Simatic.Lang.Types.Interfaces, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]]..ctor(Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass) [0x0A000C8A]
+  IL_03E8: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_DataType [0x040004C5]
+  IL_03ED: ret
+  IL_03EE: ldloc.3
+  IL_03EF: brfalse IL_04A7
+  IL_03F4: ldloc.3
+  IL_03F5: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorage.get_Section() [0x0A000CAC]
+  IL_03FA: ldc.i4.5
+  IL_03FB: bne.un IL_04A7
+  IL_0400: ldloc.3
+  IL_0401: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AbsOffset() [0x0A000BAD]
+  IL_0406: ldloc.3
+  IL_0407: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IInterfaceAccess.get_RelOffset() [0x0A000CAD]
+  IL_040C: add
+  IL_040D: stloc.s 11
+  IL_040F: ldarg.0
+  IL_0410: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0415: ldloc.s 11
+  IL_0417: ldc.i4.8
+  IL_0418: rem.un
+  IL_0419: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Bit(System.UInt32) [0x0A000BAE]
+  IL_041E: ldarg.0
+  IL_041F: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0424: ldloc.s 11
+  IL_0426: ldc.i4.8
+  IL_0427: div.un
+  IL_0428: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Byte(System.UInt32) [0x0A000BAF]
+  IL_042D: ldarg.0
+  IL_042E: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0433: ldc.i4.s 13
+  IL_0435: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Range(Siemens.Simatic.PlcLanguages.TisServer.Range) [0x0A000BB2]
+  IL_043A: ldarg.0
+  IL_043B: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0440: ldloc.3
+  IL_0441: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_Width() [0x0A000C96]
+  IL_0446: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_044B: ldarg.0
+  IL_044C: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0451: isinst Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress [0x01000282]
+  IL_0456: stloc.s 12
+  IL_0458: ldloc.s 12
+  IL_045A: brfalse.s IL_0469
+  IL_045C: ldloc.s 12
+  IL_045E: ldloc.3
+  IL_045F: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AccessedArea() [0x0A000CA4]
+  IL_0464: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisPlusDataAddress.set_ParameterArea(Siemens.Simatic.Lang.Model.Idents.ParameterArea) [0x0A000CA5]
+  IL_0469: ldarg.0
+  IL_046A: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_Device [0x040004C1]
+  IL_046F: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_IsPlusDevice() [0x06000AFB]
+  IL_0474: brfalse.s IL_049E
+  IL_0476: ldarg.0
+  IL_0477: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_Device() [0x06000AB1]
+  IL_047C: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_TisCapabilities() [0x06000AF9]
+  IL_0481: stloc.s 10
+  IL_0483: ldloca.s 10
+  IL_0485: call Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.TisCapabilities.get_LittleEndian() [0x0A000CAA]
+  IL_048A: brfalse.s IL_049E
+  IL_048C: ldloc.3
+  IL_048D: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.ISimaticStorageExtended.get_AccessedArea() [0x0A000CA4]
+  IL_0492: ldc.i4.1
+  IL_0493: beq.s IL_049E
+  IL_0495: ldarg.0
+  IL_0496: ldc.i4.1
+  IL_0497: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_IsLittleEndian [0x040004C8]
+  IL_049C: br.s IL_04D5
+  IL_049E: ldarg.0
+  IL_049F: ldc.i4.0
+  IL_04A0: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_IsLittleEndian [0x040004C8]
+  IL_04A5: br.s IL_04D5
+  IL_04A7: ldarg.0
+  IL_04A8: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_Device() [0x06000AB1]
+  IL_04AD: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_IsPlusDevice() [0x06000AFB]
+  IL_04B2: brfalse.s IL_04CD
+  IL_04B4: ldarg.0
+  IL_04B5: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_04BA: ldc.i4.0
+  IL_04BB: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Range(Siemens.Simatic.PlcLanguages.TisServer.Range) [0x0A000BB2]
+  IL_04C0: ldarg.0
+  IL_04C1: ldarg.1
+  IL_04C2: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_BitSize() [0x0A000A9E]
+  IL_04C7: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.SetTisDataAddressSize(System.UInt32) [0x06000ADB]
+  IL_04CC: ret
+  IL_04CD: ldarg.0
+  IL_04CE: ldnull
+  IL_04CF: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_04D4: ret
+  IL_04D5: ldarg.0
+  IL_04D6: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_04DB: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Range() [0x0A000AB8]
+  IL_04E0: stloc.s 13
+  IL_04E2: ldloc.s 13
+  IL_04E4: brfalse IL_06B3
+  IL_04E9: ldloc.s 13
+  IL_04EB: ldc.i4.6
+  IL_04EC: beq IL_0667
+  IL_04F1: ldloc.s 13
+  IL_04F3: ldc.i4.7
+  IL_04F4: beq IL_068D
+  IL_04F9: ldarg.0
+  IL_04FA: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_DataType() [0x06000ABB]
+  IL_04FF: ldc.i4.s 14
+  IL_0501: bne.un.s IL_050F
+  IL_0503: ldarg.0
+  IL_0504: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0509: ldc.i4.5
+  IL_050A: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_050F: ldarg.0
+  IL_0510: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0515: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Width() [0x0A000ABC]
+  IL_051A: brfalse.s IL_0545
+  IL_051C: ldarg.0
+  IL_051D: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0522: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Width() [0x0A000ABC]
+  IL_0527: ldc.i4.5
+  IL_0528: beq.s IL_0545
+  IL_052A: ldarg.0
+  IL_052B: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_Device [0x040004C1]
+  IL_0530: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_IsPlusDevice() [0x06000AFB]
+  IL_0535: brtrue.s IL_059B
+  IL_0537: ldarg.0
+  IL_0538: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_053D: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Width() [0x0A000ABC]
+  IL_0542: ldc.i4.8
+  IL_0543: bne.un.s IL_059B
+  IL_0545: ldarg.0
+  IL_0546: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_054B: ldc.i4.2
+  IL_054C: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_0551: ldarg.0
+  IL_0552: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0557: ldarg.1
+  IL_0558: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_BitSize() [0x0A000A9E]
+  IL_055D: ldc.i4.8
+  IL_055E: div.un
+  IL_055F: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_0564: ldarg.1
+  IL_0565: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IOperand.get_BitSize() [0x0A000A9E]
+  IL_056A: ldc.i4.8
+  IL_056B: rem.un
+  IL_056C: ldc.i4.0
+  IL_056D: ble.un.s IL_0586
+  IL_056F: ldarg.0
+  IL_0570: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0575: dup
+  IL_0576: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Count() [0x0A000ABB]
+  IL_057B: stloc.s 14
+  IL_057D: ldloc.s 14
+  IL_057F: ldc.i4.1
+  IL_0580: add
+  IL_0581: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_0586: ldarg.0
+  IL_0587: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_058C: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Count() [0x0A000ABB]
+  IL_0591: brtrue.s IL_059B
+  IL_0593: ldarg.0
+  IL_0594: ldnull
+  IL_0595: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_059A: ret
+  IL_059B: ldarg.0
+  IL_059C: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_DataType() [0x06000ABB]
+  IL_05A1: ldc.i4.s 20
+  IL_05A3: beq.s IL_05AF
+  IL_05A5: ldarg.0
+  IL_05A6: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_DataType() [0x06000ABB]
+  IL_05AB: ldc.i4.s 22
+  IL_05AD: bne.un.s IL_0627
+  IL_05AF: ldarg.0
+  IL_05B0: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_05B5: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Width() [0x0A000ABC]
+  IL_05BA: ldc.i4.7
+  IL_05BB: bne.un.s IL_05D6
+  IL_05BD: ldarg.0
+  IL_05BE: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_05C3: ldc.i4.2
+  IL_05C4: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_05C9: ldarg.0
+  IL_05CA: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_05CF: ldc.i4.s 10
+  IL_05D1: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_05D6: ldarg.0
+  IL_05D7: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_05DC: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Width() [0x0A000ABC]
+  IL_05E1: ldc.i4.6
+  IL_05E2: bne.un.s IL_05FD
+  IL_05E4: ldarg.0
+  IL_05E5: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_05EA: ldc.i4.2
+  IL_05EB: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_05F0: ldarg.0
+  IL_05F1: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_05F6: ldc.i4.6
+  IL_05F7: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_05FC: ret
+  IL_05FD: ldarg.0
+  IL_05FE: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0603: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Width() [0x0A000ABC]
+  IL_0608: ldc.i4.4
+  IL_0609: bne.un IL_06BB
+  IL_060E: ldarg.0
+  IL_060F: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0614: ldc.i4.4
+  IL_0615: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_061A: ldarg.0
+  IL_061B: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0620: ldc.i4.1
+  IL_0621: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_0626: ret
+  IL_0627: ldarg.0
+  IL_0628: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_DataType() [0x06000ABB]
+  IL_062D: ldc.i4.s 62
+  IL_062F: bne.un IL_06BB
+  IL_0634: ldarg.0
+  IL_0635: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_063A: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Width() [0x0A000ABC]
+  IL_063F: ldc.i4.2
+  IL_0640: bne.un.s IL_06BB
+  IL_0642: ldarg.0
+  IL_0643: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0648: ldc.i4.3
+  IL_0649: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_064E: ldarg.0
+  IL_064F: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0654: ldarg.0
+  IL_0655: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_065A: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.get_Count() [0x0A000ABB]
+  IL_065F: ldc.i4.2
+  IL_0660: div.un
+  IL_0661: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_0666: ret
+  IL_0667: ldarg.0
+  IL_0668: ldc.i4.s 12
+  IL_066A: newobj System.Nullable`1[[Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass, Siemens.Simatic.Lang.Types.Interfaces, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]]..ctor(Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass) [0x0A000C8A]
+  IL_066F: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_DataType [0x040004C5]
+  IL_0674: ldarg.0
+  IL_0675: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_067A: ldc.i4.5
+  IL_067B: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_0680: ldarg.0
+  IL_0681: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0686: ldc.i4.1
+  IL_0687: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_PartNumberRegister(System.UInt32) [0x0A000BB1]
+  IL_068C: ret
+  IL_068D: ldarg.0
+  IL_068E: ldc.i4.s 13
+  IL_0690: newobj System.Nullable`1[[Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass, Siemens.Simatic.Lang.Types.Interfaces, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]]..ctor(Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass) [0x0A000C8A]
+  IL_0695: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_DataType [0x040004C5]
+  IL_069A: ldarg.0
+  IL_069B: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_06A0: ldc.i4.5
+  IL_06A1: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_06A6: ldarg.0
+  IL_06A7: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_06AC: ldc.i4.1
+  IL_06AD: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_PartNumberRegister(System.UInt32) [0x0A000BB1]
+  IL_06B2: ret
+  IL_06B3: ldarg.0
+  IL_06B4: ldnull
+  IL_06B5: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_06BA: ret
+  IL_06BB: ret
+=== METHOD Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.CreateTisDataAddress(Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.INativeIdent,Siemens.Simatic.PlcLanguages.TisServer.Width,System.Int32,Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass) static=False attrs=PrivateScope, Private, HideBySig
+  locals=0:Siemens.Simatic.Lang.CodeGenPlus.DOLExternal.MC7plus.Location, 1:Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.TisCapabilities
+  IL_0000: ldarg.0
+  IL_0001: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_Device() [0x06000AB1]
+  IL_0006: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_IsPlusDevice() [0x06000AFB]
+  IL_000B: brfalse.s IL_0016
+  IL_000D: ldarg.0
+  IL_000E: ldarg.1
+  IL_000F: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.CreateMC7PlusBinary(Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.IIdent) [0x06000AD9]
+  IL_0014: br.s IL_0031
+  IL_0016: ldarg.0
+  IL_0017: ldarg.0
+  IL_0018: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_Device() [0x06000AB1]
+  IL_001D: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_DebugService() [0x06000AE7]
+  IL_0022: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugService.get_TisServer() [0x06000B6E]
+  IL_0027: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisServer.CreateDataAddress() [0x0A000C83]
+  IL_002C: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0031: ldarg.0
+  IL_0032: ldarg.s 4
+  IL_0034: call Siemens.Simatic.Lang.Types.DOLInternal.TypeSystem.HWOperandTypeMapping.HWTypeToBaseType(Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass) [0x0A000B53]
+  IL_0039: newobj System.Nullable`1[[Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass, Siemens.Simatic.Lang.Types.Interfaces, Version=2000.0.9501.1, Culture=neutral, PublicKeyToken=null]]..ctor(Siemens.Simatic.Lang.Types.DOLExternal.TypeSystem.TypeClass) [0x0A000C8A]
+  IL_003E: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_DataType [0x040004C5]
+  IL_0043: ldarg.0
+  IL_0044: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0049: ldc.i4.s 15
+  IL_004B: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Range(Siemens.Simatic.PlcLanguages.TisServer.Range) [0x0A000BB2]
+  IL_0050: ldarg.0
+  IL_0051: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0056: ldarg.1
+  IL_0057: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.INativeIdent.get_Number() [0x0A000CAE]
+  IL_005C: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_PartNumberRegister(System.UInt32) [0x0A000BB1]
+  IL_0061: ldarg.1
+  IL_0062: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.INativeIdent.get_Location() [0x0A000CAF]
+  IL_0067: stloc.0
+  IL_0068: ldloc.0
+  IL_0069: switch IL_0125,IL_0129,IL_007F,IL_00A0,IL_00C1,IL_00E2,IL_0103,IL_0124,IL_0145
+  IL_0092: br IL_0145
+  IL_0097: ldarg.0
+  IL_0098: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_009D: ldc.i4.1
+  IL_009E: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_00A3: ldarg.0
+  IL_00A4: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_00A9: ldc.i4.1
+  IL_00AA: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_00AF: br IL_01D6
+  IL_00B4: ldarg.0
+  IL_00B5: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_00BA: ldc.i4.2
+  IL_00BB: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_00C0: ldarg.0
+  IL_00C1: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_00C6: ldc.i4.1
+  IL_00C7: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_00CC: br IL_01D6
+  IL_00D1: ldarg.0
+  IL_00D2: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_00D7: ldc.i4.3
+  IL_00D8: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_00DD: ldarg.0
+  IL_00DE: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_00E3: ldc.i4.1
+  IL_00E4: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_00E9: br IL_01D6
+  IL_00EE: ldarg.0
+  IL_00EF: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_00F4: ldc.i4.4
+  IL_00F5: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_00FA: ldarg.0
+  IL_00FB: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0100: ldc.i4.1
+  IL_0101: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_0106: br IL_01D6
+  IL_010B: ldarg.0
+  IL_010C: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0111: ldc.i4.8
+  IL_0112: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_0117: ldarg.0
+  IL_0118: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_011D: ldc.i4.1
+  IL_011E: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_0123: br IL_01D6
+  IL_0128: ldarg.0
+  IL_0129: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_012E: ldarg.2
+  IL_012F: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_0134: ldarg.0
+  IL_0135: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_013A: ldc.i4.1
+  IL_013B: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_0140: br IL_01D6
+  IL_0145: ldarg.s 4
+  IL_0147: ldc.i4.s 62
+  IL_0149: bne.un.s IL_0168
+  IL_014B: ldarg.0
+  IL_014C: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0151: ldc.i4.3
+  IL_0152: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_0157: ldarg.0
+  IL_0158: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_015D: ldarg.3
+  IL_015E: ldc.i4.s 16
+  IL_0160: div
+  IL_0161: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_0166: br.s IL_01D6
+  IL_0168: ldarg.s 4
+  IL_016A: ldc.i4.s 19
+  IL_016C: beq.s IL_0174
+  IL_016E: ldarg.s 4
+  IL_0170: ldc.i4.s 14
+  IL_0172: bne.un.s IL_0190
+  IL_0174: ldarg.0
+  IL_0175: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_017A: ldc.i4.2
+  IL_017B: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_0180: ldarg.0
+  IL_0181: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_0186: ldarg.3
+  IL_0187: ldc.i4.8
+  IL_0188: div
+  IL_0189: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_018E: br.s IL_01D6
+  IL_0190: ldarg.s 4
+  IL_0192: ldc.i4.s 20
+  IL_0194: bne.un.s IL_01B1
+  IL_0196: ldarg.0
+  IL_0197: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_019C: ldc.i4.s 9
+  IL_019E: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_01A3: ldarg.0
+  IL_01A4: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_01A9: ldc.i4.1
+  IL_01AA: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_01AF: br.s IL_01D6
+  IL_01B1: ldarg.3
+  IL_01B2: ldc.i4.0
+  IL_01B3: blt.s IL_01BE
+  IL_01B5: ldarg.0
+  IL_01B6: ldarg.3
+  IL_01B7: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.SetTisDataAddressSize(System.UInt32) [0x06000ADB]
+  IL_01BC: br.s IL_01D6
+  IL_01BE: ldarg.0
+  IL_01BF: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_01C4: ldarg.2
+  IL_01C5: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Width(Siemens.Simatic.PlcLanguages.TisServer.Width) [0x0A000BB3]
+  IL_01CA: ldarg.0
+  IL_01CB: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_TisDataAddress [0x040004C2]
+  IL_01D0: ldc.i4.1
+  IL_01D1: callvirt Siemens.Simatic.PlcLanguages.TisServer.ITisDataAddress.set_Count(System.UInt32) [0x0A000BB0]
+  IL_01D6: ldarg.0
+  IL_01D7: ldfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_Device [0x040004C1]
+  IL_01DC: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_IsPlusDevice() [0x06000AFB]
+  IL_01E1: brfalse.s IL_0215
+  IL_01E3: ldarg.0
+  IL_01E4: call Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.get_Device() [0x06000AB1]
+  IL_01E9: callvirt Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDevice.get_TisCapabilities() [0x06000AF9]
+  IL_01EE: stloc.1
+  IL_01EF: ldloca.s 1
+  IL_01F1: call Siemens.Simatic.PlcLanguages.PLInterface.PLDebug.TisCapabilities.get_LittleEndian() [0x0A000CAA]
+  IL_01F6: brfalse.s IL_0215
+  IL_01F8: ldarg.1
+  IL_01F9: isinst Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.INativeIndirect [0x01000277]
+  IL_01FE: brfalse.s IL_0215
+  IL_0200: ldarg.1
+  IL_0201: castclass Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.INativeIndirect [0x01000277]
+  IL_0206: callvirt Siemens.Simatic.Lang.IdentManager.DOLExternal.Ident.INativeIndirect.get_TypeSafe() [0x0A000CB0]
+  IL_020B: brfalse.s IL_0215
+  IL_020D: ldarg.0
+  IL_020E: ldc.i4.1
+  IL_020F: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_IsLittleEndian [0x040004C8]
+  IL_0214: ret
+  IL_0215: ldarg.0
+  IL_0216: ldc.i4.0
+  IL_0217: stfld Siemens.Simatic.PlcLanguages.BlockLogic.PLDebug.DebugDataAddress.m_IsLittleEndian [0x040004C8]
+  IL_021C: ret

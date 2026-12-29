@@ -1,0 +1,44 @@
+TITLE: IS_ARRAY：检查 ARRAY (S7-1200, S7-1500)
+SOURCE: ProgSCL2MzhCN.zip :: 15889037451/58846445835.htm
+
+﻿ 
+ IS_ARRAY：检查 ARRAY (S7-1200, S7-1500) 
+ IS_ARRAY：检查 ARRAY
+ 说明
+ 使用指令“检查 ARRAY”指令，可查询参数 <操作数> 是否指向数据类型为 ARRAY 的变量。
+ 只能使用 IF 指令中的“检查 ARRAY”指令。
+ 参数
+ 下表列出了“检查 ARRAY”指令的参数：
+ 参数
+ 声明
+ 数据类型
+ 存储区
+ 说明
+ <操作数>
+ Input
+ VARIANT, ResolvedSymbol
+ L（可在块接口的“Input”、“InOut”和“Temp”部分进行声明。）
+ 为 ARRAY 查询的操作数
+ 函数值
+ UDINT
+ I、Q、M、D、L
+ 指令的结果
+ 有关有效数据类型的更多信息，请参见“另请参见”。
+ 说明 
+ 检查 ARRAY 数据块
+ 如果 IS_ARRAY 指令中使用 ArrayDB 并通过 DB_ANY_TO_VARIANT 生成输入参数 VARIANT，则程序中需使用 ArrayDB 符号作为数据类型为 VARIANT 的形参的实参。只需下载使用点即可正常运行，而无需执行该使用点。
+ 示例
+ 以下示例说明了该指令的工作原理：
+ SCL 
+ IF IS_ARRAY(#Tag_VARIANTToArray) THEN
+ "Tag_Result" := CountOfElements(#Tag_VARIANTToArray);
+ END_IF;
+ 如果 VARIANT 指向的变量是 ARRAY，将输出 ARRAY 元素的数量。
+ 参见 
+ 有效数据类型概述 
+ 转换程序状态的显示格式 
+ 有关 VARIANT 的基本信息 (S7-1200, S7-1500) 
+ 存储区 (S7-1500) 
+ SCL 的基础知识 
+ 存储区 (S7-1200) 
+ 编程队列 (FIFO) 的示例 (S7-1200, S7-1500)

@@ -1,0 +1,568 @@
+FUNCTION_BLOCK "FB_TIA_MON_TEST_STL"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+   bStart_Bool : Bool; // 启动输入位用于测试外部输入中文备注显示
+END_VAR
+VAR_OUTPUT
+   bOut_Bool : Bool; // 主输出位输出内部测试波形
+   iResult_Int : Int; // 计数值输出用于观察整数运算结果
+   iAdd_Int : Int; // 整数加法结果
+   iSub_Int : Int; // 整数减法结果
+   iMul_Int : Int; // 整数乘法结果
+   iDiv_Int : Int; // 整数除法结果
+   bCompare_Bool : Bool; // 整数大于等于比较结果
+   bEdge_Bool : Bool; // 基本边沿测试输出位
+   wWord_Word : Word; // 字逻辑与运算测试输出
+   bEdgeRise_Bool : Bool; // 软件上升沿测试输出
+   bEdgeFall_Bool : Bool; // 软件下降沿测试输出
+   bPulseRise_Bool : Bool; // FP 上升沿脉冲输出
+   bPulseFall_Bool : Bool; // FN 下降沿脉冲输出
+   bCompareGE_Bool : Bool; // 大于等于比较结果
+   bCompareLT_Bool : Bool; // 小于比较结果
+   wOr_Word : Word; // 字逻辑或结果
+   wXor_Word : Word; // 字逻辑异或预留输出不使用不支持的XW
+   wShiftL_Word : Word; // 字左移结果
+   wShiftR_Word : Word; // 字右移结果
+   diTemp_DInt : DInt; // 双整数中间结果
+   diResult_DInt : DInt; // 双整数运算结果
+   rResult_Real : Real; // 实数转换结果
+   bTimerPulse_Bool : Bool; // SD 脉冲定时器输出
+   bTimerExt_Bool : Bool; // SE 扩展脉冲定时器输出
+   bTimerSp_Bool : Bool; // SP 脉冲定时器输出
+   bTimerSs_Bool : Bool; // SS 保持型接通延时定时器输出
+   bTimerSf_Bool : Bool; // SF 断开延时定时器输出
+   bOr_Bool : Bool; // 或逻辑测试输出
+   bSet_Bool : Bool; // 置位测试输出
+   bReset_Bool : Bool; // 复位测试输出
+   bCompareGt_Bool : Bool; // 大于比较结果
+   bCompareLe_Bool : Bool; // 小于等于比较结果
+   bCompareEq_Bool : Bool; // 等于比较结果
+   bCompareNe_Bool : Bool; // 不等于比较结果
+   diAddD_DInt : DInt; // 双整数加法结果
+   diSubD_DInt : DInt; // 双整数减法结果
+   diMulD_DInt : DInt; // 双整数乘法结果
+   diDivD_DInt : DInt; // 双整数除法结果
+   diMod_DInt : DInt; // 双整数取余结果
+   diNegD_DInt : DInt; // 双整数取负结果
+   diInvd_DInt : DInt; // 双整数按位取反结果
+   dwShl_DWord : DWord; // 双字左移结果
+   dwShr_DWord : DWord; // 双字右移结果
+   dwRol_DWord : DWord; // 双字循环左移结果
+   dwRor_DWord : DWord; // 双字循环右移结果
+   dwAnd_DWord : DWord; // 双字按位与结果
+   dwOr_DWord : DWord; // 双字按位或结果
+   dwXor_DWord : DWord; // 双字按位异或结果
+   wSwap_Word : Word; // 字字节交换结果
+   wInvi_Word : Word; // 字按位取反结果
+   iNeg_Int : Int; // 整数取负结果
+   rAdd_Real : Real; // 实数加法结果
+   rSub_Real : Real; // 实数减法结果
+   rMul_Real : Real; // 实数乘法结果
+   rDiv_Real : Real; // 实数除法结果
+   rAbs_Real : Real; // 实数绝对值结果
+   rSqr_Real : Real; // 实数平方结果
+   rSqrt_Real : Real; // 实数平方根结果
+   diRound_DInt : DInt; // 四舍五入取整结果
+   diTrunc_DInt : DInt; // 截断取整结果
+   diRoundUp_DInt : DInt; // 向上取整结果
+   diRoundDn_DInt : DInt; // 向下取整结果
+   bCmpDGe_Bool : Bool; // 双整数大于等于比较结果
+   bCmpDLe_Bool : Bool; // 双整数小于等于比较结果
+   bCmpDGt_Bool : Bool; // 双整数大于比较结果
+   bCmpDLt_Bool : Bool; // 双整数小于比较结果
+   bCmpDEq_Bool : Bool; // 双整数等于比较结果
+   bCmpDNe_Bool : Bool; // 双整数不等于比较结果
+   bCmpRGt_Bool : Bool; // 实数大于比较结果
+   bCmpRLt_Bool : Bool; // 实数小于比较结果
+   bXor_Bool : Bool; // 位异或逻辑结果
+   bNot_Bool : Bool; // 位取反逻辑结果
+   bSetRlo_Bool : Bool; // 置位RLO指令结果
+   bClrRlo_Bool : Bool; // 清零RLO指令结果
+   bSaveBr_Bool : Bool; // 保存RLO到BR位结果
+   bJumpHigh_Bool : Bool; // 条件跳转命中标志
+   iJumpVal_Int : Int; // 跳转分支写入数值
+   iLoopAcc_Int : Int; // 循环累加结果
+   iBcdToInt_Int : Int; // BCD解码整数结果
+   iIntToBcd_Int : Int; // 整数编码BCD结果
+   diBcdToDInt_DInt : DInt; // BCD解码双整数结果
+   diDIntToBcd_DInt : DInt; // 双整数编码BCD结果
+   bCntCuQ_Bool : Bool; // 加计数器到点输出
+   bCntCdQ_Bool : Bool; // 减计数器到点输出
+   diCntVal_DInt : DInt; // 计数器当前值读出
+   bTonIecQ_Bool : Bool; // IEC接通延时定时器输出
+   tTonIecET_Time : Time; // IEC接通延时已经过时间
+   bCtuIecQ_Bool : Bool; // IEC加计数器到点输出
+   iCtuIecCV_Int : Int; // IEC加计数器当前值
+   bCtuIecQ2_Bool : Bool; // IEC双向计数器加计数到点
+   iCtuIecCV2_Int : Int; // IEC双向计数器当前值
+   bComplexDone_Bool : Bool; // 复杂循环计算完成标志
+   wComplexSum_Word : Word; // 复杂循环异或校验结果
+END_VAR
+VAR
+   iCount_Int : Int; // 内部计数器每扫描周期递增用于算术测试
+   bPrev_Bool : Bool; // 上一周期电平记忆位
+   bEdgeMem_Bool : Bool; // FP 指令边沿记忆位
+   bEdgeMem2_Bool : Bool; // FN 指令边沿记忆位
+   bTestPulse_Bool : Bool; // 内部测试方波驱动边沿和定时器测试
+   iScan_Int : Int; // 内部扫描计数很长的变量中文备注用于测试原生变量信息列显示效果
+   iLoop_Int : Int; // 通用循环计数变量
+   iLoopTmp_Int : Int; // 循环体内暂存计数值
+   diAcc_DInt : DInt; // 双整数累加暂存
+   dwAcc_DWord : DWord; // 双字位运算暂存
+   rAcc_Real : Real; // 实数运算暂存
+   wAcc_Word : Word; // 字运算暂存
+   bHigh_Bool : Bool; // 高位状态暂存
+   tonIec_TON : TON; // IEC接通延时多实例
+   ctuIec_CTU : CTU_INT; // IEC加计数多实例
+   ctudIec_CTUD : CTUD_INT; // IEC双向计数多实例
+END_VAR
+BEGIN
+NETWORK
+TITLE = STL internal test waveform
+// 程序段一：生成周期变化的内部测试波形
+      L     #iScan_Int; // 加载扫描计数值到累加器
+      L     1; // 加载常数一
+      +I; // 整数加法产生下一扫描计数
+      T     #iScan_Int; // 把递增结果写回扫描计数
+      L     #iScan_Int; // 重新加载扫描计数
+      L     W#16#003F; // 加载六十四周期掩码
+      AW; // 按位与提取低六位
+      L     W#16#0020; // 加载半周期比较阈值
+      >=I; // 与阈值比较产生方波RLO
+      =     #bTestPulse_Bool; // 输出内部测试方波
+NETWORK
+TITLE = STL simple bit logic
+// 程序段二：基本位逻辑与软件边沿检测
+      A     #bTestPulse_Bool; // 读取测试方波当前值
+      =     #bOut_Bool; // 原样输出主测试位
+      =     #bEdge_Bool; // 输出基本边沿测试位
+      A     #bTestPulse_Bool; // 读取方波当前电平
+      AN    #bPrev_Bool; // 取上一周期电平反相
+      =     #bEdgeRise_Bool; // 输出软件上升沿结果
+      A     #bPrev_Bool; // 读取上一周期电平
+      AN    #bTestPulse_Bool; // 取当前方波反相
+      =     #bEdgeFall_Bool; // 输出软件下降沿结果
+      A     #bTestPulse_Bool; // 读取方波当前值
+      =     #bPrev_Bool; // 保存为下一周期的历史电平
+      A     #bTestPulse_Bool; // 读取方波触发FP边沿存储
+      FP    #bEdgeMem_Bool; // FP 上升沿脉冲检测
+      =     #bPulseRise_Bool; // 输出FP上升沿脉冲
+      A     #bTestPulse_Bool; // 读取方波触发FN边沿存储
+      FN    #bEdgeMem2_Bool; // FN 下降沿脉冲检测
+      =     #bPulseFall_Bool; // 输出FN下降沿脉冲
+      A     #bTestPulse_Bool; // 读取方波当前值
+      O     #bStart_Bool; // 与外部启动位做或逻辑
+      =     #bOr_Bool; // 输出或逻辑结果
+      A     #bTestPulse_Bool; // 读取方波当前值
+      S     #bSet_Bool; // 方波为一时置位输出
+      A     #bTestPulse_Bool; // 读取方波当前值
+      R     #bReset_Bool; // 方波为一时复位输出
+NETWORK
+TITLE = STL integer counter and arithmetic
+// 程序段三：整数计数器与四则运算
+      L     #iCount_Int; // 加载内部计数值
+      L     1; // 加载常数一
+      +I; // 整数递增
+      T     #iCount_Int; // 写回内部计数值
+      L     #iCount_Int; // 加载计数值
+      T     #iResult_Int; // 输出到计数结果
+      L     #iCount_Int; // 加载计数值
+      T     #iAdd_Int; // 输出到加法结果
+      L     #iCount_Int; // 加载计数值
+      L     5; // 加载减数五
+      -I; // 整数减法
+      T     #iSub_Int; // 输出到减法结果
+      L     #iCount_Int; // 加载计数值
+      L     3; // 加载乘数三
+      *I; // 整数乘法
+      T     #iMul_Int; // 输出到乘法结果
+      L     100; // 加载被除数一百
+      L     4; // 加载除数四
+      /I; // 整数除法
+      T     #iDiv_Int; // 输出到除法结果
+NETWORK
+TITLE = STL compare and word logic
+// 程序段四：整数比较与字逻辑移位
+      L     #iCount_Int; // 加载计数值
+      L     50; // 加载比较阈值五十
+      >=I; // 大于等于比较
+      =     #bCompare_Bool; // 输出基础比较结果
+      L     W#16#00FF; // 加载测试字模式
+      T     #wWord_Word; // 写入字逻辑输出
+      L     #wWord_Word; // 读取字逻辑输出
+      L     W#16#0F0F; // 加载与屏蔽字
+      AW; // 字按位与
+      T     #wWord_Word; // 写回字逻辑输出
+      L     W#16#00FF; // 加载或运算左值
+      L     W#16#0F00; // 加载或运算右值
+      OW; // 字按位或
+      T     #wOr_Word; // 输出字或结果
+      L     W#16#00FF; // 加载待左移字
+      SLW   4; // 字左移四位
+      T     #wShiftL_Word; // 输出字左移结果
+      L     W#16#00FF; // 加载待右移字
+      SRW   4; // 字右移四位
+      T     #wShiftR_Word; // 输出字右移结果
+      L     #iCount_Int; // 加载计数值
+      L     50; // 加载阈值五十
+      >=I; // 大于等于比较
+      =     #bCompareGE_Bool; // 输出大于等于结果
+      L     #iCount_Int; // 加载计数值
+      L     50; // 加载阈值五十
+      <I; // 小于比较
+      =     #bCompareLT_Bool; // 输出小于结果
+      L     #iCount_Int; // 加载计数值
+      L     50; // 加载阈值五十
+      >I; // 大于比较
+      =     #bCompareGt_Bool; // 输出大于结果
+      L     #iCount_Int; // 加载计数值
+      L     50; // 加载阈值五十
+      <=I; // 小于等于比较
+      =     #bCompareLe_Bool; // 输出小于等于结果
+      L     #iCount_Int; // 加载计数值
+      L     50; // 加载阈值五十
+      ==I; // 等于比较
+      =     #bCompareEq_Bool; // 输出等于结果
+      L     #iCount_Int; // 加载计数值
+      L     50; // 加载阈值五十
+      <>I; // 不等于比较
+      =     #bCompareNe_Bool; // 输出不等于结果
+NETWORK
+TITLE = STL DInt and Real conversion
+// 程序段五：整数到双整数与实数转换
+      L     #iCount_Int; // 加载计数值
+      ITD; // 整数转双整数
+      L     1000; // 加载常数一千
+      +D; // 双整数加法
+      T     #diTemp_DInt; // 写入双整数中间结果
+      T     #diResult_DInt; // 输出双整数结果
+      L     #diTemp_DInt; // 加载双整数中间结果
+      DTR; // 双整数转实数
+      T     #rResult_Real; // 输出实数转换结果
+NETWORK
+TITLE = STL S5 timers pulse and extended
+// 程序段六：五种S5定时器脉冲与延时测试
+      A     #bTestPulse_Bool; // 读取方波触发SD脉冲定时器
+      L     S5T#500MS; // 加载五百毫秒预设
+      SD    T1; // SD 脉冲定时器
+      A     T1; // 读取定时器一触点
+      =     #bTimerPulse_Bool; // 输出SD定时结果
+      A     #bTestPulse_Bool; // 读取方波触发SE扩展脉冲定时器
+      L     S5T#1S; // 加载一秒预设
+      SE    T2; // SE 扩展脉冲定时器
+      A     T2; // 读取定时器二触点
+      =     #bTimerExt_Bool; // 输出SE定时结果
+      A     #bTestPulse_Bool; // 读取方波触发SP脉冲定时器
+      L     S5T#300MS; // 加载三百毫秒预设
+      SP    T3; // SP 脉冲定时器
+      A     T3; // 读取定时器三触点
+      =     #bTimerSp_Bool; // 输出SP定时结果
+      A     #bTestPulse_Bool; // 读取方波触发SS保持型定时器
+      L     S5T#700MS; // 加载七百毫秒预设
+      SS    T4; // SS 保持型接通延时定时器
+      A     T4; // 读取定时器四触点
+      =     #bTimerSs_Bool; // 输出SS定时结果
+      A     #bTestPulse_Bool; // 读取方波触发SF断开延时定时器
+      L     S5T#600MS; // 加载六百毫秒预设
+      SF    T5; // SF 断开延时定时器
+      A     T5; // 读取定时器五触点
+      =     #bTimerSf_Bool; // 输出SF定时结果
+NETWORK
+TITLE = STL DWord arithmetic and modulo
+// 程序段七：双整数四则运算与取余取负
+      L     #diTemp_DInt; // 加载双整数中间值
+      L     12345; // 加载加数
+      +D; // 双整数加法
+      T     #diAddD_DInt; // 输出双字加法结果
+      L     #diTemp_DInt; // 加载双整数中间值
+      L     321; // 加载减数
+      -D; // 双整数减法
+      T     #diSubD_DInt; // 输出双字减法结果
+      L     #iCount_Int; // 加载计数值
+      ITD; // 整数转双整数
+      L     7; // 加载乘数七
+      *D; // 双整数乘法
+      T     #diMulD_DInt; // 输出双字乘法结果
+      L     #diMulD_DInt; // 加载双字乘积
+      L     13; // 加载除数十三
+      /D; // 双整数除法
+      T     #diDivD_DInt; // 输出双字除法结果
+      L     #diMulD_DInt; // 重新加载双字乘积
+      L     13; // 加载除数十三
+      MOD; // 双整数取余
+      T     #diMod_DInt; // 输出取余结果
+      L     #diDivD_DInt; // 加载双字商
+      NEGD; // 双整数取负
+      T     #diNegD_DInt; // 输出取负结果
+      L     #diMod_DInt; // 加载取余结果
+      INVD; // 双整数按位取反
+      T     #diInvd_DInt; // 输出按位取反结果
+NETWORK
+TITLE = STL DWord shift and rotate
+// 程序段八：双字移位与循环移位
+      L     DW#16#1234_5678; // 加载测试双字模式
+      SLD   5; // 双字左移五位
+      T     #dwShl_DWord; // 输出左移结果
+      L     DW#16#1234_5678; // 重新加载测试双字
+      SRD   3; // 双字右移三位
+      T     #dwShr_DWord; // 输出右移结果
+      L     DW#16#8000_0001; // 加载含首尾位的双字
+      RLD   4; // 双字循环左移四位
+      T     #dwRol_DWord; // 输出循环左移结果
+      L     DW#16#8000_0001; // 重新加载含首尾位的双字
+      RRD   4; // 双字循环右移四位
+      T     #dwRor_DWord; // 输出循环右移结果
+      L     0; // 加载零设置条件码
+      +D; // 双字加法清零CC1
+      L     DW#16#A5A5_5A5A; // 加载交替位双字
+      RLDA; // 经CC1双字循环左移一位
+      T     #dwAcc_DWord; // 暂存循环结果
+      L     0; // 加载零设置条件码
+      +D; // 双字加法清零CC1
+      L     #dwAcc_DWord; // 读取暂存双字
+      RRDA; // 经CC1双字循环右移一位
+      T     #dwAcc_DWord; // 写回暂存双字
+NETWORK
+TITLE = STL word logic and accumulator
+// 程序段九：双字字逻辑与累加器操作
+      L     #dwShl_DWord; // 加载左移双字
+      L     DW#16#0000_00FF; // 加载与屏蔽双字
+      AD; // 双字按位与
+      T     #dwAnd_DWord; // 输出双字与结果
+      L     #dwShr_DWord; // 加载右移双字
+      L     DW#16#FF00_0000; // 加载或屏蔽双字
+      OD; // 双字按位或
+      T     #dwOr_DWord; // 输出双字或结果
+      L     #dwRol_DWord; // 加载循环左移双字
+      L     DW#16#0F0F_0F0F; // 加载异或双字
+      XOD; // 双字按位异或
+      T     #dwXor_DWord; // 输出双字异或结果
+      L     W#16#12AB; // 加载待交换字
+      CAW; // 累加器低字字节交换
+      T     #wSwap_Word; // 输出字节交换结果
+      L     #iCount_Int; // 加载计数值
+      INVI; // 整数按位取反
+      T     #wInvi_Word; // 输出字取反结果
+      L     #iCount_Int; // 加载计数值
+      NEGI; // 整数取负
+      T     #iNeg_Int; // 输出整数取负结果
+      L     10; // 加载常数十
+      L     20; // 加载常数二十
+      TAK; // 交换累加器一与累加器二
+      -I; // 交换后执行整数减法得到十
+      T     #iLoopTmp_Int; // 暂存累加器交换运算结果
+      PUSH; // 把累加器一压入堆栈
+      L     5; // 加载常数五
+      POP; // 从堆栈恢复先前数值
+      T     #iLoopAcc_Int; // 输出堆栈测试结果
+NETWORK
+TITLE = STL BCD and byte conversion
+// 程序段十：BCD转换与字节整数转换
+      L     #iCount_Int; // 加载计数值
+      BTI; // BCD转整数
+      T     #iBcdToInt_Int; // 输出BCD解码整数
+      L     #iCount_Int; // 重新加载计数值
+      ITB; // 整数转BCD
+      T     #iIntToBcd_Int; // 输出BCD编码结果
+      L     #diTemp_DInt; // 加载双整数中间值
+      BTD; // BCD转双整数
+      T     #diBcdToDInt_DInt; // 输出BCD解码双整数
+      L     #diTemp_DInt; // 重新加载双整数中间值
+      DTB; // 双整数转BCD
+      T     #diDIntToBcd_DInt; // 输出BCD编码双整数
+NETWORK
+TITLE = STL Real arithmetic and rounding
+// 程序段十一：实数四则与数学取整
+      L     #rResult_Real; // 加载实数转换结果
+      L     2.5; // 加载实数加数
+      +R; // 实数加法
+      T     #rAdd_Real; // 输出实数加法结果
+      L     #rResult_Real; // 加载实数转换结果
+      L     1.25; // 加载实数减数
+      -R; // 实数减法
+      T     #rSub_Real; // 输出实数减法结果
+      L     #rAdd_Real; // 加载实数和
+      L     3.0; // 加载实数乘数
+      *R; // 实数乘法
+      T     #rMul_Real; // 输出实数乘法结果
+      L     #rMul_Real; // 加载实数积
+      L     7.0; // 加载实数除数
+      /R; // 实数除法
+      T     #rDiv_Real; // 输出实数除法结果
+      L     #rSub_Real; // 加载实数差
+      ABS; // 取绝对值
+      T     #rAbs_Real; // 输出绝对值结果
+      L     #rAbs_Real; // 加载绝对值
+      SQR; // 求平方
+      T     #rSqr_Real; // 输出平方结果
+      L     #rSqr_Real; // 加载平方结果
+      SQRT; // 求平方根
+      T     #rSqrt_Real; // 输出平方根结果
+      L     #rAdd_Real; // 加载实数和
+      RND; // 四舍五入取整为双整数
+      T     #diRound_DInt; // 输出四舍五入结果
+      L     #rAdd_Real; // 重新加载实数和
+      TRUNC; // 截断取整为双整数
+      T     #diTrunc_DInt; // 输出截断结果
+      L     #rAdd_Real; // 再次加载实数和
+      RND+; // 向上取整为双整数
+      T     #diRoundUp_DInt; // 输出向上取整结果
+      L     #rAdd_Real; // 第四次加载实数和
+      RND-; // 向下取整为双整数
+      T     #diRoundDn_DInt; // 输出向下取整结果
+NETWORK
+TITLE = STL DInt and Real compare
+// 程序段十二：双整数与实数比较指令
+      L     #diTemp_DInt; // 加载双整数中间值
+      L     1000; // 加载双整数阈值
+      >=D; // 双字大于等于比较
+      =     #bCmpDGe_Bool; // 输出双字大于等于结果
+      L     #diTemp_DInt; // 加载双整数中间值
+      L     1000; // 加载双整数阈值
+      <=D; // 双字小于等于比较
+      =     #bCmpDLe_Bool; // 输出双字小于等于结果
+      L     #diTemp_DInt; // 加载双整数中间值
+      L     1000; // 加载双整数阈值
+      >D; // 双字大于比较
+      =     #bCmpDGt_Bool; // 输出双字大于结果
+      L     #diTemp_DInt; // 加载双整数中间值
+      L     1000; // 加载双整数阈值
+      <D; // 双字小于比较
+      =     #bCmpDLt_Bool; // 输出双字小于结果
+      L     #diTemp_DInt; // 加载双整数中间值
+      L     1000; // 加载双整数阈值
+      ==D; // 双字等于比较
+      =     #bCmpDEq_Bool; // 输出双字等于结果
+      L     #diTemp_DInt; // 加载双整数中间值
+      L     1000; // 加载双整数阈值
+      <>D; // 双字不等于比较
+      =     #bCmpDNe_Bool; // 输出双字不等于结果
+      L     #rAdd_Real; // 加载实数和
+      L     100.0; // 加载实数阈值
+      >R; // 实数大于比较
+      =     #bCmpRGt_Bool; // 输出实数大于结果
+      L     #rAdd_Real; // 重新加载实数和
+      L     100.0; // 加载实数阈值
+      <R; // 实数小于比较
+      =     #bCmpRLt_Bool; // 输出实数小于结果
+NETWORK
+TITLE = STL S7 counters and bit logic
+// 程序段十三：传统S7计数器与进阶位逻辑
+      A     #bTestPulse_Bool; // 读取方波准备计数器一
+      FR    C1; // 启用S7计数器一
+      L     C1; // 加载计数器一二进制当前值
+      T     #iLoopTmp_Int; // 暂存计数器当前值
+      A     #bTestPulse_Bool; // 方波上升沿触发加计数
+      CU    C1; // 计数器一加一
+      LC    C1; // 加载计数器一BCD当前值
+      T     #iLoopAcc_Int; // 输出计数器BCD当前值
+      A     #bTestPulse_Bool; // 方波触发计数器一置位
+      S     C1; // 置位S7计数器一
+      A     #bReset_Bool; // 读取复位脉冲
+      R     C1; // 复位S7计数器一
+      A     #bTestPulse_Bool; // 读取方波准备计数器二
+      FR    C2; // 启用S7计数器二
+      L     5; // 加载计数器二预设值
+      S     C2; // 置位计数器二并装入预设
+      A     #bTestPulse_Bool; // 方波触发减计数
+      CD    C2; // 计数器二减一
+      A     C2; // 读取计数器二到点触点
+      =     #bCntCdQ_Bool; // 输出减计数到点
+      A     C1; // 读取计数器一到点触点
+      =     #bCntCuQ_Bool; // 输出加计数到点
+      L     C1; // 加载计数器一当前值
+      ITD; // 整数转双整数
+      T     #diCntVal_DInt; // 输出计数器当前值
+      A     #bTestPulse_Bool; // 读取方波做异或逻辑
+      X     #bStart_Bool; // 与启动位异或
+      =     #bXor_Bool; // 输出位异或结果
+      A     #bTestPulse_Bool; // 读取方波取反
+      NOT; // 对RLO取反
+      =     #bNot_Bool; // 输出取反结果
+      SET; // 无条件置位RLO
+      =     #bSetRlo_Bool; // 输出置位RLO结果
+      CLR; // 无条件清零RLO
+      =     #bClrRlo_Bool; // 输出清零RLO结果
+      SAVE; // 把当前RLO保存到BR位
+      A     BR; // 读取BR位状态
+      =     #bSaveBr_Bool; // 输出BR位结果
+NETWORK
+TITLE = STL jump labels and loop
+// 程序段十四：条件跳转与LOOP循环
+      A     #bTestPulse_Bool; // 读取方波作为跳转条件
+      JC    M010; // RLO为一时跳转到高分支标签
+      L     0; // 低分支加载零
+      T     #iJumpVal_Int; // 低分支写入跳转数值输出
+      JU    M011; // 无条件跳转到汇合标签
+M010: L     1; // 高分支标签加载一
+      T     #iJumpVal_Int; // 高分支写入跳转数值输出
+      =     #bJumpHigh_Bool; // 输出跳转命中标志
+M011: NOP 0; // 汇合标签空操作
+      L     4; // 加载循环次数四到累加器低字
+M020: T     #iLoopTmp_Int; // 保存当前循环计数
+      L     #iLoopTmp_Int; // 重新加载计数值用于运算
+      L     3; // 加载乘数三
+      *I; // 计算本轮贡献
+      L     #iLoopAcc_Int; // 加载累计值
+      +I; // 累加本轮结果
+      T     #iLoopAcc_Int; // 写回累计值
+      L     #iLoopTmp_Int; // 恢复循环计数到累加器低字
+      LOOP  M020; // 递减并非零则跳回循环标签
+      NOP 0; // 循环结束空操作
+NETWORK
+TITLE = STL IEC timer and counter multi-instance
+// 程序段十五：IEC定时器与计数器多实例调用
+      CALL #tonIec_TON // 调用IEC接通延时多实例
+         IN := #bTestPulse_Bool // 接通延时输入接测试方波
+         PT := T#1S // 接通延时预设一秒
+         Q  := #bTonIecQ_Bool // 输出接通延时到点标志
+         ET := #tTonIecET_Time // 输出已经过时间
+      CALL #ctuIec_CTU // 调用IEC加计数多实例
+         CU := #bTestPulse_Bool // 方波上升沿作为加计数输入
+         R  := #bReset_Bool // 周期复位脉冲作为复位输入
+         PV := 8 // 加计数预设八
+         Q  := #bCtuIecQ_Bool // 输出加计数到点标志
+         CV := #iCtuIecCV_Int // 输出加计数当前值
+      CALL #ctudIec_CTUD // 调用IEC双向计数多实例
+         CU := #bTonIecQ_Bool // 延时输出作为加计数输入
+         CD := #bTestPulse_Bool // 方波作为减计数输入
+         R  := #bReset_Bool // 复位脉冲清零当前值
+         LD := #bReset_Bool // 复位脉冲装载预设值
+         PV := 6 // 双向计数预设六
+         QU := #bCtuIecQ2_Bool // 输出双向加计数到点
+         QD := #bCntCdQ_Bool // 输出双向减计数到点
+         CV := #iCtuIecCV2_Int // 输出双向计数当前值
+NETWORK
+TITLE = STL complex checksum loop
+// 程序段十六：复杂校验循环（多次迭代位混合与循环跳转）
+      L     0; // 清零校验累加器
+      T     #wComplexSum_Word; // 写入校验结果初值
+      L     8; // 加载八次迭代计数
+      T     #iLoop_Int; // 保存外层迭代计数
+M030: L     #iLoop_Int; // 读取当前迭代序号
+      T     #iLoopTmp_Int; // 暂存迭代序号
+      L     #iLoopTmp_Int; // 加载迭代序号
+      L     #iCount_Int; // 加载动态计数值
+      +I; // 混合序号与动态计数
+      T     #iLoopTmp_Int; // 写回混合值
+      L     #iLoopTmp_Int; // 重新加载混合值
+      SLW   2; // 左移两位制造位扩散
+      L     #wComplexSum_Word; // 加载校验累加器
+      XOW; // 字异或更新校验值
+      T     #wComplexSum_Word; // 写回校验累加器
+      A     #bTestPulse_Bool; // 读取方波参与复杂度条件
+      JCN   M040; // 条件为零时跳过附加累乘
+      L     #wComplexSum_Word; // 加载校验值
+      L     W#16#0007; // 加载质数乘数
+      *I; // 做混合乘法
+      T     #wComplexSum_Word; // 写回加强扩散后的校验值
+M040: L     #iLoop_Int; // 恢复外层迭代计数
+      LOOP  M030; // 递减并非零继续下一轮迭代
+      L     #wComplexSum_Word; // 加载最终校验值
+      L     W#16#00FF; // 加载掩码
+      AW; // 保留低八位
+      T     #wComplexSum_Word; // 输出最终校验结果
+      SET; // 置位RLO表示复杂计算完成
+      =     #bComplexDone_Bool; // 输出复杂计算完成标志
+END_FUNCTION_BLOCK
